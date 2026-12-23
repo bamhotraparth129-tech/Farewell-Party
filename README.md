@@ -1,0 +1,2 @@
+# Farewell-Party
+Ticket buying 
