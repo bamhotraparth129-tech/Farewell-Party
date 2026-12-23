@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Curtain — Farewell Party</title>
+    <!-- Optional client-side QR & Scanner libraries (graceful fallback if unavailable) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+    <style>
+        /* =========================================================
+           1. DESIGN TOKENS & RESET (100% BUILT-IN, ZERO CDN)
+        ========================================================= */
+        :root {
+            --bg-obsidian: #09090b;
+            --bg-card: #111115;
+            --bg-card-elevated: #17171d;
+            --border-subtle: #27272a;
+            --border-gold: rgba(212, 175, 55, 0.35);
+            --gold: #d4af37;
+            --gold-bright: #f3d26b;
+            --gold-dim: rgba(212, 175, 55, 0.14);
+            --emerald: #10b981;
+            --emerald-dim: rgba(16, 185, 129, 0.14);
+            --crimson: #ef4444;
+            --crimson-dim: rgba(239, 68, 68, 0.14);
+            --amber: #f59e0b;
+            --amber-dim: rgba(245, 158, 11, 0.14);
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --font-serif: Georgia, "Times New Roman", "Playfair Display", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top center, #18140d 0%, var(--bg-obsidian) 48%);
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: var(--font-serif);
+            margin: 0;
+            letter-spacing: 0.01em;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .emerald-text {
+            color: var(--emerald);
+        }
+
+        .crimson-text {
+            color: var(--crimson);
+        }
+
+        .muted-text {
+            color: var(--text-secondary);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* =========================================================
+           2. CARDS, INPUTS & BUTTONS
+        ========================================================= */
+        .card {
+            background: linear-gradient(180deg, rgba(25, 25, 31, 0.96) 0%, rgba(17, 17, 21, 0.98) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .card-gold {
+            border-color: var(--border-gold);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(212, 175, 55, 0.16);
+        }
+
+        .label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .input {
+            width: 100%;
+            background: #0c0c10;
+            border: 1px solid #323238;
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            padding: 11px 13px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+        }
+
+        .input::placeholder {
+            color: #63636e;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 11px 18px;
+            cursor: pointer;
+            transition: transform 0.12s, background 0.2s, border-color 0.2s, opacity 0.2s;
+            text-decoration: none;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #e7c85c 0%, #c89d24 100%);
+            color: #09090b;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.24);
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            background: linear-gradient(135deg, #f3d875 0%, #d4af37 100%);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            border-color: #3a3a42;
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-gold-outline {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-gold-outline:hover:not(:disabled) {
+            background: rgba(212, 175, 55, 0.18);
+        }
+
+        .btn-emerald {
+            background: rgba(16, 185, 129, 0.18);
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+
+        .btn-emerald:hover:not(:disabled) {
+            background: rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: rgba(239, 68, 68, 0.28);
+        }
+
+        .btn-sm {
+            font-size: 12px;
+            padding: 7px 12px;
+            border-radius: 8px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* =========================================================
+           3. ALERTS, BADGES & TOAST
+        ========================================================= */
+        .alert {
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            margin-bottom: 14px;
+            border: 1px solid transparent;
+        }
+
+        .alert-error {
+            background: var(--crimson-dim);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fecaca;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.13);
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            color: #fde68a;
+        }
+
+        .alert-success {
+            background: var(--emerald-dim);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #a7f3d0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+        }
+
+        .badge-gold {
+            background: var(--gold-dim);
+            color: var(--gold-bright);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .badge-emerald {
+            background: var(--emerald-dim);
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        .badge-amber {
+            background: var(--amber-dim);
+            color: #fcd34d;
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        .badge-crimson {
+            background: var(--crimson-dim);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        .badge-muted {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+            border-color: #3f3f46;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #18181f;
+            color: var(--text-primary);
+            border: 1px solid var(--border-gold);
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            max-width: calc(100vw - 32px);
+            text-align: center;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* =========================================================
+           4. AUTH VIEW
+        ========================================================= */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .brand-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .auth-title {
+            font-size: 32px;
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .auth-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+        }
+
+        .tabs-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #0c0c10;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #e7c85c 0%, #c89d24 100%);
+            color: #09090b;
+        }
+
+        .auth-footer-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        /* =========================================================
+           5. HEADER & CUSTOMER VIEW
+        ========================================================= */
+        .topbar {
+            background: rgba(12, 12, 16, 0.92);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            backdrop-filter: blur(12px);
+        }
+
+        .topbar-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .hero-box {
+            text-align: center;
+            padding: 28px 16px 20px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .pass-card {
+            max-width: 620px;
+            margin: 12px auto 40px;
+        }
+
+        .pass-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+        }
+
+        .price-tag {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .price-big {
+            font-family: var(--font-serif);
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .dress-box {
+            background: rgba(212, 175, 55, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 13px;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+        }
+
+        .stepper-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #0d0d12;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+
+        .stepper-info {
+            min-width: 0;
+        }
+
+        .stepper-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #fff;
+        }
+
+        .stepper-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .stepper-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .step-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid #3f3f46;
+            background: #18181f;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .step-btn:hover:not(:disabled) {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .step-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .step-val {
+            min-width: 28px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+
+        .total-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0 18px;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 14px;
+        }
+
+        /* =========================================================
+           6. MODALS
+        ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #111115;
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+        }
+
+        .modal-box-lg {
+            max-width: 720px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid #3f3f46;
+            background: #18181f;
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+        .qr-panel {
+            background: #ffffff;
+            color: #09090b;
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 14px auto;
+            max-width: 260px;
+            min-height: 220px;
+            text-align: center;
+        }
+
+        .upi-copy-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #0c0c10;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 8px 8px 8px 12px;
+            margin-bottom: 14px;
+        }
+
+        .upi-copy-row .mono {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 14px;
+            color: var(--gold-bright);
+        }
+
+        .copy-fixed-btn {
+            width: 84px;
+            flex-shrink: 0;
+        }
+
+        details.guide {
+            background: #0d0d12;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        details.guide summary {
+            cursor: pointer;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 13px;
+            list-style: none;
+        }
+
+        details.guide summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.guide ul {
+            margin: 10px 0 2px;
+            padding-left: 18px;
+            line-height: 1.65;
+        }
+
+        /* Ticket item in My Tickets */
+        .ticket-item {
+            background: #0d0d12;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .ticket-preview-img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-gold);
+            margin: 12px 0;
+            display: block;
+        }
+
+        /* =========================================================
+           7. HOST DASHBOARD
+        ========================================================= */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .kpi-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-family: var(--font-serif);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 820px) {
+            .two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .toolbar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-btn {
+            border: 1px solid #32323a;
+            background: #141419;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--gold);
+            color: #09090b;
+            border-color: var(--gold);
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 780px;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: top;
+        }
+
+        th {
+            background: #16161c;
+            color: var(--gold);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .actions-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .host-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #0d0d12;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-top: 8px;
+        }
+
+        .backup-stats {
+            background: #0d0d12;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .backup-stat-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 0;
+        }
+
+        .grid-2-inputs {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 520px) {
+            .grid-2-inputs {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .row-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .flex-1 {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        #qr-reader {
+            width: 100%;
+            max-width: 340px;
+            margin: 12px auto 0;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         VIEW 1: AUTHENTICATION PORTAL (DEFAULT FIRST SCREEN)
+    ========================================================= -->
+    <section id="auth-view" class="auth-wrapper">
+        <div class="card card-gold auth-card">
+            <span class="brand-eyebrow">Farewell Party • 2027</span>
+            <h1 class="auth-title">The Last Curtain</h1>
+            <p class="auth-meta">Phoenix Club, Ambala Cantt &bull; 8 Jan 2027 &bull; 5:00 PM – 8:30 PM</p>
+
+            <div class="tabs-row">
+                <button type="button" id="tab-login" class="tab-btn active">Log In</button>
+                <button type="button" id="tab-signup" class="tab-btn">Sign Up</button>
+            </div>
+
+            <div id="auth-error" class="alert alert-error hidden"></div>
+
+            <form id="auth-form" novalidate>
+                <div id="signup-extra-fields" class="hidden">
+                    <div class="field">
+                        <label class="label" for="auth-name">Full Name</label>
+                        <input id="auth-name" type="text" class="input" placeholder="Enter your full name" autocomplete="name">
+                    </div>
+                    <div class="field">
+                        <label class="label" for="auth-phone">Phone Number</label>
+                        <input id="auth-phone" type="tel" class="input" placeholder="10-digit mobile number" autocomplete="tel">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="auth-email">Email Address</label>
+                    <input id="auth-email" type="email" class="input" placeholder="you@example.com" autocomplete="email">
+                </div>
+
+                <div class="field">
+                    <label class="label" for="auth-password">Password</label>
+                    <input id="auth-password" type="password" class="input" placeholder="Enter your password" autocomplete="current-password">
+                </div>
+
+                <div id="signup-confirm-wrap" class="field hidden">
+                    <label class="label" for="auth-confirm">Confirm Password</label>
+                    <input id="auth-confirm" type="password" class="input" placeholder="Re-enter your password" autocomplete="new-password">
+                </div>
+
+                <button type="submit" id="auth-submit-btn" class="btn btn-gold btn-full">Log In</button>
+            </form>
+
+            <p class="auth-footer-link">
+                <span id="auth-toggle-prompt">Don't have an account?</span>
+                <button type="button" id="auth-toggle-btn" class="link-btn">Create Account</button>
+            </p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: CUSTOMER TICKET BOOKING PAGE
+    ========================================================= -->
+    <section id="customer-view" class="hidden">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div>
+                    <div class="font-serif gold-text" style="font-size: 22px; font-weight: 700;">The Last Curtain</div>
+                    <div class="muted-text" style="font-size: 12px;">Welcome, <span id="customer-user-name" style="color:#fff;">Guest</span></div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="badge badge-gold"><span id="seats-remaining">200</span> / 200 Seats Left</span>
+                    <button type="button" id="btn-my-tickets" class="btn btn-gold-outline btn-sm">My Tickets</button>
+                    <button type="button" id="btn-customer-logout" class="btn btn-outline btn-sm">Log Out</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="hero-box">
+                <span class="brand-eyebrow">One Final Evening Together</span>
+                <h1 class="hero-title">Farewell Party 2027</h1>
+                <p class="muted-text" style="font-size: 15px;">Reserve your official pass for the grand farewell celebration at Phoenix Club, Ambala Cantt.</p>
+                <div class="hero-pills">
+                    <span class="badge badge-muted">8 Jan 2027</span>
+                    <span class="badge badge-muted">5:00 PM – 8:30 PM</span>
+                    <span class="badge badge-muted">Phoenix Club, Ambala Cantt</span>
+                </div>
+            </div>
+
+            <div class="card card-gold pass-card">
+                <div class="pass-header">
+                    <div>
+                        <span class="badge badge-gold" style="margin-bottom: 8px;">Official Entry</span>
+                        <h2 style="font-size: 26px; color: #fff;">Farewell Entry Pass</h2>
+                        <p class="muted-text" style="font-size: 13px; margin-top: 4px;">Includes full venue entry, dinner &amp; evening celebration.</p>
+                    </div>
+                    <div class="price-tag">
+                        <div class="price-big">₹1.00</div>
+                        <div class="muted-text" style="font-size: 11px;">per pass (Test Mode)</div>
+                    </div>
+                </div>
+
+                <div class="dress-box">
+                    <strong class="gold-text">Dress Code:</strong> Girls: Western or Traditional Dresses &nbsp;|&nbsp; Boys: Casuals
+                </div>
+
+                <!-- Pass Quantity Stepper -->
+                <div class="stepper-row">
+                    <div class="stepper-info">
+                        <div class="stepper-title">Farewell Entry Passes</div>
+                        <div class="stepper-sub">₹1.00 each (Min 1, Max 10 per booking)</div>
+                    </div>
+                    <div class="stepper-controls">
+                        <button type="button" id="main-pass-minus" class="step-btn" aria-label="Decrease passes">&minus;</button>
+                        <span id="main-pass-qty" class="step-val">1</span>
+                        <button type="button" id="main-pass-plus" class="step-btn" aria-label="Increase passes">+</button>
+                    </div>
+                </div>
+
+                <!-- Flexible Drinks Add-On Stepper -->
+                <div class="stepper-row">
+                    <div class="stepper-info">
+                        <div class="stepper-title">Drinks Add-On <span class="emerald-text" style="font-size: 12px;">(+₹1.00 each, Test Mode)</span></div>
+                        <div class="stepper-sub" id="main-drinks-helper">Selected: 0 of 1 passes with drinks</div>
+                    </div>
+                    <div class="stepper-controls">
+                        <button type="button" id="main-drinks-minus" class="step-btn" aria-label="Decrease drinks">&minus;</button>
+                        <span id="main-drinks-qty" class="step-val">0</span>
+                        <button type="button" id="main-drinks-plus" class="step-btn" aria-label="Increase drinks">+</button>
+                    </div>
+                </div>
+
+                <div class="total-row">
+                    <div>
+                        <div class="muted-text" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;">Total Payable</div>
+                        <div id="main-breakdown" class="muted-text" style="font-size: 12px;">1 pass &bull; 0 drinks</div>
+                    </div>
+                    <div id="main-total" class="price-big">₹1.00</div>
+                </div>
+
+                <button type="button" id="open-checkout-btn" class="btn btn-gold btn-full">Proceed to Checkout</button>
+            </div>
+        </main>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: HOST APPROVAL DASHBOARD
+    ========================================================= -->
+    <section id="host-view" class="hidden">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div>
+                    <div class="font-serif gold-text" style="font-size: 22px; font-weight: 700;">Host Dashboard</div>
+                    <div class="muted-text" style="font-size: 12px;">The Last Curtain &bull; Signed in as <span id="host-user-name" style="color:#fff;">Host</span></div>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" id="btn-host-logout" class="btn btn-outline btn-sm">Log Out</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- 5 KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Approved Seats</div>
+                    <div class="kpi-value" id="kpi-approved">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Pending Requests</div>
+                    <div class="kpi-value" id="kpi-pending" style="color:#fcd34d;">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Revenue</div>
+                    <div class="kpi-value" id="kpi-revenue">₹0.00</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Drinks Ordered</div>
+                    <div class="kpi-value" id="kpi-drinks" style="color: var(--emerald);">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Checked In</div>
+                    <div class="kpi-value" id="kpi-checked-in" style="color: #93c5fd;">0</div>
+                </div>
+            </div>
+
+            <!-- Integrated Entry Scanner -->
+            <div class="card card-gold" style="margin-bottom: 20px;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <h2 class="gold-text" style="font-size: 20px;">Entry Scanner &amp; Verification</h2>
+                        <p class="muted-text" style="font-size: 12px;">Scan a guest's E-Ticket QR code or enter a Booking ID / 12-digit UTR to check entry status.</p>
+                    </div>
+                    <div class="row-flex">
+                        <button type="button" id="btn-start-scanner" class="btn btn-gold btn-sm">Start Camera</button>
+                        <button type="button" id="btn-stop-scanner" class="btn btn-outline btn-sm hidden">Stop Camera</button>
+                    </div>
+                </div>
+
+                <div class="row-flex">
+                    <input type="text" id="manual-scan-input" class="input flex-1 mono" placeholder="Enter Booking ID (e.g. TLC-...) or 12-digit UTR">
+                    <button type="button" id="btn-manual-verify" class="btn btn-gold-outline">Verify Entry</button>
+                </div>
+
+                <div id="qr-reader" class="hidden"></div>
+                <div id="scanner-status-msg" class="muted-text hidden" style="font-size:12px; margin-top:8px; text-align:center;"></div>
+                <div id="scanner-result-banner" class="hidden" style="margin-top: 14px;"></div>
+            </div>
+
+            <!-- Manage Hosts & Data Backup Row -->
+            <div class="two-col">
+                <!-- Manage Hosts Panel -->
+                <div class="card card-gold">
+                    <h2 class="gold-text" style="font-size: 20px; margin-bottom: 4px;">Manage Hosts</h2>
+                    <p class="muted-text" style="font-size: 12px; margin-bottom: 14px;">Add co-hosts who can sign in to approve bookings and scan tickets.</p>
+
+                    <div id="host-add-error" class="alert alert-error hidden"></div>
+
+                    <form id="add-host-form" novalidate>
+                        <div class="grid-2-inputs">
+                            <input type="text" id="new-host-name" class="input" placeholder="Co-Host Name" required>
+                            <input type="email" id="new-host-email" class="input" placeholder="Co-Host Email" required>
+                        </div>
+                        <div class="row-flex" style="margin-bottom: 12px;">
+                            <input type="password" id="new-host-password" class="input flex-1" placeholder="Co-Host Password (min 4 chars)" required>
+                            <button type="submit" class="btn btn-gold">Add Host</button>
+                        </div>
+                    </form>
+
+                    <div id="hosts-list" style="max-height: 220px; overflow-y: auto;"></div>
+                </div>
+
+                <!-- Data Backup & Restore Panel -->
+                <div class="card card-gold" style="display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <h2 class="gold-text" style="font-size: 20px; margin-bottom: 4px;">Data Backup &amp; Restore</h2>
+                        <p class="muted-text" style="font-size: 12px; margin-bottom: 14px;">Export all bookings, users, and co-hosts as JSON, or import to merge safely without losing data.</p>
+
+                        <div class="backup-stats">
+                            <div class="backup-stat-row">
+                                <span class="muted-text">Stored Bookings</span>
+                                <strong id="backup-count-bookings" class="mono gold-text">0</strong>
+                            </div>
+                            <div class="backup-stat-row">
+                                <span class="muted-text">Registered Users</span>
+                                <strong id="backup-count-users" class="mono">0</strong>
+                            </div>
+                            <div class="backup-stat-row">
+                                <span class="muted-text">Active Hosts</span>
+                                <strong id="backup-count-hosts" class="mono emerald-text">1</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row-flex">
+                        <button type="button" id="btn-export-backup" class="btn btn-gold flex-1">Export Backup (.json)</button>
+                        <button type="button" id="btn-import-backup" class="btn btn-gold-outline flex-1">Import Backup (.json)</button>
+                        <input type="file" id="import-backup-input" accept=".json" class="hidden">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="toolbar">
+                <input type="text" id="host-search-input" class="input" style="max-width: 360px;" placeholder="Search by last 4 of UTR, full UTR, ID, name, email...">
+                <div class="filter-pills" id="host-filter-pills">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+                    <button type="button" class="filter-btn" data-filter="approved">Approved</button>
+                    <button type="button" class="filter-btn" data-filter="rejected">Rejected</button>
+                    <button type="button" class="filter-btn" data-filter="checkedin">Checked In</button>
+                </div>
+            </div>
+
+            <!-- Bookings Table -->
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Guest</th>
+                            <th>Booking</th>
+                            <th>Passes / Drinks</th>
+                            <th>Total</th>
+                            <th>12-Digit UTR</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="host-bookings-tbody"></tbody>
+                </table>
+            </div>
+        </main>
+    </section>
+
+    <!-- =========================================================
+         MODAL: CHECKOUT (STEP 1 & STEP 2)
+    ========================================================= -->
+    <div id="checkout-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h2 class="gold-text" style="font-size: 22px;" id="checkout-modal-title">Checkout &mdash; Step 1 of 2</h2>
+                    <p class="muted-text" style="font-size: 12px;">The Last Curtain &bull; Phoenix Club, Ambala Cantt</p>
+                </div>
+                <button type="button" id="close-checkout-btn" class="close-btn" aria-label="Close">&times;</button>
+            </div>
+
+            <!-- Step 1: Details & Quantities -->
+            <div id="checkout-step-1">
+                <div id="co-step1-error" class="alert alert-error hidden"></div>
+
+                <div class="field">
+                    <label class="label" for="co-name">Full Name</label>
+                    <input id="co-name" type="text" class="input" placeholder="Your full name">
+                </div>
+                <div class="grid-2-inputs">
+                    <div class="field" style="margin-bottom:0;">
+                        <label class="label" for="co-email">Email</label>
+                        <input id="co-email" type="email" class="input" placeholder="you@example.com">
+                    </div>
+                    <div class="field" style="margin-bottom:0;">
+                        <label class="label" for="co-phone">Phone</label>
+                        <input id="co-phone" type="tel" class="input" placeholder="10-digit mobile">
+                    </div>
+                </div>
+
+                <div style="margin-top: 14px;">
+                    <div class="stepper-row">
+                        <div class="stepper-info">
+                            <div class="stepper-title">Passes (₹1.00 each)</div>
+                            <div class="stepper-sub">Min 1, Max 10</div>
+                        </div>
+                        <div class="stepper-controls">
+                            <button type="button" id="co-pass-minus" class="step-btn">&minus;</button>
+                            <span id="co-pass-qty" class="step-val">1</span>
+                            <button type="button" id="co-pass-plus" class="step-btn">+</button>
+                        </div>
+                    </div>
+
+                    <div class="stepper-row">
+                        <div class="stepper-info">
+                            <div class="stepper-title">Drinks Add-On (+₹1.00 each)</div>
+                            <div class="stepper-sub" id="co-drinks-helper">Selected: 0 of 1 passes with drinks</div>
+                        </div>
+                        <div class="stepper-controls">
+                            <button type="button" id="co-drinks-minus" class="step-btn">&minus;</button>
+                            <span id="co-drinks-qty" class="step-val">0</span>
+                            <button type="button" id="co-drinks-plus" class="step-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="total-row">
+                    <span class="muted-text" style="font-size: 13px;">Total Payable</span>
+                    <span id="co-step1-total" class="price-big">₹1.00</span>
+                </div>
+
+                <button type="button" id="btn-to-step2" class="btn btn-gold btn-full">Continue to Payment</button>
+            </div>
+
+            <!-- Step 2: FamX UPI QR & Strict 12-Digit UTR -->
+            <div id="checkout-step-2" class="hidden">
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <div class="muted-text" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;">Exact Amount Payable</div>
+                    <div id="co-step2-amount" class="price-big" style="font-size: 34px;">₹1.00</div>
+                </div>
+
+                <div id="upi-qr-box" class="qr-panel"></div>
+
+                <div class="upi-copy-row">
+                    <span class="mono" id="upi-id-text">9996534899@fam</span>
+                    <button type="button" id="btn-copy-upi" class="btn btn-gold btn-sm copy-fixed-btn">Copy</button>
+                </div>
+
+                <div class="alert alert-warning" style="font-size: 12.5px; line-height: 1.5;">
+                    <strong>IMPORTANT:</strong> Enter <strong>ONLY</strong> your exact <strong>12-digit numeric UTR / Ref No.</strong> (NOT the <code>'T...'</code> alphanumeric Transaction ID). If the UTR number does not match the actual payment UTR, your ticket will <strong>NOT</strong> be approved.
+                </div>
+
+                <div id="co-step2-error" class="alert alert-error hidden"></div>
+
+                <div class="field">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <label class="label" for="co-utr" style="margin-bottom:0;">12-Digit Numeric UTR / Ref No.</label>
+                        <span id="utr-digit-counter" class="mono muted-text" style="font-size: 11px;">0 / 12 digits</span>
+                    </div>
+                    <input id="co-utr" type="text" inputmode="numeric" maxlength="16" class="input mono" placeholder="e.g. 435812345678" autocomplete="off">
+                </div>
+
+                <details class="guide">
+                    <summary>&#9662; Where do I find my 12-digit UTR / Ref No.?</summary>
+                    <ul>
+                        <li><strong>Google Pay (GPay):</strong> Open payment &rarr; <em>UPI transaction ID</em> (12 digits).</li>
+                        <li><strong>PhonePe:</strong> Open History &rarr; payment &rarr; look for <em>UTR</em> (12 digits, ignore the ID starting with <code>T</code>).</li>
+                        <li><strong>Paytm:</strong> Passbook &rarr; payment &rarr; <em>UPI Ref No</em> (12 digits).</li>
+                        <li><strong>FamApp / FamX:</strong> Activity &rarr; tap payment &rarr; <em>UTR / Ref No</em> (12 digits).</li>
+                        <li><strong>BHIM:</strong> Transactions &rarr; payment &rarr; <em>UTR / Ref ID</em> (12 digits).</li>
+                    </ul>
+                </details>
+
+                <div class="row-flex">
+                    <button type="button" id="btn-back-step1" class="btn btn-outline">Back</button>
+                    <button type="button" id="btn-submit-booking" class="btn btn-gold flex-1">Submit Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL: MY TICKETS (WITH 1000x520 PNG SAVE ONLY)
+    ========================================================= -->
+    <div id="my-tickets-modal" class="modal-backdrop hidden">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-header">
+                <div>
+                    <h2 class="gold-text" style="font-size: 22px;">My Tickets</h2>
+                    <p class="muted-text" style="font-size: 12px;">Your booking status and downloadable E-Ticket PNG passes.</p>
+                </div>
+                <button type="button" id="close-my-tickets-btn" class="close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div id="my-tickets-list"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL: IMAGE SAVE FALLBACK (iOS / IFRAME)
+    ========================================================= -->
+    <div id="image-fallback-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="gold-text" style="font-size: 18px;">Long-Press to Save Ticket</h3>
+                <button type="button" id="close-fallback-img-btn" class="close-btn" aria-label="Close">&times;</button>
+            </div>
+            <p class="muted-text" style="font-size: 13px; margin-bottom: 12px;">Your browser blocked direct download. Long-press (mobile) or right-click (desktop) the image below to save it.</p>
+            <img id="fallback-ticket-img" class="ticket-preview-img" alt="E-Ticket Preview">
+        </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- =========================================================
+         ISOLATED SCRIPT 1: AUTHENTICATION (SELF-CONTAINED)
+    ========================================================= -->
+    <script id="auth-script">
+        (function () {
+            "use strict";
+
+            var HOST_EMAIL = "bamhotraparth129@gmail.com";
+            var HOST_PASS = "Parth2026@&$";
+            var USERS_KEY = "tlc_users";
+            var HOSTS_KEY = "tlc_hosts";
+            var SESSION_KEY = "tlc_session";
+
+            window.TLC_PRIMARY_HOST_EMAIL = HOST_EMAIL;
+
+            window.TLC_safeGet = function (key, fallback) {
+                try {
+                    var raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (err) {
+                    return fallback;
+                }
+            };
+
+            window.TLC_safeSet = function (key, val) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(val));
+                    return true;
+                } catch (err) {
+                    return false;
+                }
+            };
+
+            window.TLC_getSession = function () {
+                return window.TLC_safeGet(SESSION_KEY, null);
+            };
+
+            window.TLC_showView = function (viewName) {
+                var authView = document.getElementById("auth-view");
+                var custView = document.getElementById("customer-view");
+                var hostView = document.getElementById("host-view");
+                if (authView) authView.classList.toggle("hidden", viewName !== "auth");
+                if (custView) custView.classList.toggle("hidden", viewName !== "customer");
+                if (hostView) hostView.classList.toggle("hidden", viewName !== "host");
+                if (typeof window.TLC_onAuthReady === "function") {
+                    try { window.TLC_onAuthReady(viewName); } catch (e) {}
+                }
+            };
+
+            function initAuth() {
+                var mode = "login";
+                var tabLogin = document.getElementById("tab-login");
+                var tabSignup = document.getElementById("tab-signup");
+                var toggleBtn = document.getElementById("auth-toggle-btn");
+                var togglePrompt = document.getElementById("auth-toggle-prompt");
+                var extraFields = document.getElementById("signup-extra-fields");
+                var confirmWrap = document.getElementById("signup-confirm-wrap");
+                var submitBtn = document.getElementById("auth-submit-btn");
+                var errorBox = document.getElementById("auth-error");
+                var form = document.getElementById("auth-form");
+
+                function setError(msg) {
+                    if (!errorBox) return;
+                    if (!msg) {
+                        errorBox.textContent = "";
+                        errorBox.classList.add("hidden");
+                    } else {
+                        errorBox.textContent = msg;
+                        errorBox.classList.remove("hidden");
+                    }
+                }
+
+                function setMode(nextMode) {
+                    mode = nextMode;
+                    var isSignup = mode === "signup";
+                    tabLogin.classList.toggle("active", !isSignup);
+                    tabSignup.classList.toggle("active", isSignup);
+                    extraFields.classList.toggle("hidden", !isSignup);
+                    confirmWrap.classList.toggle("hidden", !isSignup);
+                    submitBtn.textContent = isSignup ? "Create Account" : "Log In";
+                    togglePrompt.textContent = isSignup ? "Already have an account?" : "Don't have an account?";
+                    toggleBtn.textContent = isSignup ? "Log In" : "Create Account";
+                    setError("");
+                }
+
+                tabLogin.addEventListener("click", function () { setMode("login"); });
+                tabSignup.addEventListener("click", function () { setMode("signup"); });
+                toggleBtn.addEventListener("click", function () {
+                    setMode(mode === "login" ? "signup" : "login");
+                });
+
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    setError("");
+
+                    var email = String(document.getElementById("auth-email").value || "").trim().toLowerCase();
+                    var password = String(document.getElementById("auth-password").value || "");
+
+                    if (!email || !password) {
+                        setError("Please enter your email address and password.");
+                        return;
+                    }
+
+                    if (mode === "signup") {
+                        var name = String(document.getElementById("auth-name").value || "").trim();
+                        var phone = String(document.getElementById("auth-phone").value || "").trim();
+                        var confirmPass = String(document.getElementById("auth-confirm").value || "");
+
+                        if (!name || !phone) {
+                            setError("Please fill in your full name and phone number.");
+                            return;
+                        }
+                        if (password.length < 4) {
+                            setError("Password must be at least 4 characters.");
+                            return;
+                        }
+                        if (password !== confirmPass) {
+                            setError("Passwords do not match.");
+                            return;
+                        }
+
+                        var hostsList = window.TLC_safeGet(HOSTS_KEY, []);
+                        var isReservedHost = (email === HOST_EMAIL.toLowerCase()) ||
+                            (Array.isArray(hostsList) && hostsList.some(function (h) {
+                                return String(h.email || "").trim().toLowerCase() === email;
+                            }));
+
+                        if (isReservedHost) {
+                            setError("Unable to create account with this email.");
+                            return;
+                        }
+
+                        var users = window.TLC_safeGet(USERS_KEY, []);
+                        if (!Array.isArray(users)) users = [];
+                        if (users.some(function (u) { return String(u.email || "").trim().toLowerCase() === email; })) {
+                            setError("An account with this email already exists.");
+                            return;
+                        }
+
+                        var newUser = {
+                            name: name,
+                            email: email,
+                            phone: phone,
+                            password: password,
+                            createdAt: new Date().toISOString()
+                        };
+                        users.push(newUser);
+                        window.TLC_safeSet(USERS_KEY, users);
+                        window.TLC_safeSet(SESSION_KEY, {
+                            name: newUser.name,
+                            email: newUser.email,
+                            phone: newUser.phone,
+                            role: "customer"
+                        });
+                        form.reset();
+                        window.TLC_showView("customer");
+                        return;
+                    }
+
+                    // LOGIN FLOW
+                    if (email === HOST_EMAIL.toLowerCase() && password === HOST_PASS) {
+                        window.TLC_safeSet(SESSION_KEY, {
+                            name: "Primary Host",
+                            email: HOST_EMAIL,
+                            phone: "",
+                            role: "host"
+                        });
+                        form.reset();
+                        window.TLC_showView("host");
+                        return;
+                    }
+
+                    var coHosts = window.TLC_safeGet(HOSTS_KEY, []);
+                    if (Array.isArray(coHosts)) {
+                        var matchedHost = coHosts.find(function (h) {
+                            return String(h.email || "").trim().toLowerCase() === email && h.password === password;
+                        });
+                        if (matchedHost) {
+                            window.TLC_safeSet(SESSION_KEY, {
+                                name: matchedHost.name || "Co-Host",
+                                email: matchedHost.email,
+                                phone: "",
+                                role: "host"
+                            });
+                            form.reset();
+                            window.TLC_showView("host");
+                            return;
+                        }
+                    }
+
+                    var storedUsers = window.TLC_safeGet(USERS_KEY, []);
+                    if (Array.isArray(storedUsers)) {
+                        var matchedUser = storedUsers.find(function (u) {
+                            return String(u.email || "").trim().toLowerCase() === email && u.password === password;
+                        });
+                        if (matchedUser) {
+                            window.TLC_safeSet(SESSION_KEY, {
+                                name: matchedUser.name,
+                                email: matchedUser.email,
+                                phone: matchedUser.phone || "",
+                                role: "customer"
+                            });
+                            form.reset();
+                            window.TLC_showView("customer");
+                            return;
+                        }
+                    }
+
+                    setError("Invalid email or password.");
+                });
+
+                function handleLogout() {
+                    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+                    if (typeof window.TLC_stopScanner === "function") {
+                        try { window.TLC_stopScanner(); } catch (e) {}
+                    }
+                    setMode("login");
+                    window.TLC_showView("auth");
+                }
+
+                var custLogout = document.getElementById("btn-customer-logout");
+                var hostLogout = document.getElementById("btn-host-logout");
+                if (custLogout) custLogout.addEventListener("click", handleLogout);
+                if (hostLogout) hostLogout.addEventListener("click", handleLogout);
+
+                // Restore existing session on load
+                var existing = window.TLC_getSession();
+                if (existing && existing.role === "host") {
+                    window.TLC_showView("host");
+                } else if (existing && existing.role === "customer") {
+                    window.TLC_showView("customer");
+                } else {
+                    window.TLC_showView("auth");
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initAuth);
+            } else {
+                initAuth();
+            }
+        })();
+    </script>
+
+    <!-- =========================================================
+         ISOLATED SCRIPT 2: APP, TICKETS, CHECKOUT, SCANNER & ADMIN
+    ========================================================= -->
+    <script id="app-script">
+        (function () {
+            "use strict";
+
+            var USERS_KEY = "tlc_users";
+            var HOSTS_KEY = "tlc_hosts";
+            var BOOKINGS_KEY = "tlc_bookings";
+            var PRIMARY_HOST_EMAIL = window.TLC_PRIMARY_HOST_EMAIL || "bamhotraparth129@gmail.com";
+            var CAPACITY = 200;
+            var PASS_PRICE = 1.00;
+            var DRINK_PRICE = 1.00;
+            var UPI_ID = "9996534899@fam";
+            var VENUE = "Phoenix Club, Ambala Cantt";
+            var EVENT_DATE = "8 Jan 2027";
+            var EVENT_TIME = "5:00 PM – 8:30 PM";
+            var DRESS_CODE = "Girls: Western or Traditional Dresses | Boys: Casuals";
+
+            var state = {
+                passQty: 1,
+                drinksQty: 0,
+                hostFilter: "all",
+                hostSearch: "",
+                scannerInstance: null,
+                ticketDataUrls: {}
+            };
+
+            function safeNum(val) {
+                var n = parseFloat(String(val == null ? "" : val).replace(/[^\d.-]/g, ""));
+                return isNaN(n) ? 0 : n;
+            }
+
+            function normStatus(val) {
+                return String(val || "pending").trim().toLowerCase();
+            }
+
+            function cleanUtr(val) {
+                return String(val || "").replace(/[\s-]/g, "");
+            }
+
+            function escapeHtml(str) {
+                return String(str == null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function getBookings() {
+                var list = window.TLC_safeGet(BOOKINGS_KEY, []);
+                return Array.isArray(list) ? list : [];
+            }
+
+            function saveBookings(list) {
+                window.TLC_safeSet(BOOKINGS_KEY, list);
+            }
+
+            function getUsers() {
+                var list = window.TLC_safeGet(USERS_KEY, []);
+                return Array.isArray(list) ? list : [];
+            }
+
+            function saveUsers(list) {
+                window.TLC_safeSet(USERS_KEY, list);
+            }
+
+            function getHosts() {
+                var list = window.TLC_safeGet(HOSTS_KEY, []);
+                return Array.isArray(list) ? list : [];
+            }
+
+            function saveHosts(list) {
+                window.TLC_safeSet(HOSTS_KEY, list);
+            }
+
+            function showToast(msg) {
+                var el = document.getElementById("toast");
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add("show");
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(function () {
+                    el.classList.remove("show");
+                }, 2600);
+            }
+
+            function copyText(text, btnEl, resetLabel) {
+                try {
+                    var ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    if (btnEl) {
+                        var old = resetLabel || btnEl.textContent;
+                        btnEl.textContent = "Copied!";
+                        setTimeout(function () { btnEl.textContent = old; }, 1600);
+                    }
+                    showToast("Copied to clipboard!");
+                } catch (e) {
+                    showToast("Unable to copy automatically.");
+                }
+            }
+
+            function setBoxError(id, msg) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                if (!msg) {
+                    el.textContent = "";
+                    el.classList.add("hidden");
+                } else {
+                    el.textContent = msg;
+                    el.classList.remove("hidden");
+                }
+            }
+
+            function setBodyLock(locked) {
+                document.body.classList.toggle("modal-open", !!locked);
+            }
+
+            function calcTotal() {
+                return (state.passQty * PASS_PRICE) + (state.drinksQty * DRINK_PRICE);
+            }
+
+            function syncQuantityUI() {
+                if (state.passQty < 1) state.passQty = 1;
+                if (state.passQty > 10) state.passQty = 10;
+                if (state.drinksQty < 0) state.drinksQty = 0;
+                if (state.drinksQty > state.passQty) state.drinksQty = state.passQty;
+
+                var totalFixed = calcTotal().toFixed(2);
+                var helperText = "Selected: " + state.drinksQty + " of " + state.passQty + " passes with drinks";
+
+                document.getElementById("main-pass-qty").textContent = String(state.passQty);
+                document.getElementById("main-drinks-qty").textContent = String(state.drinksQty);
+                document.getElementById("main-drinks-helper").textContent = helperText;
+                document.getElementById("main-breakdown").textContent =
+                    state.passQty + " pass" + (state.passQty === 1 ? "" : "es") +
+                    " • " + state.drinksQty + " drink" + (state.drinksQty === 1 ? "" : "s");
+                document.getElementById("main-total").textContent = "₹" + totalFixed;
+
+                document.getElementById("main-pass-minus").disabled = state.passQty <= 1;
+                document.getElementById("main-pass-plus").disabled = state.passQty >= 10;
+                document.getElementById("main-drinks-minus").disabled = state.drinksQty <= 0;
+                document.getElementById("main-drinks-plus").disabled = state.drinksQty >= state.passQty;
+
+                document.getElementById("co-pass-qty").textContent = String(state.passQty);
+                document.getElementById("co-drinks-qty").textContent = String(state.drinksQty);
+                document.getElementById("co-drinks-helper").textContent = helperText;
+                document.getElementById("co-step1-total").textContent = "₹" + totalFixed;
+                document.getElementById("co-step2-amount").textContent = "₹" + totalFixed;
+
+                document.getElementById("co-pass-minus").disabled = state.passQty <= 1;
+                document.getElementById("co-pass-plus").disabled = state.passQty >= 10;
+                document.getElementById("co-drinks-minus").disabled = state.drinksQty <= 0;
+                document.getElementById("co-drinks-plus").disabled = state.drinksQty >= state.passQty;
+            }
+
+            function updateCapacityUI() {
+                var bookings = getBookings();
+                var approvedSeats = bookings.reduce(function (sum, b) {
+                    return normStatus(b.status) === "approved" ? sum + safeNum(b.quantity) : sum;
+                }, 0);
+                var left = Math.max(0, CAPACITY - approvedSeats);
+                var el = document.getElementById("seats-remaining");
+                if (el) el.textContent = String(left);
+            }
+
+            function renderUpiQr() {
+                var box = document.getElementById("upi-qr-box");
+                if (!box) return;
+                var totalFixed = calcTotal().toFixed(2);
+                var upiUri = "upi://pay?pa=" + UPI_ID + "&pn=The%20Last%20Curtain&am=" + totalFixed + "&cu=INR";
+                box.innerHTML = "";
+
+                try {
+                    if (typeof QRCode === "function") {
+                        new QRCode(box, {
+                            text: upiUri,
+                            width: 196,
+                            height: 196,
+                            colorDark: "#09090b",
+                            colorLight: "#ffffff"
+                        });
+                        return;
+                    }
+                } catch (err) {}
+
+                box.innerHTML =
+                    '<div style="padding:10px; color:#18181b;">' +
+                        '<div style="font-weight:800; font-size:14px; margin-bottom:6px;">QR Unavailable</div>' +
+                        '<div style="font-size:12px; color:#3f3f46;">Copy <strong>' + UPI_ID + '</strong> below and pay exactly <strong>₹' + totalFixed + '</strong> manually.</div>' +
+                    '</div>';
+            }
+
+            /* =========================================================
+               1000x520 CANVAS E-TICKET GENERATOR (TWO DISTINCT DESIGNS)
+            ========================================================= */
+            function roundRect(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.lineTo(x + w - r, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                ctx.lineTo(x + w, y + h - r);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                ctx.lineTo(x + r, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.closePath();
+            }
+
+            function drawDeterministicQr(ctx, seedText, x, y, size) {
+                ctx.fillStyle = "#ffffff";
+                roundRect(ctx, x, y, size, size, 14);
+                ctx.fill();
+
+                var pad = 16;
+                var modules = 21;
+                var cell = (size - pad * 2) / modules;
+                var hash = 2166136261;
+                for (var i = 0; i < seedText.length; i++) {
+                    hash ^= seedText.charCodeAt(i);
+                    hash = Math.imul(hash, 16777619);
+                }
+
+                function drawFinder(fx, fy) {
+                    ctx.fillStyle = "#09090b";
+                    ctx.fillRect(x + pad + fx * cell, y + pad + fy * cell, 7 * cell, 7 * cell);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(x + pad + (fx + 1) * cell, y + pad + (fy + 1) * cell, 5 * cell, 5 * cell);
+                    ctx.fillStyle = "#09090b";
+                    ctx.fillRect(x + pad + (fx + 2) * cell, y + pad + (fy + 2) * cell, 3 * cell, 3 * cell);
+                }
+
+                drawFinder(0, 0);
+                drawFinder(modules - 7, 0);
+                drawFinder(0, modules - 7);
+
+                ctx.fillStyle = "#09090b";
+                for (var r = 0; r < modules; r++) {
+                    for (var c = 0; c < modules; c++) {
+                        var inTopLeft = r < 8 && c < 8;
+                        var inTopRight = r < 8 && c >= modules - 8;
+                        var inBotLeft = r >= modules - 8 && c < 8;
+                        if (inTopLeft || inTopRight || inBotLeft) continue;
+                        hash ^= (r * 31 + c * 17);
+                        hash = Math.imul(hash, 16777619);
+                        if ((hash >>> 0) % 2 === 0) {
+                            ctx.fillRect(x + pad + c * cell, y + pad + r * cell, cell + 0.4, cell + 0.4);
+                        }
+                    }
+                }
+            }
+
+            function generateTicketDataUrl(booking) {
+                var canvas = document.createElement("canvas");
+                canvas.width = 1000;
+                canvas.height = 520;
+                var ctx = canvas.getContext("2d");
+
+                var drinks = safeNum(booking.drinks);
+                var hasDrinks = drinks > 0;
+
+                // Background gradient
+                var bg = ctx.createLinearGradient(0, 0, 1000, 520);
+                if (hasDrinks) {
+                    bg.addColorStop(0, "#071a14");
+                    bg.addColorStop(0.55, "#0b1113");
+                    bg.addColorStop(1, "#181408");
+                } else {
+                    bg.addColorStop(0, "#0a0a0d");
+                    bg.addColorStop(1, "#17140d");
+                }
+                ctx.fillStyle = bg;
+                roundRect(ctx, 0, 0, 1000, 520, 26);
+                ctx.fill();
+
+                // Outer border
+                ctx.lineWidth = hasDrinks ? 6 : 4;
+                ctx.strokeStyle = hasDrinks ? "#10b981" : "#d4af37";
+                roundRect(ctx, 16, 16, 968, 488, 22);
+                ctx.stroke();
+
+                // Inner dashed tear line
+                ctx.save();
+                ctx.setLineDash([8, 8]);
+                ctx.strokeStyle = hasDrinks ? "rgba(16,185,129,0.5)" : "rgba(212,175,55,0.45)";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(690, 42);
+                ctx.lineTo(690, 478);
+                ctx.stroke();
+                ctx.restore();
+
+                // Top badge pill
+                ctx.fillStyle = hasDrinks ? "rgba(16,185,129,0.22)" : "rgba(212,175,55,0.16)";
+                roundRect(ctx, 48, 46, hasDrinks ? 290 : 250, 38, 19);
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = hasDrinks ? "#10b981" : "#d4af37";
+                ctx.stroke();
+
+                ctx.font = "bold 15px -apple-system, BlinkMacSystemFont, sans-serif";
+                ctx.fillStyle = hasDrinks ? "#6ee7b7" : "#f3d26b";
+                ctx.fillText(
+                    hasDrinks ? ("ENTRY PASS + DRINKS (x" + drinks + ")") : "STANDARD ENTRY PASS",
+                    66,
+                    71
+                );
+
+                // Event title
+                ctx.font = "bold 54px Georgia, serif";
+                ctx.fillStyle = "#ffffff";
+                ctx.fillText("The Last Curtain", 48, 144);
+
+                ctx.font = "18px -apple-system, BlinkMacSystemFont, sans-serif";
+                ctx.fillStyle = "#d4af37";
+                ctx.fillText("FAREWELL PARTY 2027  •  OFFICIAL E-TICKET", 48, 178);
+
+                // Guest Name
+                ctx.font = "13px -apple-system, BlinkMacSystemFont, sans-serif";
+                ctx.fillStyle = "#a1a1aa";
+                ctx.fillText("GUEST NAME", 48, 232);
+                ctx.font = "bold 30px Georgia, serif";
+                ctx.fillStyle = "#ffffff";
+                ctx.fillText(String(booking.name || "Guest").slice(0, 26), 48, 268);
+
+                // Info Grid
+                ctx.font = "13px -apple-system, BlinkMacSystemFont, sans-serif";
+                ctx.fillStyle = "#a1a1aa";
+                ctx.fillText("VENUE", 48, 322);
+                ctx.fillText("DATE & TIME", 360, 322);
+                ctx.font = "bold 18px -apple-system, BlinkMacSystemFont, sans-serif";
+                ctx.fillStyle = "#f4f4f5";
+                ctx.fillText(VENUE, 48, 348);
+                ctx.fillText(EVENT_DATE + " • " + EVENT_TIME, 360, 348);
+
+                ctx.font = "13px -apple-system, BlinkMacSystemFont, sans-serif";
+                ctx.fillStyle = "#a1a1aa";
+                ctx.fillText("PASSES", 48, 400);
+                ctx.fillText("DRINKS ACCESS", 190, 400);
+                ctx.fillText("BOOKING ID", 420, 400);
+
+                ctx.font = "bold 20px monospace";
+                ctx.fillStyle = "#f3d26b";
+                ctx.fillText(String(booking.quantity || 1) + " Pass", 48, 428);
+                ctx.fillStyle = hasDrinks ? "#6ee7b7" : "#a1a1aa";
+                ctx.fillText(hasDrinks ? ("INCLUDED (x" + drinks + ")") : "NO DRINKS INCLUDED", 190, 428);
+                ctx.fillStyle = "#ffffff";
+                ctx.fillText(String(booking.bookingId || ""), 420, 428);
+
+                // Dress Code Footer
+                ctx.font = "14px -apple-system, BlinkMacSystemFont, sans-serif";
+                ctx.fillStyle = "#d4af37";
+                ctx.fillText("Dress Code: " + DRESS_CODE, 48, 474);
+
+                // Right QR Section
+                var qrSeed = String(booking.bookingId || "") + "|" + String(booking.utr || "");
+                drawDeterministicQr(ctx, qrSeed, 738, 120, 210);
+
+                ctx.textAlign = "center";
+                ctx.font = "bold 14px -apple-system, BlinkMacSystemFont, sans-serif";
+                ctx.fillStyle = hasDrinks ? "#6ee7b7" : "#d4af37";
+                ctx.fillText("SCAN AT ENTRY", 843, 364);
+                ctx.font = "14px monospace";
+                ctx.fillStyle = "#e4e4e7";
+                ctx.fillText(String(booking.bookingId || ""), 843, 392);
+                ctx.font = "12px -apple-system, BlinkMacSystemFont, sans-serif";
+                ctx.fillStyle = "#a1a1aa";
+                ctx.fillText("Verified Paid • ₹" + safeNum(booking.totalAmount).toFixed(2), 843, 420);
+                ctx.textAlign = "left";
+
+                return canvas.toDataURL("image/png");
+            }
+
+            function downloadTicketPng(booking) {
+                var dataUrl = generateTicketDataUrl(booking);
+                var fileName = "The-Last-Curtain-Ticket-" + booking.bookingId + ".png";
+                try {
+                    var bin = atob(dataUrl.split(",")[1]);
+                    var arr = new Uint8Array(bin.length);
+                    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+                    var blob = new Blob([arr], { type: "image/png" });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement("a");
+                    a.href = url;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+                    showToast("E-Ticket saved!");
+                } catch (err) {
+                    document.getElementById("fallback-ticket-img").src = dataUrl;
+                    document.getElementById("image-fallback-modal").classList.remove("hidden");
+                }
+            }
+
+            /* =========================================================
+               MY TICKETS MODAL
+            ========================================================= */
+            function renderMyTickets() {
+                var session = window.TLC_getSession();
+                var listEl = document.getElementById("my-tickets-list");
+                if (!session || !listEl) return;
+
+                var myBookings = getBookings().filter(function (b) {
+                    return String(b.email || "").trim().toLowerCase() === String(session.email || "").trim().toLowerCase();
+                }).slice().reverse();
+
+                if (myBookings.length === 0) {
+                    listEl.innerHTML =
+                        '<div style="text-align:center; padding:32px 16px;" class="muted-text">' +
+                            '<div style="font-size:15px; color:#fff; margin-bottom:6px;">No tickets yet</div>' +
+                            '<div style="font-size:13px;">Book your Farewell Entry Pass to see it here.</div>' +
+                        '</div>';
+                    return;
+                }
+
+                listEl.innerHTML = myBookings.map(function (b) {
+                    var st = normStatus(b.status);
+                    var badgeClass = st === "approved" ? "badge-emerald" : (st === "rejected" ? "badge-crimson" : "badge-amber");
+                    var label = b.checkedIn ? "Checked In" : st.toUpperCase();
+                    var previewHtml = "";
+                    if (st === "approved") {
+                        var url = generateTicketDataUrl(b);
+                        state.ticketDataUrls[b.bookingId] = url;
+                        previewHtml =
+                            '<img src="' + url + '" class="ticket-preview-img" alt="E-Ticket ' + escapeHtml(b.bookingId) + '">' +
+                            '<button type="button" class="btn btn-gold btn-full btn-save-ticket" data-id="' + escapeHtml(b.bookingId) + '">Save Ticket (.png)</button>';
+                    } else if (st === "pending") {
+                        previewHtml = '<div class="muted-text" style="font-size:12px; margin-top:8px;">Your UTR is being verified by the host. Once approved, your E-Ticket PNG will appear here.</div>';
+                    }
+
+                    return '' +
+                        '<div class="ticket-item">' +
+                            '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">' +
+                                '<strong class="mono gold-text" style="font-size:14px;">' + escapeHtml(b.bookingId) + '</strong>' +
+                                '<span class="badge ' + badgeClass + '">' + escapeHtml(label) + '</span>' +
+                            '</div>' +
+                            '<div class="muted-text" style="font-size:13px; line-height:1.6;">' +
+                                'Passes: <strong style="color:#fff;">' + safeNum(b.quantity) + '</strong> &bull; ' +
+                                'Drinks: <strong style="color:#fff;">' + safeNum(b.drinks) + '</strong> &bull; ' +
+                                'Total: <strong class="gold-text">₹' + safeNum(b.totalAmount).toFixed(2) + '</strong><br>' +
+                                'UTR: <span class="mono">' + escapeHtml(b.utr) + '</span>' +
+                            '</div>' +
+                            previewHtml +
+                        '</div>';
+                }).join("");
+            }
+
+            /* =========================================================
+               HOST DASHBOARD: KPI, TABLE, HOSTS, BACKUP, SCANNER
+            ========================================================= */
+            function updateHostKPIs() {
+                var bookings = getBookings();
+                var approvedSeats = 0, pendingCount = 0, totalRev = 0, totalDrinks = 0, totalCheckedIn = 0;
+
+                bookings.forEach(function (b) {
+                    var st = normStatus(b.status);
+                    var qty = safeNum(b.quantity);
+                    var drk = safeNum(b.drinks);
+                    var amt = safeNum(b.totalAmount);
+                    if (st === "approved") {
+                        approvedSeats += qty;
+                        totalRev += amt;
+                        totalDrinks += drk;
+                    } else if (st === "pending") {
+                        pendingCount += 1;
+                    }
+                    if (b.checkedIn) totalCheckedIn += 1;
+                });
+
+                document.getElementById("kpi-approved").textContent = String(approvedSeats);
+                document.getElementById("kpi-pending").textContent = String(pendingCount);
+                document.getElementById("kpi-revenue").textContent = "₹" + totalRev.toFixed(2);
+                document.getElementById("kpi-drinks").textContent = String(totalDrinks);
+                document.getElementById("kpi-checked-in").textContent = String(totalCheckedIn);
+            }
+
+            function renderHostsList() {
+                var listEl = document.getElementById("hosts-list");
+                if (!listEl) return;
+                var hosts = getHosts();
+
+                var html =
+                    '<div class="host-item" style="border-color:rgba(212,175,55,0.4);">' +
+                        '<div style="min-width:0;">' +
+                            '<div style="font-size:13px; font-weight:700; color:#fff;">Primary Host</div>' +
+                            '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(PRIMARY_HOST_EMAIL) + '</div>' +
+                        '</div>' +
+                        '<span class="badge badge-gold">Primary Owner</span>' +
+                    '</div>';
+
+                hosts.forEach(function (h) {
+                    html +=
+                        '<div class="host-item">' +
+                            '<div style="min-width:0;">' +
+                                '<div style="font-size:13px; font-weight:700; color:#fff;">' + escapeHtml(h.name) + '</div>' +
+                                '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(h.email) + '</div>' +
+                            '</div>' +
+                            '<button type="button" class="btn btn-danger btn-sm btn-remove-host" data-email="' + escapeHtml(h.email) + '">Remove</button>' +
+                        '</div>';
+                });
+
+                listEl.innerHTML = html;
+            }
+
+            function updateBackupCounts() {
+                document.getElementById("backup-count-bookings").textContent = String(getBookings().length);
+                document.getElementById("backup-count-users").textContent = String(getUsers().length);
+                document.getElementById("backup-count-hosts").textContent = String(getHosts().length + 1);
+            }
+
+            function buildMailBody(b) {
+                return "Hi " + b.name + ",\n\n" +
+                    "Your booking for The Last Curtain — Farewell Party 2027 is APPROVED!\n\n" +
+                    "Booking ID: " + b.bookingId + "\n" +
+                    "Venue: " + VENUE + "\n" +
+                    "Date: " + EVENT_DATE + " (" + EVENT_TIME + ")\n" +
+                    "Passes: " + safeNum(b.quantity) + "\n" +
+                    "Drinks Included: " + safeNum(b.drinks) + "\n" +
+                    "Total Paid: ₹" + safeNum(b.totalAmount).toFixed(2) + "\n" +
+                    "UTR / Ref No: " + b.utr + "\n" +
+                    "Dress Code: " + DRESS_CODE + "\n\n" +
+                    "Log in to the website and open 'My Tickets' to save your official E-Ticket PNG.\n\nSee you there!\nTeam The Last Curtain";
+            }
+
+            function renderBookingsTable() {
+                var tbody = document.getElementById("host-bookings-tbody");
+                if (!tbody) return;
+                var q = state.hostSearch.trim().toLowerCase();
+                var f = state.hostFilter;
+
+                var list = getBookings().filter(function (b) {
+                    var st = normStatus(b.status);
+                    if (f === "checkedin" && !b.checkedIn) return false;
+                    if (f !== "all" && f !== "checkedin" && st !== f) return false;
+                    if (!q) return true;
+                    var hay = [b.bookingId, b.name, b.email, b.phone, b.utr].join(" ").toLowerCase();
+                    return hay.indexOf(q) !== -1;
+                }).slice().reverse();
+
+                if (list.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:28px; color:#a1a1aa;">No matching bookings found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = list.map(function (b) {
+                    var st = normStatus(b.status);
+                    var badgeClass = st === "approved" ? "badge-emerald" : (st === "rejected" ? "badge-crimson" : "badge-amber");
+                    var subject = encodeURIComponent("Your E-Ticket — The Last Curtain (" + b.bookingId + ")");
+                    var body = encodeURIComponent(buildMailBody(b));
+                    var mailtoHref = "mailto:" + encodeURIComponent(b.email || "") + "?subject=" + subject + "&body=" + body;
+
+                    return '' +
+                        '<tr>' +
+                            '<td>' +
+                                '<strong style="color:#fff;">' + escapeHtml(b.name) + '</strong><br>' +
+                                '<span class="muted-text" style="font-size:11px;">' + escapeHtml(b.email) + '</span><br>' +
+                                '<span class="muted-text" style="font-size:11px;">' + escapeHtml(b.phone || "") + '</span>' +
+                            '</td>' +
+                            '<td class="mono gold-text">' + escapeHtml(b.bookingId) + '</td>' +
+                            '<td>' + safeNum(b.quantity) + ' pass / ' + safeNum(b.drinks) + ' drink' + (safeNum(b.drinks) === 1 ? "" : "s") + '</td>' +
+                            '<td class="mono">₹' + safeNum(b.totalAmount).toFixed(2) + '</td>' +
+                            '<td class="mono">' + escapeHtml(b.utr) + '</td>' +
+                            '<td>' +
+                                '<span class="badge ' + badgeClass + '">' + st.toUpperCase() + '</span>' +
+                                (b.checkedIn ? '<div style="margin-top:4px;"><span class="badge badge-gold">Checked In</span></div>' : '') +
+                            '</td>' +
+                            '<td>' +
+                                '<div class="actions-wrap">' +
+                                    (st !== "approved" ? '<button type="button" class="btn btn-emerald btn-sm btn-approve" data-id="' + escapeHtml(b.bookingId) + '">Approve</button>' : '') +
+                                    (st !== "rejected" ? '<button type="button" class="btn btn-danger btn-sm btn-reject" data-id="' + escapeHtml(b.bookingId) + '">Reject</button>' : '') +
+                                    '<a href="' + mailtoHref + '" target="_blank" rel="noopener" class="btn btn-gold-outline btn-sm">Send Ticket Email</a>' +
+                                    '<button type="button" class="btn btn-outline btn-sm btn-copy-email" data-id="' + escapeHtml(b.bookingId) + '">Copy Email</button>' +
+                                '</div>' +
+                            '</td>' +
+                        '</tr>';
+                }).join("");
+            }
+
+            function renderHostDashboard() {
+                updateHostKPIs();
+                renderHostsList();
+                updateBackupCounts();
+                renderBookingsTable();
+                updateCapacityUI();
+            }
+
+            /* =========================================================
+               INTEGRATED QR & MANUAL ENTRY SCANNER
+            ========================================================= */
+            function showScannerResult(rawInput) {
+                var banner = document.getElementById("scanner-result-banner");
+                if (!banner) return;
+                var query = String(rawInput || "").trim();
+                var token = query.split("|")[0].trim().toLowerCase();
+                var cleanQueryUtr = cleanUtr(query).toLowerCase();
+
+                var found = getBookings().find(function (b) {
+                    return String(b.bookingId || "").trim().toLowerCase() === token ||
+                        cleanUtr(b.utr).toLowerCase() === cleanQueryUtr;
+                });
+
+                banner.classList.remove("hidden");
+
+                if (!found) {
+                    banner.className = "alert alert-error";
+                    banner.innerHTML = '<strong>Invalid / Entry Not Found</strong><br>No booking matched <code>' + escapeHtml(query) + '</code>.';
+                    return;
+                }
+
+                var st = normStatus(found.status);
+                var details = '<div style="margin-top:6px; font-size:13px;">Guest: <strong>' + escapeHtml(found.name) + '</strong> &bull; ID: <span class="mono">' + escapeHtml(found.bookingId) + '</span> &bull; Passes: <strong>' + safeNum(found.quantity) + '</strong> &bull; Drinks: <strong>' + safeNum(found.drinks) + '</strong></div>';
+
+                if (found.checkedIn) {
+                    banner.className = "alert alert-warning";
+                    banner.innerHTML = '<strong>Already Checked In</strong>' + details;
+                } else if (st === "approved") {
+                    banner.className = "alert alert-success";
+                    banner.innerHTML = '<strong>Valid Entry — Approved</strong>' + details +
+                        '<div style="margin-top:10px;"><button type="button" class="btn btn-emerald btn-sm btn-mark-checkin" data-id="' + escapeHtml(found.bookingId) + '">Mark Checked In</button></div>';
+                } else if (st === "pending") {
+                    banner.className = "alert alert-warning";
+                    banner.innerHTML = '<strong>Payment Pending Approval</strong>' + details +
+                        '<div style="margin-top:10px;"><button type="button" class="btn btn-gold btn-sm btn-scan-approve" data-id="' + escapeHtml(found.bookingId) + '">Approve Now</button></div>';
+                } else {
+                    banner.className = "alert alert-error";
+                    banner.innerHTML = '<strong>Booking Rejected</strong>' + details;
+                }
+            }
+
+            window.TLC_stopScanner = function () {
+                var readerEl = document.getElementById("qr-reader");
+                var startBtn = document.getElementById("btn-start-scanner");
+                var stopBtn = document.getElementById("btn-stop-scanner");
+                if (state.scannerInstance) {
+                    try {
+                        state.scannerInstance.stop().catch(function () {});
+                    } catch (e) {}
+                    state.scannerInstance = null;
+                }
+                if (readerEl) readerEl.classList.add("hidden");
+                if (startBtn) startBtn.classList.remove("hidden");
+                if (stopBtn) stopBtn.classList.add("hidden");
+            };
+
+            function startScanner() {
+                var readerEl = document.getElementById("qr-reader");
+                var msgEl = document.getElementById("scanner-status-msg");
+                var startBtn = document.getElementById("btn-start-scanner");
+                var stopBtn = document.getElementById("btn-stop-scanner");
+                msgEl.classList.remove("hidden");
+
+                if (typeof Html5Qrcode !== "function") {
+                    msgEl.textContent = "Camera QR library unavailable. Please use the Manual Booking ID / UTR lookup above.";
+                    return;
+                }
+
+                readerEl.classList.remove("hidden");
+                startBtn.classList.add("hidden");
+                stopBtn.classList.remove("hidden");
+                msgEl.textContent = "Starting camera...";
+
+                try {
+                    state.scannerInstance = new Html5Qrcode("qr-reader");
+                    state.scannerInstance.start(
+                        { facingMode: "environment" },
+                        { fps: 10, qrbox: { width: 220, height: 220 } },
+                        function (decodedText) {
+                            msgEl.textContent = "Scanned: " + decodedText;
+                            showScannerResult(decodedText);
+                        },
+                        function () {}
+                    ).then(function () {
+                        msgEl.textContent = "Point camera at the guest's E-Ticket QR code.";
+                    }).catch(function () {
+                        msgEl.textContent = "Camera permission denied or unavailable. Use manual lookup above.";
+                        window.TLC_stopScanner();
+                    });
+                } catch (err) {
+                    msgEl.textContent = "Unable to start camera scanner. Use manual lookup above.";
+                    window.TLC_stopScanner();
+                }
+            }
+
+            /* =========================================================
+               AUTH READY HOOK & EVENT BINDINGS
+            ========================================================= */
+            window.TLC_onAuthReady = function (viewName) {
+                var session = window.TLC_getSession();
+                if (viewName === "customer" && session) {
+                    document.getElementById("customer-user-name").textContent = session.name || "Guest";
+                    updateCapacityUI();
+                    syncQuantityUI();
+                } else if (viewName === "host" && session) {
+                    document.getElementById("host-user-name").textContent = session.name || "Host";
+                    renderHostDashboard();
+                }
+            };
+
+            function initApp() {
+                // Main & Checkout Stepper listeners
+                document.getElementById("main-pass-minus").addEventListener("click", function () { state.passQty -= 1; syncQuantityUI(); });
+                document.getElementById("main-pass-plus").addEventListener("click", function () { state.passQty += 1; syncQuantityUI(); });
+                document.getElementById("main-drinks-minus").addEventListener("click", function () { state.drinksQty -= 1; syncQuantityUI(); });
+                document.getElementById("main-drinks-plus").addEventListener("click", function () { state.drinksQty += 1; syncQuantityUI(); });
+
+                document.getElementById("co-pass-minus").addEventListener("click", function () { state.passQty -= 1; syncQuantityUI(); });
+                document.getElementById("co-pass-plus").addEventListener("click", function () { state.passQty += 1; syncQuantityUI(); });
+                document.getElementById("co-drinks-minus").addEventListener("click", function () { state.drinksQty -= 1; syncQuantityUI(); });
+                document.getElementById("co-drinks-plus").addEventListener("click", function () { state.drinksQty += 1; syncQuantityUI(); });
+
+                // Open / Close Checkout Modal
+                var coModal = document.getElementById("checkout-modal");
+                var step1 = document.getElementById("checkout-step-1");
+                var step2 = document.getElementById("checkout-step-2");
+                var coTitle = document.getElementById("checkout-modal-title");
+
+                function openCheckout() {
+                    var session = window.TLC_getSession() || {};
+                    document.getElementById("co-name").value = session.name || "";
+                    document.getElementById("co-email").value = session.email || "";
+                    document.getElementById("co-phone").value = session.phone || "";
+                    setBoxError("co-step1-error", "");
+                    setBoxError("co-step2-error", "");
+                    step1.classList.remove("hidden");
+                    step2.classList.add("hidden");
+                    coTitle.innerHTML = "Checkout &mdash; Step 1 of 2";
+                    syncQuantityUI();
+                    coModal.classList.remove("hidden");
+                    setBodyLock(true);
+                }
+
+                function closeCheckout() {
+                    coModal.classList.add("hidden");
+                    setBodyLock(false);
+                }
+
+                document.getElementById("open-checkout-btn").addEventListener("click", openCheckout);
+                document.getElementById("close-checkout-btn").addEventListener("click", closeCheckout);
+
+                // Step 1 -> Step 2
+                document.getElementById("btn-to-step2").addEventListener("click", function () {
+                    var name = document.getElementById("co-name").value.trim();
+                    var email = document.getElementById("co-email").value.trim();
+                    var phone = document.getElementById("co-phone").value.trim();
+                    if (!name || !email || !phone) {
+                        setBoxError("co-step1-error", "Please fill in your name, email, and phone number.");
+                        return;
+                    }
+                    setBoxError("co-step1-error", "");
+                    step1.classList.add("hidden");
+                    step2.classList.remove("hidden");
+                    coTitle.innerHTML = "Checkout &mdash; Step 2 of 2";
+                    syncQuantityUI();
+                    renderUpiQr();
+                });
+
+                document.getElementById("btn-back-step1").addEventListener("click", function () {
+                    step2.classList.add("hidden");
+                    step1.classList.remove("hidden");
+                    coTitle.innerHTML = "Checkout &mdash; Step 1 of 2";
+                });
+
+                document.getElementById("btn-copy-upi").addEventListener("click", function () {
+                    copyText(UPI_ID, this, "Copy");
+                });
+
+                // Live 12-digit numeric UTR cleaner & counter
+                var utrInput = document.getElementById("co-utr");
+                var utrCounter = document.getElementById("utr-digit-counter");
+                utrInput.addEventListener("input", function () {
+                    var cleaned = cleanUtr(this.value).replace(/\D/g, "").slice(0, 12);
+                    this.value = cleaned;
+                    utrCounter.textContent = cleaned.length + " / 12 digits";
+                    utrCounter.style.color = cleaned.length === 12 ? "#10b981" : "#a1a1aa";
+                });
+
+                // Submit Booking
+                document.getElementById("btn-submit-booking").addEventListener("click", function () {
+                    setBoxError("co-step2-error", "");
+                    var utr = cleanUtr(utrInput.value);
+                    if (!/^\d{12}$/.test(utr)) {
+                        setBoxError("co-step2-error", "Please enter a valid 12-digit numeric UTR / Ref No. (digits only).");
+                        return;
+                    }
+
+                    var bookings = getBookings();
+                    var dup = bookings.some(function (b) {
+                        return cleanUtr(b.utr).toLowerCase() === utr.toLowerCase();
+                    });
+                    if (dup) {
+                        setBoxError("co-step2-error", "This UTR / Ref No. has already been submitted.");
+                        return;
+                    }
+
+                    var newBooking = {
+                        bookingId: "TLC-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(10 + Math.random() * 89),
+                        name: document.getElementById("co-name").value.trim(),
+                        email: document.getElementById("co-email").value.trim().toLowerCase(),
+                        phone: document.getElementById("co-phone").value.trim(),
+                        quantity: state.passQty,
+                        drinks: state.drinksQty,
+                        totalAmount: Number(calcTotal().toFixed(2)),
+                        utr: utr,
+                        status: "pending",
+                        checkedIn: false,
+                        createdAt: new Date().toISOString()
+                    };
+
+                    bookings.push(newBooking);
+                    saveBookings(bookings);
+                    utrInput.value = "";
+                    utrCounter.textContent = "0 / 12 digits";
+                    utrCounter.style.color = "#a1a1aa";
+                    closeCheckout();
+                    updateCapacityUI();
+                    renderHostDashboard();
+                    showToast("Booking submitted! ID: " + newBooking.bookingId);
+                });
+
+                // My Tickets Modal
+                var ticketsModal = document.getElementById("my-tickets-modal");
+                document.getElementById("btn-my-tickets").addEventListener("click", function () {
+                    renderMyTickets();
+                    ticketsModal.classList.remove("hidden");
+                    setBodyLock(true);
+                });
+                document.getElementById("close-my-tickets-btn").addEventListener("click", function () {
+                    ticketsModal.classList.add("hidden");
+                    setBodyLock(false);
+                });
+                document.getElementById("my-tickets-list").addEventListener("click", function (e) {
+                    var btn = e.target.closest(".btn-save-ticket");
+                    if (!btn) return;
+                    var id = btn.getAttribute("data-id");
+                    var booking = getBookings().find(function (b) { return b.bookingId === id; });
+                    if (booking) downloadTicketPng(booking);
+                });
+                document.getElementById("close-fallback-img-btn").addEventListener("click", function () {
+                    document.getElementById("image-fallback-modal").classList.add("hidden");
+                });
+
+                // Host Search & Filter
+                document.getElementById("host-search-input").addEventListener("input", function () {
+                    state.hostSearch = this.value || "";
+                    renderBookingsTable();
+                });
+                document.getElementById("host-filter-pills").addEventListener("click", function (e) {
+                    var btn = e.target.closest(".filter-btn");
+                    if (!btn) return;
+                    state.hostFilter = btn.getAttribute("data-filter") || "all";
+                    document.querySelectorAll(".filter-btn").forEach(function (el) {
+                        el.classList.toggle("active", el === btn);
+                    });
+                    renderBookingsTable();
+                });
+
+                // Host Bookings Table Actions
+                document.getElementById("host-bookings-tbody").addEventListener("click", function (e) {
+                    var approveBtn = e.target.closest(".btn-approve");
+                    var rejectBtn = e.target.closest(".btn-reject");
+                    var copyBtn = e.target.closest(".btn-copy-email");
+
+                    if (approveBtn || rejectBtn) {
+                        var id = (approveBtn || rejectBtn).getAttribute("data-id");
+                        var newStatus = approveBtn ? "approved" : "rejected";
+                        var list = getBookings();
+                        var idx = list.findIndex(function (b) { return b.bookingId === id; });
+                        if (idx !== -1) {
+                            list[idx].status = newStatus;
+                            saveBookings(list);
+                            renderHostDashboard();
+                            showToast("Booking " + id + " marked as " + newStatus + ".");
+                        }
+                    } else if (copyBtn) {
+                        var cid = copyBtn.getAttribute("data-id");
+                        var booking = getBookings().find(function (b) { return b.bookingId === cid; });
+                        if (booking) copyText(buildMailBody(booking), copyBtn, "Copy Email");
+                    }
+                });
+
+                // Scanner Events
+                document.getElementById("btn-start-scanner").addEventListener("click", startScanner);
+                document.getElementById("btn-stop-scanner").addEventListener("click", window.TLC_stopScanner);
+                document.getElementById("btn-manual-verify").addEventListener("click", function () {
+                    showScannerResult(document.getElementById("manual-scan-input").value);
+                });
+                document.getElementById("scanner-result-banner").addEventListener("click", function (e) {
+                    var checkBtn = e.target.closest(".btn-mark-checkin");
+                    var appBtn = e.target.closest(".btn-scan-approve");
+                    if (checkBtn) {
+                        var id = checkBtn.getAttribute("data-id");
+                        var list = getBookings();
+                        var idx = list.findIndex(function (b) { return b.bookingId === id; });
+                        if (idx !== -1) {
+                            list[idx].checkedIn = true;
+                            saveBookings(list);
+                            renderHostDashboard();
+                            showScannerResult(id);
+                            showToast("Checked in: " + id);
+                        }
+                    } else if (appBtn) {
+                        var aid = appBtn.getAttribute("data-id");
+                        var alist = getBookings();
+                        var aidx = alist.findIndex(function (b) { return b.bookingId === aid; });
+                        if (aidx !== -1) {
+                            alist[aidx].status = "approved";
+                            saveBookings(alist);
+                            renderHostDashboard();
+                            showScannerResult(aid);
+                            showToast("Approved: " + aid);
+                        }
+                    }
+                });
+
+                // Manage Hosts
+                document.getElementById("add-host-form").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    setBoxError("host-add-error", "");
+                    var nameEl = document.getElementById("new-host-name");
+                    var emailEl = document.getElementById("new-host-email");
+                    var passEl = document.getElementById("new-host-password");
+
+                    var name = nameEl.value.trim();
+                    var email = emailEl.value.trim().toLowerCase();
+                    var password = passEl.value;
+
+                    if (!name || !email || !password) {
+                        setBoxError("host-add-error", "Please fill in name, email, and password.");
+                        return;
+                    }
+                    if (password.length < 4) {
+                        setBoxError("host-add-error", "Password must be at least 4 characters.");
+                        return;
+                    }
+                    if (email === PRIMARY_HOST_EMAIL.toLowerCase()) {
+                        setBoxError("host-add-error", "This email is already the Primary Owner.");
+                        return;
+                    }
+                    var hosts = getHosts();
+                    if (hosts.some(function (h) { return String(h.email || "").trim().toLowerCase() === email; })) {
+                        setBoxError("host-add-error", "A co-host with this email already exists.");
+                        return;
+                    }
+
+                    hosts.push({ name: name, email: email, password: password, addedAt: new Date().toISOString() });
+                    saveHosts(hosts);
+                    nameEl.value = "";
+                    emailEl.value = "";
+                    passEl.value = "";
+                    renderHostsList();
+                    updateBackupCounts();
+                    showToast("Co-host added: " + name);
+                });
+
+                document.getElementById("hosts-list").addEventListener("click", function (e) {
+                    var rmBtn = e.target.closest(".btn-remove-host");
+                    if (!rmBtn) return;
+                    var targetEmail = String(rmBtn.getAttribute("data-email") || "").trim().toLowerCase();
+                    if (!targetEmail || targetEmail === PRIMARY_HOST_EMAIL.toLowerCase()) return;
+                    saveHosts(getHosts().filter(function (h) {
+                        return String(h.email || "").trim().toLowerCase() !== targetEmail;
+                    }));
+                    renderHostsList();
+                    updateBackupCounts();
+                    showToast("Co-host removed.");
+                });
+
+                // Data Backup & Restore
+                document.getElementById("btn-export-backup").addEventListener("click", function () {
+                    var payload = {
+                        app: "The Last Curtain",
+                        exportedAt: new Date().toISOString(),
+                        tlc_users: getUsers(),
+                        tlc_hosts: getHosts(),
+                        tlc_bookings: getBookings()
+                    };
+                    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement("a");
+                    a.href = url;
+                    a.download = "the-last-curtain-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+                    showToast("Backup exported!");
+                });
+
+                document.getElementById("btn-import-backup").addEventListener("click", function () {
+                    document.getElementById("import-backup-input").click();
+                });
+
+                document.getElementById("import-backup-input").addEventListener("change", function () {
+                    var file = this.files && this.files[0];
+                    if (!file) return;
+                    var inputEl = this;
+                    var reader = new FileReader();
+                    reader.onload = function (evt) {
+                        try {
+                            var data = JSON.parse(String(evt.target.result || "{}"));
+
+                            if (Array.isArray(data.tlc_users)) {
+                                var userMap = {};
+                                getUsers().forEach(function (u) { userMap[String(u.email || "").trim().toLowerCase()] = u; });
+                                data.tlc_users.forEach(function (u) {
+                                    var k = String(u.email || "").trim().toLowerCase();
+                                    if (k && !userMap[k]) userMap[k] = u;
+                                });
+                                saveUsers(Object.keys(userMap).map(function (k) { return userMap[k]; }));
+                            }
+
+                            if (Array.isArray(data.tlc_hosts)) {
+                                var hostMap = {};
+                                getHosts().forEach(function (h) { hostMap[String(h.email || "").trim().toLowerCase()] = h; });
+                                data.tlc_hosts.forEach(function (h) {
+                                    var k = String(h.email || "").trim().toLowerCase();
+                                    if (k && k !== PRIMARY_HOST_EMAIL.toLowerCase() && !hostMap[k]) hostMap[k] = h;
+                                });
+                                saveHosts(Object.keys(hostMap).map(function (k) { return hostMap[k]; }));
+                            }
+
+                            if (Array.isArray(data.tlc_bookings)) {
+                                var current = getBookings();
+                                var seenIds = {};
+                                var seenUtrs = {};
+                                current.forEach(function (b) {
+                                    if (b.bookingId) seenIds[String(b.bookingId).toLowerCase()] = true;
+                                    if (b.utr) seenUtrs[cleanUtr(b.utr).toLowerCase()] = true;
+                                });
+                                data.tlc_bookings.forEach(function (b) {
+                                    var idk = String(b.bookingId || "").toLowerCase();
+                                    var utrk = cleanUtr(b.utr).toLowerCase();
+                                    if ((idk && seenIds[idk]) || (utrk && seenUtrs[utrk])) return;
+                                    if (idk) seenIds[idk] = true;
+                                    if (utrk) seenUtrs[utrk] = true;
+                                    current.push(b);
+                                });
+                                saveBookings(current);
+                            }
+
+                            renderHostDashboard();
+                            showToast("Backup restored & merged safely!");
+                        } catch (err) {
+                            showToast("Invalid JSON backup file.");
+                        } finally {
+                            inputEl.value = "";
+                        }
+                    };
+                    reader.readAsText(file);
+                });
+
+                // Hydrate active session view if auth-script already showed it
+                var session = window.TLC_getSession();
+                if (session && session.role === "customer") {
+                    window.TLC_onAuthReady("customer");
+                } else if (session && session.role === "host") {
+                    window.TLC_onAuthReady("host");
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
