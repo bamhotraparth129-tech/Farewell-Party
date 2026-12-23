@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Curtain — Farewell Party</title>
+
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- QRCode.js CDN (Client-Side QR Generation) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+    <!-- Html5Qrcode CDN (Host Camera QR Scanner) -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+
+    <!-- Critical Inline Fallback CSS -->
+    <style>
+        :root {
+            --obsidian: #09090b;
+            --charcoal: #0d0d10;
+            --card-bg: rgba(20, 20, 24, 0.92);
+            --gold: #d4af37;
+            --gold-bright: #eab308;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --border-gold: rgba(212, 175, 55, 0.34);
+        }
+
+        html, body {
+            background-color: var(--obsidian);
+            color: #f4f4f5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', Georgia, "Times New Roman", serif;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f3e19c 0%, #d4af37 50%, #b5891b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .glass-card-gold {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #e5c455 0%, #d4af37 55%, #b88c1e 100%);
+            color: #09090b;
+            font-weight: 700;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-gold:hover {
+            opacity: 0.95;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.38);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        .hero-radial {
+            background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.15) 0%, rgba(9, 9, 11, 0) 60%), var(--obsidian);
+        }
+
+        .input-dark {
+            background-color: var(--charcoal);
+            color: #f4f4f5;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-dark:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+        }
+
+        details.utr-guide summary {
+            list-style: none;
+            cursor: pointer;
+        }
+        details.utr-guide summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen">
+
+    <!-- =================================================================== -->
+    <!-- 1. AUTH-FIRST LANDING PAGE (#auth-view)                             -->
+    <!-- =================================================================== -->
+    <section id="auth-view" class="hero-radial min-h-screen flex items-center justify-center px-4 py-10">
+        <div class="glass-card-gold w-full max-w-md rounded-2xl p-6 sm:p-8 text-center">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/30">
+                Phoenix Club &bull; 8 Jan 2027
+            </span>
+            <h1 class="font-display gold-gradient-text text-3xl sm:text-4xl font-bold mt-4">The Last Curtain</h1>
+            <p class="text-zinc-400 text-sm mt-1.5 mb-6">Farewell Party &bull; Sign in or create an account to book your pass</p>
+
+            <!-- Login / Sign Up Tabs -->
+            <div class="grid grid-cols-2 gap-1.5 bg-[#0d0d10] p-1.5 rounded-xl border border-white/10 mb-5">
+                <button type="button" id="tab-login" class="py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-[#d4af37] text-[#09090b]">
+                    Log In
+                </button>
+                <button type="button" id="tab-signup" class="py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-zinc-400 hover:text-zinc-100">
+                    Sign Up
+                </button>
+            </div>
+
+            <div id="auth-error" class="hidden mb-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-left text-xs text-red-300"></div>
+
+            <form id="auth-form" class="space-y-4 text-left" novalidate>
+                <div id="signup-extra-fields" class="hidden space-y-4">
+                    <div>
+                        <label for="auth-name" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Full Name</label>
+                        <input type="text" id="auth-name" placeholder="Enter your full name" class="input-dark w-full rounded-xl px-4 py-3 text-sm">
+                    </div>
+                    <div>
+                        <label for="auth-phone" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Phone Number</label>
+                        <input type="tel" id="auth-phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="input-dark w-full rounded-xl px-4 py-3 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="auth-email" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Email Address</label>
+                    <input type="email" id="auth-email" placeholder="you@example.com" required class="input-dark w-full rounded-xl px-4 py-3 text-sm">
+                </div>
+
+                <div>
+                    <label for="auth-password" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Password</label>
+                    <input type="password" id="auth-password" placeholder="Enter your password" required class="input-dark w-full rounded-xl px-4 py-3 text-sm">
+                </div>
+
+                <div id="signup-confirm-wrap" class="hidden">
+                    <label for="auth-confirm" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Confirm Password</label>
+                    <input type="password" id="auth-confirm" placeholder="Re-enter your password" class="input-dark w-full rounded-xl px-4 py-3 text-sm">
+                </div>
+
+                <button type="submit" id="auth-submit-btn" class="btn-gold w-full rounded-xl py-3 text-sm">
+                    Log In
+                </button>
+            </form>
+
+            <div class="mt-5 text-sm text-zinc-400">
+                <button type="button" id="auth-toggle-btn" class="text-[#d4af37] font-semibold underline hover:text-[#eab308]">
+                    Don't have an account? Sign Up
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. CUSTOMER TICKET BUYING PAGE (#customer-view)                     -->
+    <!-- =================================================================== -->
+    <div id="customer-view" class="hidden min-h-screen flex flex-col">
+        <header class="sticky top-0 z-20 bg-[#09090b]/90 backdrop-blur-md border-b border-white/10">
+            <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+                <span class="font-display gold-gradient-text text-xl sm:text-2xl font-bold">The Last Curtain</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-open-tickets" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#d4af37]/40 text-[#d4af37] hover:bg-[#d4af37]/10 transition">
+                        My Tickets
+                    </button>
+                    <button type="button" id="btn-customer-logout" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 border border-white/10 text-zinc-200 hover:bg-white/10 transition">
+                        Log Out
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero-radial pt-10 pb-6 px-4 text-center">
+            <div class="max-w-3xl mx-auto">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/30">
+                    Test Mode &bull; ₹1.00 Pricing
+                </span>
+                <h1 class="font-display text-3xl sm:text-5xl font-bold text-white mt-4 leading-tight">
+                    One Final Night to <span class="gold-gradient-text italic">Remember</span>
+                </h1>
+                <p class="text-zinc-400 text-sm sm:text-base mt-3">
+                    Phoenix Club, Ambala Cantt &nbsp;&bull;&nbsp; Friday, 8 January 2027
+                </p>
+
+                <div class="glass-card-gold max-w-md mx-auto rounded-2xl p-4 mt-6">
+                    <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+                        <span class="text-zinc-400">Live Seat Availability</span>
+                        <span class="text-zinc-200"><strong id="seats-remaining" class="text-[#d4af37] font-bold">200</strong> / 200 seats left</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                        <div id="capacity-fill" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, #b88c1e, #eab308);"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="flex-1 px-4 pb-16 pt-2">
+            <div class="max-w-2xl mx-auto">
+                <div class="glass-card-gold rounded-2xl p-6 sm:p-8 transition hover:border-[#d4af37]/60">
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-white/10">
+                        <div>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/30 mb-2">
+                                Official Entry
+                            </span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Farewell Entry Pass</h2>
+                            <p class="text-zinc-400 text-sm mt-1">Full evening access, music, stage performances &amp; dinner.</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold text-[#d4af37]">₹1.00</div>
+                            <div class="text-xs text-zinc-500 mt-0.5">Test Mode</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5">
+                        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 text-sm">
+                            <div class="text-[11px] uppercase tracking-wider text-[#d4af37] font-bold mb-1">Venue &amp; Date</div>
+                            <div class="text-zinc-200">Phoenix Club, Ambala Cantt</div>
+                            <div class="text-zinc-400 text-xs mt-0.5">8 January 2027</div>
+                        </div>
+                        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 text-sm">
+                            <div class="text-[11px] uppercase tracking-wider text-[#d4af37] font-bold mb-1">Dress Code</div>
+                            <div class="text-zinc-200 text-xs leading-relaxed">
+                                Girls: Western or Traditional Dresses | Boys: Casuals
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="page-qty" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Number of Passes</label>
+                        <select id="page-qty" class="input-dark w-full rounded-xl px-4 py-3 text-sm">
+                            <option value="1">1 Pass (₹1.00)</option>
+                            <option value="2">2 Passes (₹2.00)</option>
+                            <option value="3">3 Passes (₹3.00)</option>
+                            <option value="4">4 Passes (₹4.00)</option>
+                            <option value="5">5 Passes (₹5.00)</option>
+                        </select>
+                    </div>
+
+                    <div class="rounded-xl border border-[#d4af37]/30 bg-[#d4af37]/[0.06] p-4 mb-5">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div>
+                                <span class="text-sm font-semibold text-white">Drinks Add-On</span>
+                                <span class="block text-[11px] text-zinc-400">(+₹1.00 each, max 1 per pass)</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-[#0d0d10] border border-white/10 rounded-xl p-1">
+                                <button type="button" id="page-drinks-minus" aria-label="Decrease drinks" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed text-white font-bold text-base flex items-center justify-center transition">&minus;</button>
+                                <span id="page-drinks-count" class="w-7 text-center font-mono text-sm font-bold text-[#d4af37]">0</span>
+                                <button type="button" id="page-drinks-plus" aria-label="Increase drinks" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed text-white font-bold text-base flex items-center justify-center transition">+</button>
+                            </div>
+                        </div>
+                        <p id="page-drinks-hint" class="text-[11px] text-zinc-300">
+                            Selected: 0 of 1 passes with drinks
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-between rounded-xl bg-[#0d0d10] border border-white/10 px-4 py-3.5 mb-5">
+                        <span class="text-sm text-zinc-400">Total Payable (Test Mode)</span>
+                        <span id="page-total" class="text-2xl font-bold text-[#d4af37]">₹1.00</span>
+                    </div>
+
+                    <button type="button" id="btn-open-checkout" class="btn-gold w-full rounded-xl py-3.5 text-sm sm:text-base">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CHECKOUT MODAL (STEP 1, STEP 2 & STEP 3)                            -->
+    <!-- =================================================================== -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card-gold w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10 mb-5">
+                <div class="flex items-center gap-2">
+                    <span id="pill-step-1" class="px-3 py-1 rounded-full text-xs font-bold bg-[#d4af37] text-[#09090b]">1. Details</span>
+                    <span id="pill-step-2" class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-400">2. Payment</span>
+                </div>
+                <button type="button" id="btn-close-checkout" aria-label="Close" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center text-lg leading-none transition">
+                    &times;
+                </button>
+            </div>
+
+            <!-- STEP 1 -->
+            <form id="checkout-step-1" class="space-y-4" novalidate>
+                <div id="co-step1-error" class="hidden rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-xs text-red-300"></div>
+
+                <div>
+                    <label for="co-name" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Full Name</label>
+                    <input type="text" id="co-name" required class="input-dark w-full rounded-xl px-4 py-2.5 text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="co-email" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Email Address</label>
+                        <input type="email" id="co-email" required class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label for="co-phone" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Phone Number</label>
+                        <input type="tel" id="co-phone" inputmode="numeric" maxlength="10" required class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <div>
+                        <label for="co-qty" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Number of Passes</label>
+                        <select id="co-qty" class="input-dark w-full rounded-xl px-3 py-2.5 text-sm">
+                            <option value="1">1 Pass</option>
+                            <option value="2">2 Passes</option>
+                            <option value="3">3 Passes</option>
+                            <option value="4">4 Passes</option>
+                            <option value="5">5 Passes</option>
+                        </select>
+                    </div>
+                    <div class="rounded-xl border border-[#d4af37]/30 bg-[#d4af37]/[0.06] p-3">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div>
+                                <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-200">Drinks Add-On</span>
+                                <span class="block text-[10px] text-zinc-400">(+₹1.00 each, max 1 per pass)</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-[#0d0d10] border border-white/10 rounded-lg p-1">
+                                <button type="button" id="co-drinks-minus" aria-label="Decrease drinks" class="w-7 h-7 rounded-md bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center transition">&minus;</button>
+                                <span id="co-drinks-count" class="w-6 text-center font-mono text-xs font-bold text-[#d4af37]">0</span>
+                                <button type="button" id="co-drinks-plus" aria-label="Increase drinks" class="w-7 h-7 rounded-md bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center transition">+</button>
+                            </div>
+                        </div>
+                        <p id="co-drinks-hint" class="text-[10px] text-zinc-300">Selected: 0 of 1 passes with drinks</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between rounded-xl bg-[#0d0d10] border border-white/10 px-4 py-3">
+                    <div>
+                        <span class="block text-sm text-zinc-400">Amount to Pay</span>
+                        <span id="co-step1-summary" class="block text-[11px] text-zinc-500">1 Pass &bull; Drinks Not Included</span>
+                    </div>
+                    <span id="co-step1-total" class="text-xl font-bold text-[#d4af37]">₹1.00</span>
+                </div>
+
+                <button type="submit" class="btn-gold w-full rounded-xl py-3 text-sm">
+                    Continue to Payment
+                </button>
+            </form>
+
+            <!-- STEP 2 -->
+            <form id="checkout-step-2" class="hidden space-y-4" novalidate>
+                <div class="rounded-2xl border border-[#d4af37]/30 bg-[#d4af37]/[0.06] p-4 text-center">
+                    <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Scan &amp; Pay Exact Amount</div>
+                    <div id="co-pay-amount" class="text-3xl font-bold text-[#d4af37] mt-0.5">₹1.00</div>
+
+                    <div class="bg-white p-3 rounded-2xl inline-flex items-center justify-center w-[224px] h-[224px] mx-auto my-3 shadow-xl">
+                        <div id="co-qr-container" class="flex items-center justify-center"></div>
+                        <div id="co-qr-fallback" class="hidden text-zinc-800 text-xs leading-relaxed p-3 border border-dashed border-zinc-400 rounded-xl bg-zinc-100">
+                            <strong class="block text-sm mb-1">QR Unavailable</strong>
+                            Copy <span class="font-mono font-semibold">9996534899@fam</span> below and pay exactly <strong id="co-qr-fallback-amount">₹1.00</strong> manually.
+                        </div>
+                    </div>
+
+                    <div class="text-[11px] text-zinc-400">UPI ID (Payee: The Last Curtain)</div>
+                    <div class="flex items-center justify-between gap-2 bg-[#0d0d10] border border-white/10 rounded-xl pl-3.5 pr-1.5 py-1.5 mt-1.5">
+                        <span class="font-mono text-sm text-zinc-100 break-all text-left">9996534899@fam</span>
+                        <button type="button" id="btn-copy-upi" class="w-20 shrink-0 py-1.5 px-2 rounded-lg text-xs font-semibold border border-[#d4af37]/40 text-[#d4af37] hover:bg-[#d4af37]/15 transition">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div id="co-step2-error" class="hidden rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-xs text-red-300"></div>
+
+                <!-- High-Visibility UTR Warning Callout -->
+                <div class="rounded-xl border border-amber-400/50 bg-amber-500/10 p-3.5 text-left">
+                    <div class="flex items-start gap-2.5">
+                        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"></path>
+                        </svg>
+                        <div class="space-y-1">
+                            <div class="text-xs font-bold uppercase tracking-wide text-amber-300">
+                                IMPORTANT: Enter Exact 12-Digit UTR
+                            </div>
+                            <p class="text-[11px] text-amber-100/90 leading-relaxed">
+                                Enter <strong>ONLY the 12-digit numeric UTR / UPI Ref No.</strong> (not the "T..." Transaction ID). If the UTR number doesn't match the actual payment UTR, your ticket will <strong>NOT</strong> be approved.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <label for="co-utr" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">12-Digit UTR / UPI Ref No.</label>
+                        <span id="co-utr-counter" class="text-[11px] font-mono font-semibold text-zinc-400">0 / 12 digits</span>
+                    </div>
+                    <input type="text" id="co-utr" inputmode="numeric" maxlength="16" placeholder="e.g. 435812345678 (12 digits only)" required class="input-dark font-mono w-full rounded-xl px-4 py-3 text-sm tracking-wider">
+
+                    <details class="utr-guide mt-2.5 rounded-xl border border-white/10 bg-white/[0.03] overflow-hidden">
+                        <summary class="px-3.5 py-2.5 text-xs font-semibold text-[#d4af37] flex items-center justify-between">
+                            <span>Where do I find my UTR / Transaction ID?</span>
+                            <span class="text-sm leading-none">+</span>
+                        </summary>
+                        <div class="px-3.5 pb-3.5 pt-2 border-t border-white/10 text-xs text-zinc-400 space-y-1.5 leading-relaxed">
+                            <p>Open your UPI app, tap the completed transaction, and copy the 12-digit reference number:</p>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li><strong class="text-zinc-200">Google Pay (GPay):</strong> Tap payment &rarr; <em>UPI transaction ID</em>.</li>
+                                <li><strong class="text-zinc-200">PhonePe:</strong> History &rarr; select payment &rarr; <em>UTR</em>.</li>
+                                <li><strong class="text-zinc-200">Paytm:</strong> Passbook &rarr; select payment &rarr; <em>UPI Ref No.</em></li>
+                                <li><strong class="text-zinc-200">FamApp / FamX:</strong> Transactions &rarr; tap payment &rarr; <em>Ref / UTR ID</em>.</li>
+                                <li><strong class="text-zinc-200">BHIM / Other Banks:</strong> Payment details &rarr; <em>RRN / UPI Ref ID</em>.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button type="button" id="btn-back-step1" class="flex-1 py-3 rounded-xl text-sm font-semibold bg-white/5 border border-white/10 text-zinc-200 hover:bg-white/10 transition">
+                        Back
+                    </button>
+                    <button type="submit" class="btn-gold flex-[2] py-3 rounded-xl text-sm">
+                        Submit Payment
+                    </button>
+                </div>
+            </form>
+
+            <!-- STEP 3 -->
+            <div id="checkout-step-3" class="hidden text-center py-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                    Submitted
+                </span>
+                <h3 class="font-display text-2xl font-bold text-white mb-2">Payment Under Review</h3>
+                <p class="text-zinc-400 text-sm mb-6 leading-relaxed">
+                    Your booking <strong id="co-done-id" class="font-mono text-[#d4af37]"></strong> for
+                    <strong id="co-done-amount" class="text-white"></strong> has been recorded.
+                    Once verified, your E-Ticket will be ready in <strong>My Tickets</strong>.
+                </p>
+                <button type="button" id="btn-done-view-tickets" class="btn-gold w-full rounded-xl py-3 text-sm">
+                    View My Tickets
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MY TICKETS MODAL                                                    -->
+    <!-- =================================================================== -->
+    <div id="my-tickets-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card-gold w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10 mb-4 no-print">
+                <h2 class="font-display text-xl font-bold text-[#d4af37]">My Tickets</h2>
+                <button type="button" id="btn-close-tickets" aria-label="Close" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center text-lg leading-none transition">
+                    &times;
+                </button>
+            </div>
+            <div id="my-tickets-list" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- Save Ticket Inline Fallback Modal (iOS / Iframes) -->
+    <div id="save-fallback-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="glass-card-gold w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10 mb-4">
+                <div>
+                    <h3 class="font-display text-lg font-bold text-[#d4af37]">Save E-Ticket Photo</h3>
+                    <p class="text-xs text-zinc-400">Long-press (mobile) or right-click (desktop) the image below to Save.</p>
+                </div>
+                <button type="button" id="btn-close-save-fallback" aria-label="Close" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center text-lg leading-none transition">
+                    &times;
+                </button>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#0d0d10]">
+                <img id="save-fallback-img" alt="The Last Curtain E-Ticket" class="w-full h-auto block">
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 3. HOST APPROVAL DASHBOARD (#host-view)                             -->
+    <!-- =================================================================== -->
+    <div id="host-view" class="hidden min-h-screen flex flex-col bg-[#09090b]">
+        <header class="sticky top-0 z-20 bg-[#09090b]/90 backdrop-blur-md border-b border-white/10">
+            <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-display gold-gradient-text text-xl sm:text-2xl font-bold">The Last Curtain</span>
+                    <span class="text-xs text-zinc-400 font-medium hidden sm:inline">&bull; Host Dashboard</span>
+                </div>
+                <button type="button" id="btn-host-logout" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 border border-white/10 text-zinc-200 hover:bg-white/10 transition">
+                    Log Out
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
+                <div class="glass-card-gold rounded-2xl p-4 sm:p-5">
+                    <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Approved Seats</div>
+                    <div id="kpi-approved" class="text-2xl sm:text-3xl font-bold text-[#d4af37] mt-1">0 / 200</div>
+                </div>
+                <div class="glass-card-gold rounded-2xl p-4 sm:p-5">
+                    <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Pending Requests</div>
+                    <div id="kpi-pending" class="text-2xl sm:text-3xl font-bold text-amber-400 mt-1">0</div>
+                </div>
+                <div class="glass-card-gold rounded-2xl p-4 sm:p-5">
+                    <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Total Revenue</div>
+                    <div id="kpi-revenue" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">₹0.00</div>
+                </div>
+                <div class="glass-card-gold rounded-2xl p-4 sm:p-5">
+                    <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Drinks Ordered</div>
+                    <div id="kpi-drinks" class="text-2xl sm:text-3xl font-bold text-zinc-100 mt-1">0</div>
+                </div>
+                <div class="glass-card-gold rounded-2xl p-4 sm:p-5 col-span-2 sm:col-span-1">
+                    <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Checked In</div>
+                    <div id="kpi-checked-in" class="text-2xl sm:text-3xl font-bold text-sky-400 mt-1">0</div>
+                </div>
+            </div>
+
+            <!-- INTEGRATED ENTRY SCANNER & VERIFICATION PANEL -->
+            <section class="glass-card-gold rounded-2xl p-4 sm:p-5 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+                    <div>
+                        <h2 class="font-display text-lg sm:text-xl font-bold text-[#d4af37]">Entry Scanner &amp; Verification</h2>
+                        <p class="text-xs text-zinc-400 mt-0.5">Scan a guest's E-Ticket QR code or enter their Booking ID / 12-digit UTR.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="btn-start-scanner" class="btn-gold px-4 py-2 rounded-xl text-xs font-bold">
+                            Start Camera Scanner
+                        </button>
+                        <button type="button" id="btn-stop-scanner" class="hidden px-4 py-2 rounded-xl text-xs font-semibold bg-red-500/20 text-red-300 border border-red-500/30 hover:bg-red-500/30 transition">
+                            Stop Camera
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Camera Viewport -->
+                <div id="scanner-viewport-wrap" class="hidden mt-4">
+                    <div id="host-qr-reader" class="w-full max-w-sm mx-auto rounded-xl overflow-hidden border border-[#d4af37]/40 bg-[#0d0d10]"></div>
+                    <p id="scanner-status-msg" class="text-center text-xs text-zinc-400 mt-2"></p>
+                </div>
+
+                <!-- Instant Manual Lookup -->
+                <form id="manual-verify-form" class="mt-4 flex flex-col sm:flex-row gap-2.5" novalidate>
+                    <input type="text" id="manual-verify-input" placeholder="Enter Booking ID (e.g. TLC-123456) or 12-digit UTR" class="input-dark font-mono flex-1 rounded-xl px-4 py-2.5 text-sm">
+                    <button type="submit" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0">
+                        Verify Entry
+                    </button>
+                </form>
+
+                <!-- High-Contrast Verification Result Banner -->
+                <div id="scanner-result-banner" class="hidden mt-4 rounded-xl p-4 border"></div>
+            </section>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#d4af37] text-[#09090b] transition" data-filter="all">All</button>
+                    <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 transition" data-filter="pending">Pending</button>
+                    <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 transition" data-filter="approved">Approved</button>
+                    <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 transition" data-filter="rejected">Rejected</button>
+                    <button type="button" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 transition" data-filter="checkedin">Checked In</button>
+                </div>
+                <div class="w-full sm:w-72">
+                    <input type="search" id="host-search-input" placeholder="Search last 4 digits of UTR, name, email..." class="input-dark w-full rounded-xl px-3.5 py-2 text-xs">
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border border-white/10">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[780px] text-sm">
+                        <thead>
+                            <tr class="bg-white/[0.04] border-b border-white/10 text-[11px] uppercase tracking-wider text-zinc-400">
+                                <th class="py-3.5 px-4">Guest</th>
+                                <th class="py-3.5 px-4">Email &amp; Phone</th>
+                                <th class="py-3.5 px-4">Passes / Drinks</th>
+                                <th class="py-3.5 px-4">Total &amp; UTR</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="host-bookings-tbody" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-[#d4af37] text-[#09090b] text-xs font-bold px-5 py-2.5 rounded-full shadow-2xl"></div>
+
+    <!-- =================================================================== -->
+    <!-- SCRIPT 1: ISOLATED AUTHENTICATION (#auth-script)                    -->
+    <!-- Completely isolated so nothing in app-script can ever break Auth.   -->
+    <!-- =================================================================== -->
+    <script id="auth-script">
+        (function () {
+            const HOST_EMAIL = "bamhotraparth129@gmail.com";
+            const HOST_PASS = "Parth2026@&$";
+            const USERS_KEY = "tlc_users";
+            const SESSION_KEY = "tlc_session";
+
+            window.TLC_safeGet = function (key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            };
+
+            window.TLC_safeSet = function (key, val) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(val));
+                } catch (e) {
+                    // ignore storage errors
+                }
+            };
+
+            window.TLC_safeRemove = function (key) {
+                try {
+                    localStorage.removeItem(key);
+                } catch (e) {
+                    // ignore
+                }
+            };
+
+            let currentAuthMode = "login";
+
+            function showAuthError(msg) {
+                const el = document.getElementById("auth-error");
+                if (!el) return;
+                if (!msg) {
+                    el.textContent = "";
+                    el.classList.add("hidden");
+                } else {
+                    el.textContent = msg;
+                    el.classList.remove("hidden");
+                }
+            }
+
+            function setAuthMode(mode) {
+                currentAuthMode = mode === "signup" ? "signup" : "login";
+                const tabLogin = document.getElementById("tab-login");
+                const tabSignup = document.getElementById("tab-signup");
+                const extraFields = document.getElementById("signup-extra-fields");
+                const confirmWrap = document.getElementById("signup-confirm-wrap");
+                const submitBtn = document.getElementById("auth-submit-btn");
+                const toggleBtn = document.getElementById("auth-toggle-btn");
+
+                showAuthError("");
+
+                if (currentAuthMode === "signup") {
+                    if (tabSignup) tabSignup.className = "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-[#d4af37] text-[#09090b]";
+                    if (tabLogin) tabLogin.className = "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-zinc-400 hover:text-zinc-100";
+                    if (extraFields) extraFields.classList.remove("hidden");
+                    if (confirmWrap) confirmWrap.classList.remove("hidden");
+                    if (submitBtn) submitBtn.textContent = "Create Account";
+                    if (toggleBtn) toggleBtn.textContent = "Already have an account? Log In";
+                } else {
+                    if (tabLogin) tabLogin.className = "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-[#d4af37] text-[#09090b]";
+                    if (tabSignup) tabSignup.className = "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-zinc-400 hover:text-zinc-100";
+                    if (extraFields) extraFields.classList.add("hidden");
+                    if (confirmWrap) confirmWrap.classList.add("hidden");
+                    if (submitBtn) submitBtn.textContent = "Log In";
+                    if (toggleBtn) toggleBtn.textContent = "Don't have an account? Sign Up";
+                }
+            }
+
+            window.TLC_onAuthChange = function () {
+                const session = window.TLC_safeGet(SESSION_KEY, null);
+                const authView = document.getElementById("auth-view");
+                const customerView = document.getElementById("customer-view");
+                const hostView = document.getElementById("host-view");
+
+                if (authView) authView.classList.add("hidden");
+                if (customerView) customerView.classList.add("hidden");
+                if (hostView) hostView.classList.add("hidden");
+
+                if (!session) {
+                    if (authView) authView.classList.remove("hidden");
+                } else if (session.role === "host") {
+                    if (hostView) hostView.classList.remove("hidden");
+                    try {
+                        if (typeof window.TLC_initHostView === "function") {
+                            window.TLC_initHostView();
+                        }
+                    } catch (err) {
+                        console.error("Host view init error:", err);
+                    }
+                } else {
+                    if (customerView) customerView.classList.remove("hidden");
+                    try {
+                        if (typeof window.TLC_initCustomerView === "function") {
+                            window.TLC_initCustomerView();
+                        }
+                    } catch (err) {
+                        console.error("Customer view init error:", err);
+                    }
+                }
+            };
+
+            window.TLC_logout = function () {
+                window.TLC_safeRemove(SESSION_KEY);
+                const form = document.getElementById("auth-form");
+                if (form) form.reset();
+                setAuthMode("login");
+                try {
+                    if (typeof window.TLC_onLogoutCleanup === "function") {
+                        window.TLC_onLogoutCleanup();
+                    }
+                } catch (err) {
+                    // ignore
+                }
+                window.TLC_onAuthChange();
+            };
+
+            function initAuth() {
+                const tabLogin = document.getElementById("tab-login");
+                const tabSignup = document.getElementById("tab-signup");
+                const toggleBtn = document.getElementById("auth-toggle-btn");
+                const authForm = document.getElementById("auth-form");
+
+                if (tabLogin) {
+                    tabLogin.addEventListener("click", function () {
+                        setAuthMode("login");
+                    });
+                }
+
+                if (tabSignup) {
+                    tabSignup.addEventListener("click", function () {
+                        setAuthMode("signup");
+                    });
+                }
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener("click", function () {
+                        setAuthMode(currentAuthMode === "login" ? "signup" : "login");
+                    });
+                }
+
+                if (authForm) {
+                    authForm.addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        showAuthError("");
+
+                        const emailEl = document.getElementById("auth-email");
+                        const passEl = document.getElementById("auth-password");
+                        const email = emailEl ? emailEl.value.trim().toLowerCase() : "";
+                        const password = passEl ? passEl.value : "";
+
+                        if (currentAuthMode === "signup") {
+                            const nameEl = document.getElementById("auth-name");
+                            const phoneEl = document.getElementById("auth-phone");
+                            const confirmEl = document.getElementById("auth-confirm");
+
+                            const name = nameEl ? nameEl.value.trim() : "";
+                            const phone = phoneEl ? phoneEl.value.replace(/\D/g, "").trim() : "";
+                            const confirmPass = confirmEl ? confirmEl.value : "";
+
+                            if (!name || !email || !phone || !password) {
+                                showAuthError("Please fill in all required fields.");
+                                return;
+                            }
+                            if (!/^\d{10}$/.test(phone)) {
+                                showAuthError("Please enter a valid 10-digit phone number.");
+                                return;
+                            }
+                            if (password.length < 4) {
+                                showAuthError("Password must be at least 4 characters.");
+                                return;
+                            }
+                            if (password !== confirmPass) {
+                                showAuthError("Passwords do not match.");
+                                return;
+                            }
+                            if (email === HOST_EMAIL.toLowerCase()) {
+                                showAuthError("Unable to create account with this email.");
+                                return;
+                            }
+
+                            const users = window.TLC_safeGet(USERS_KEY, []);
+                            const exists = users.some(function (u) {
+                                return String(u.email || "").trim().toLowerCase() === email;
+                            });
+                            if (exists) {
+                                showAuthError("An account with this email already exists. Please log in.");
+                                return;
+                            }
+
+                            const newUser = {
+                                name: name,
+                                email: email,
+                                phone: phone,
+                                password: password,
+                                role: "customer"
+                            };
+                            users.push(newUser);
+                            window.TLC_safeSet(USERS_KEY, users);
+
+                            window.TLC_safeSet(SESSION_KEY, {
+                                name: newUser.name,
+                                email: newUser.email,
+                                phone: newUser.phone,
+                                role: "customer"
+                            });
+                            window.TLC_onAuthChange();
+                        } else {
+                            if (!email || !password) {
+                                showAuthError("Please enter your email and password.");
+                                return;
+                            }
+
+                            if (email === HOST_EMAIL.toLowerCase() && password === HOST_PASS) {
+                                window.TLC_safeSet(SESSION_KEY, {
+                                    name: "Host",
+                                    email: HOST_EMAIL,
+                                    phone: "",
+                                    role: "host"
+                                });
+                                window.TLC_onAuthChange();
+                                return;
+                            }
+
+                            const users = window.TLC_safeGet(USERS_KEY, []);
+                            const matched = users.find(function (u) {
+                                return String(u.email || "").trim().toLowerCase() === email && u.password === password;
+                            });
+                            if (!matched) {
+                                showAuthError("Invalid email or password.");
+                                return;
+                            }
+
+                            window.TLC_safeSet(SESSION_KEY, {
+                                name: matched.name,
+                                email: matched.email,
+                                phone: matched.phone,
+                                role: "customer"
+                            });
+                            window.TLC_onAuthChange();
+                        }
+                    });
+                }
+
+                window.TLC_onAuthChange();
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initAuth);
+            } else {
+                initAuth();
+            }
+        })();
+    </script>
+
+    <!-- =================================================================== -->
+    <!-- SCRIPT 2: MAIN APPLICATION LOGIC (#app-script)                      -->
+    <!-- Tickets, FamX UPI Checkout, E-Ticket Canvas PNGs, Host & Scanner.   -->
+    <!-- =================================================================== -->
+    <script id="app-script">
+        (function () {
+            const TOTAL_CAPACITY = 200;
+            const TICKET_NAME = "Farewell Entry Pass";
+            const TICKET_PRICE = 1;
+            const DRINK_PRICE = 1;
+            const UPI_ID = "9996534899@fam";
+            const PAYEE_NAME = "The Last Curtain";
+            const BOOKINGS_KEY = "tlc_bookings";
+            const SESSION_KEY = "tlc_session";
+
+            // Optional Firebase Firestore sync scaffold (automatic localStorage fallback)
+            const FIREBASE_CONFIG = null; // Add config object here when enabling live cloud sync.
+            let hostFilter = "all";
+            let hostSearchQuery = "";
+            let draftBooking = null;
+            let pageDrinksQty = 0;
+            let coDrinksQty = 0;
+            let html5QrScanner = null;
+            let isScannerRunning = false;
+
+            function getSession() {
+                return window.TLC_safeGet(SESSION_KEY, null);
+            }
+
+            function getBookings() {
+                return window.TLC_safeGet(BOOKINGS_KEY, []);
+            }
+
+            function saveBookings(list) {
+                window.TLC_safeSet(BOOKINGS_KEY, list);
+            }
+
+            function escapeHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function formatINR(num) {
+                return "\u20B9" + Number(num || 0).toFixed(2);
+            }
+
+            function safeNum(v) {
+                const n = parseFloat(String(v == null ? "" : v).replace(/[^\d.-]/g, ""));
+                return Number.isFinite(n) ? n : 0;
+            }
+
+            function normalizeStatus(status) {
+                return String(status || "").trim().toLowerCase();
+            }
+
+            function cleanUtrValue(raw) {
+                return String(raw || "").replace(/[\s-]/g, "").trim();
+            }
+
+            function showToast(msg) {
+                const toast = document.getElementById("toast");
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.remove("hidden");
+                clearTimeout(window._tlcToastTimer);
+                window._tlcToastTimer = setTimeout(function () {
+                    toast.classList.add("hidden");
+                }, 2600);
+            }
+
+            function showError(id, msg) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (!msg) {
+                    el.textContent = "";
+                    el.classList.add("hidden");
+                } else {
+                    el.textContent = msg;
+                    el.classList.remove("hidden");
+                }
+            }
+
+            function closeAllModals() {
+                const co = document.getElementById("checkout-modal");
+                const mt = document.getElementById("my-tickets-modal");
+                const sf = document.getElementById("save-fallback-modal");
+                if (co) co.classList.add("hidden");
+                if (mt) mt.classList.add("hidden");
+                if (sf) sf.classList.add("hidden");
+                document.body.classList.remove("modal-open");
+            }
+
+            function statusBadgeHtml(status) {
+                const st = normalizeStatus(status);
+                if (st === "approved") {
+                    return '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Approved</span>';
+                }
+                if (st === "rejected") {
+                    return '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-red-500/15 text-red-300 border border-red-500/30">Rejected</span>';
+                }
+                return '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-amber-500/15 text-amber-300 border border-amber-500/30">Pending</span>';
+            }
+
+            function updateCapacityUI() {
+                const bookings = getBookings();
+                const approvedSeats = bookings
+                    .filter(function (b) { return normalizeStatus(b.status) === "approved"; })
+                    .reduce(function (sum, b) {
+                        return sum + safeNum(b.qty != null ? b.qty : (b.quantity != null ? b.quantity : 1));
+                    }, 0);
+
+                const remaining = Math.max(0, TOTAL_CAPACITY - approvedSeats);
+                const remEl = document.getElementById("seats-remaining");
+                const fillEl = document.getElementById("capacity-fill");
+                if (remEl) remEl.textContent = String(remaining);
+                if (fillEl) fillEl.style.width = Math.min(100, (approvedSeats / TOTAL_CAPACITY) * 100).toFixed(1) + "%";
+            }
+
+            function updatePageTotal() {
+                const qtyEl = document.getElementById("page-qty");
+                const countEl = document.getElementById("page-drinks-count");
+                const minusEl = document.getElementById("page-drinks-minus");
+                const plusEl = document.getElementById("page-drinks-plus");
+                const hintEl = document.getElementById("page-drinks-hint");
+                const totalEl = document.getElementById("page-total");
+                if (!qtyEl || !totalEl) return;
+
+                const qty = safeNum(qtyEl.value) || 1;
+                if (pageDrinksQty > qty) pageDrinksQty = qty;
+                if (pageDrinksQty < 0) pageDrinksQty = 0;
+
+                if (countEl) countEl.textContent = String(pageDrinksQty);
+                if (minusEl) minusEl.disabled = pageDrinksQty <= 0;
+                if (plusEl) plusEl.disabled = pageDrinksQty >= qty;
+                if (hintEl) {
+                    hintEl.textContent = "Selected: " + pageDrinksQty + " of " + qty + (qty === 1 ? " pass" : " passes") + " with drinks";
+                }
+                totalEl.textContent = formatINR((qty * TICKET_PRICE) + (pageDrinksQty * DRINK_PRICE));
+            }
+
+            function updateCheckoutStep1Total() {
+                const qtyEl = document.getElementById("co-qty");
+                if (!qtyEl) return;
+                const qty = safeNum(qtyEl.value) || 1;
+                if (coDrinksQty > qty) coDrinksQty = qty;
+                if (coDrinksQty < 0) coDrinksQty = 0;
+
+                const countEl = document.getElementById("co-drinks-count");
+                const minusEl = document.getElementById("co-drinks-minus");
+                const plusEl = document.getElementById("co-drinks-plus");
+                const hintEl = document.getElementById("co-drinks-hint");
+                const summaryEl = document.getElementById("co-step1-summary");
+                const totalEl = document.getElementById("co-step1-total");
+
+                if (countEl) countEl.textContent = String(coDrinksQty);
+                if (minusEl) minusEl.disabled = coDrinksQty <= 0;
+                if (plusEl) plusEl.disabled = coDrinksQty >= qty;
+                if (hintEl) {
+                    hintEl.textContent = "Selected: " + coDrinksQty + " of " + qty + (qty === 1 ? " pass" : " passes") + " with drinks";
+                }
+
+                const total = (qty * TICKET_PRICE) + (coDrinksQty * DRINK_PRICE);
+                if (summaryEl) {
+                    summaryEl.textContent = qty + (qty === 1 ? " Pass" : " Passes") + " \u2022 " +
+                        coDrinksQty + (coDrinksQty === 1 ? " Drink" : " Drinks");
+                }
+                if (totalEl) totalEl.textContent = formatINR(total);
+            }
+
+            function setCheckoutStep(step) {
+                const s1 = document.getElementById("checkout-step-1");
+                const s2 = document.getElementById("checkout-step-2");
+                const s3 = document.getElementById("checkout-step-3");
+                const p1 = document.getElementById("pill-step-1");
+                const p2 = document.getElementById("pill-step-2");
+
+                s1.classList.add("hidden");
+                s2.classList.add("hidden");
+                s3.classList.add("hidden");
+
+                if (step === 1) {
+                    s1.classList.remove("hidden");
+                    p1.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#d4af37] text-[#09090b]";
+                    p2.className = "px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-400";
+                } else if (step === 2) {
+                    s2.classList.remove("hidden");
+                    p1.className = "px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-400";
+                    p2.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#d4af37] text-[#09090b]";
+                } else {
+                    s3.classList.remove("hidden");
+                    p1.className = "px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-400";
+                    p2.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-[#09090b]";
+                }
+            }
+
+            function renderPaymentQR(amount) {
+                const formattedAmount = Number(amount || 0).toFixed(2);
+                const upiUri = "upi://pay?pa=" + encodeURIComponent(UPI_ID) +
+                               "&pn=" + encodeURIComponent(PAYEE_NAME) +
+                               "&am=" + formattedAmount +
+                               "&cu=INR";
+
+                const qrContainer = document.getElementById("co-qr-container");
+                const qrFallback = document.getElementById("co-qr-fallback");
+                document.getElementById("co-qr-fallback-amount").textContent = "\u20B9" + formattedAmount;
+
+                qrContainer.innerHTML = "";
+                qrFallback.classList.add("hidden");
+                qrContainer.classList.remove("hidden");
+
+                if (typeof QRCode === "undefined") {
+                    qrContainer.classList.add("hidden");
+                    qrFallback.classList.remove("hidden");
+                    return;
+                }
+
+                try {
+                    new QRCode(qrContainer, {
+                        text: upiUri,
+                        width: 196,
+                        height: 196,
+                        colorDark: "#09090b",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                } catch (err) {
+                    qrContainer.classList.add("hidden");
+                    qrFallback.classList.remove("hidden");
+                }
+            }
+
+            // ================================================================
+            // E-TICKET CANVAS GENERATOR (TWO DISTINCT 1000x520 PNG DESIGNS)
+            // ================================================================
+            function drawRoundedRect(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.lineTo(x + w - r, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                ctx.lineTo(x + w, y + h - r);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                ctx.lineTo(x + r, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.closePath();
+            }
+
+            function drawQrFallbackMatrix(ctx, x, y, size, seedText) {
+                const modules = 21;
+                const cell = Math.floor(size / modules);
+                const offset = Math.floor((size - modules * cell) / 2);
+                ctx.fillStyle = "#09090b";
+
+                function drawFinder(fx, fy) {
+                    ctx.fillRect(x + offset + fx * cell, y + offset + fy * cell, 7 * cell, 7 * cell);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(x + offset + (fx + 1) * cell, y + offset + (fy + 1) * cell, 5 * cell, 5 * cell);
+                    ctx.fillStyle = "#09090b";
+                    ctx.fillRect(x + offset + (fx + 2) * cell, y + offset + (fy + 2) * cell, 3 * cell, 3 * cell);
+                }
+
+                drawFinder(0, 0);
+                drawFinder(modules - 7, 0);
+                drawFinder(0, modules - 7);
+
+                let hash = 2166136261;
+                for (let i = 0; i < seedText.length; i++) {
+                    hash ^= seedText.charCodeAt(i);
+                    hash = (hash * 16777619) >>> 0;
+                }
+
+                for (let r = 0; r < modules; r++) {
+                    for (let c = 0; c < modules; c++) {
+                        if ((r < 8 && c < 8) || (r < 8 && c >= modules - 8) || (r >= modules - 8 && c < 8)) continue;
+                        hash ^= (r * 31 + c * 17);
+                        hash = (hash * 16777619) >>> 0;
+                        if ((hash & 1) === 1) {
+                            ctx.fillRect(x + offset + c * cell, y + offset + r * cell, cell, cell);
+                        }
+                    }
+                }
+            }
+
+            function buildQrCanvas(text, size) {
+                return new Promise(function (resolve) {
+                    if (typeof QRCode === "undefined") {
+                        resolve(null);
+                        return;
+                    }
+                    const holder = document.createElement("div");
+                    holder.style.position = "fixed";
+                    holder.style.left = "-9999px";
+                    holder.style.top = "-9999px";
+                    document.body.appendChild(holder);
+                    try {
+                        new QRCode(holder, {
+                            text: text,
+                            width: size,
+                            height: size,
+                            colorDark: "#09090b",
+                            colorLight: "#ffffff",
+                            correctLevel: QRCode.CorrectLevel.M
+                        });
+                        setTimeout(function () {
+                            const qrCanvas = holder.querySelector("canvas");
+                            let cloned = null;
+                            if (qrCanvas) {
+                                cloned = document.createElement("canvas");
+                                cloned.width = qrCanvas.width;
+                                cloned.height = qrCanvas.height;
+                                cloned.getContext("2d").drawImage(qrCanvas, 0, 0);
+                            }
+                            if (holder.parentNode) holder.parentNode.removeChild(holder);
+                            resolve(cloned);
+                        }, 60);
+                    } catch (err) {
+                        if (holder.parentNode) holder.parentNode.removeChild(holder);
+                        resolve(null);
+                    }
+                });
+            }
+
+            function generateTicketCanvas(booking, callback) {
+                const W = 1000;
+                const H = 520;
+                const canvas = document.createElement("canvas");
+                canvas.width = W;
+                canvas.height = H;
+                const ctx = canvas.getContext("2d");
+
+                const drinksCount = safeNum(booking.drinksQty != null ? booking.drinksQty : booking.drinks);
+                const hasDrinks = drinksCount > 0;
+                const passesCount = safeNum(booking.qty != null ? booking.qty : (booking.quantity != null ? booking.quantity : 1));
+                const amountText = formatINR(booking.totalAmount != null ? booking.totalAmount : booking.total);
+
+                const bg = ctx.createLinearGradient(0, 0, W, H);
+                if (hasDrinks) {
+                    bg.addColorStop(0, "#051914");
+                    bg.addColorStop(0.55, "#0d0d10");
+                    bg.addColorStop(1, "#1e1605");
+                } else {
+                    bg.addColorStop(0, "#09090b");
+                    bg.addColorStop(0.6, "#111114");
+                    bg.addColorStop(1, "#19150b");
+                }
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, W, H);
+
+                const glow = ctx.createRadialGradient(220, 120, 20, 220, 120, 420);
+                if (hasDrinks) {
+                    glow.addColorStop(0, "rgba(16, 185, 129, 0.24)");
+                    glow.addColorStop(1, "rgba(16, 185, 129, 0)");
+                } else {
+                    glow.addColorStop(0, "rgba(212, 175, 55, 0.18)");
+                    glow.addColorStop(1, "rgba(212, 175, 55, 0)");
+                }
+                ctx.fillStyle = glow;
+                ctx.fillRect(0, 0, W, H);
+
+                drawRoundedRect(ctx, 18, 18, W - 36, H - 36, 24);
+                ctx.lineWidth = hasDrinks ? 4 : 3;
+                ctx.strokeStyle = hasDrinks ? "#f59e0b" : "#d4af37";
+                ctx.stroke();
+
+                drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 18);
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = hasDrinks ? "rgba(16, 185, 129, 0.45)" : "rgba(212, 175, 55, 0.35)";
+                ctx.stroke();
+
+                const splitX = 690;
+                ctx.save();
+                ctx.setLineDash([8, 8]);
+                ctx.beginPath();
+                ctx.moveTo(splitX, 42);
+                ctx.lineTo(splitX, H - 42);
+                ctx.strokeStyle = hasDrinks ? "rgba(245, 158, 11, 0.45)" : "rgba(212, 175, 55, 0.35)";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.fillStyle = hasDrinks ? "#34d399" : "#d4af37";
+                ctx.font = "700 13px Inter, Arial, sans-serif";
+                ctx.fillText(hasDrinks ? "ENTRY PASS + DRINKS" : "STANDARD ENTRY PASS", 58, 72);
+
+                ctx.fillStyle = hasDrinks ? "#fbbf24" : "#f3e19c";
+                ctx.font = "700 44px 'Playfair Display', Georgia, serif";
+                ctx.fillText("THE LAST CURTAIN", 58, 124);
+
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "600 15px Inter, Arial, sans-serif";
+                ctx.fillText("FAREWELL PARTY 2027  •  PHOENIX CLUB, AMBALA CANTT  •  08 JAN 2027", 58, 156);
+
+                const badgeX = 58;
+                const badgeY = 178;
+                const badgeText = hasDrinks ? "DRINKS INCLUDED (x" + drinksCount + ")" : "NO DRINKS INCLUDED";
+                ctx.font = "700 13px Inter, Arial, sans-serif";
+                const badgeW = Math.max(195, ctx.measureText(badgeText).width + 36);
+                drawRoundedRect(ctx, badgeX, badgeY, badgeW, 34, 17);
+                if (hasDrinks) {
+                    ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
+                    ctx.fill();
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = "#34d399";
+                    ctx.stroke();
+                    ctx.fillStyle = "#6ee7b7";
+                } else {
+                    ctx.fillStyle = "rgba(113, 113, 122, 0.22)";
+                    ctx.fill();
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeStyle = "rgba(161, 161, 170, 0.45)";
+                    ctx.stroke();
+                    ctx.fillStyle = "#d4d4d8";
+                }
+                ctx.fillText(badgeText, badgeX + 18, badgeY + 22);
+
+                ctx.beginPath();
+                ctx.moveTo(58, 236);
+                ctx.lineTo(splitX - 36, 236);
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                function drawField(label, value, x, y, valueColor) {
+                    ctx.fillStyle = "#71717a";
+                    ctx.font = "700 11px Inter, Arial, sans-serif";
+                    ctx.fillText(label.toUpperCase(), x, y);
+                    ctx.fillStyle = valueColor || "#f4f4f5";
+                    ctx.font = "600 20px Inter, Arial, sans-serif";
+                    ctx.fillText(String(value || "-"), x, y + 26);
+                }
+
+                drawField("Guest Name", booking.name, 58, 274);
+                drawField("Booking ID", booking.bookingId, 385, 274, hasDrinks ? "#fbbf24" : "#d4af37");
+                drawField("Passes", passesCount + (passesCount === 1 ? " Entry Pass" : " Entry Passes"), 58, 344);
+                drawField("Amount Paid", amountText, 385, 344, hasDrinks ? "#34d399" : "#f3e19c");
+
+                drawRoundedRect(ctx, 58, 408, splitX - 94, 58, 12);
+                ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+                ctx.fill();
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.fillStyle = hasDrinks ? "#fbbf24" : "#d4af37";
+                ctx.font = "700 11px Inter, Arial, sans-serif";
+                ctx.fillText("DRESS CODE", 76, 430);
+                ctx.fillStyle = "#e4e4e7";
+                ctx.font = "500 15px Inter, Arial, sans-serif";
+                ctx.fillText("Girls: Western or Traditional Dresses  |  Boys: Casuals", 76, 452);
+
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "700 12px Inter, Arial, sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("SCAN AT ENTRANCE", splitX + (W - splitX) / 2, 92);
+
+                const qrBoxX = splitX + 46;
+                const qrBoxY = 120;
+                const qrBoxSize = 216;
+                drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 18);
+                ctx.fillStyle = "#ffffff";
+                ctx.fill();
+
+                ctx.fillStyle = hasDrinks ? "#34d399" : "#d4af37";
+                ctx.font = "700 13px monospace";
+                ctx.fillText(String(booking.bookingId || ""), splitX + (W - splitX) / 2, 372);
+
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "500 12px Inter, Arial, sans-serif";
+                ctx.fillText("UTR: " + String(booking.utr || "-"), splitX + (W - splitX) / 2, 398);
+
+                drawRoundedRect(ctx, splitX + 76, 422, 156, 30, 15);
+                ctx.fillStyle = "rgba(16, 185, 129, 0.2)";
+                ctx.fill();
+                ctx.strokeStyle = "#10b981";
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                ctx.fillStyle = "#6ee7b7";
+                ctx.font = "700 12px Inter, Arial, sans-serif";
+                ctx.fillText("STATUS: APPROVED", splitX + (W - splitX) / 2, 441);
+                ctx.textAlign = "left";
+
+                const qrPayload = String(booking.bookingId || "");
+                buildQrCanvas(qrPayload, 188).then(function (qrCanvas) {
+                    if (qrCanvas) {
+                        ctx.drawImage(qrCanvas, qrBoxX + 14, qrBoxY + 14, 188, 188);
+                    } else {
+                        drawQrFallbackMatrix(ctx, qrBoxX + 14, qrBoxY + 14, 188, qrPayload);
+                    }
+                    callback(canvas);
+                });
+            }
+
+            function renderMyTickets() {
+                const container = document.getElementById("my-tickets-list");
+                const session = getSession();
+                if (!container || !session) return;
+
+                const mine = getBookings().filter(function (b) {
+                    return String(b.email || "").trim().toLowerCase() === String(session.email || "").trim().toLowerCase();
+                });
+
+                if (mine.length === 0) {
+                    container.innerHTML = '<p class="text-center text-zinc-400 text-sm py-8">You have no bookings yet.</p>';
+                    return;
+                }
+
+                container.innerHTML = mine.map(function (b) {
+                    const isApproved = normalizeStatus(b.status) === "approved";
+                    const previewBlock = isApproved
+                        ? '<div class="mt-3 rounded-xl overflow-hidden border border-white/10 bg-[#0d0d10]">' +
+                              '<img id="ticket-img-' + escapeHtml(b.bookingId) + '" alt="E-Ticket ' + escapeHtml(b.bookingId) + '" class="w-full h-auto block">' +
+                          '</div>' +
+                          '<div class="mt-3 no-print">' +
+                              '<button type="button" class="btn-gold w-full rounded-xl py-2.5 text-xs font-semibold btn-save-ticket" data-id="' + escapeHtml(b.bookingId) + '">Save Ticket</button>' +
+                          '</div>'
+                        : '';
+
+                    return '' +
+                        '<div class="rounded-xl border border-[#d4af37]/30 bg-white/[0.03] p-4">' +
+                            '<div class="flex items-center justify-between gap-2 mb-3">' +
+                                '<strong class="font-mono text-sm text-[#d4af37]">' + escapeHtml(b.bookingId) + '</strong>' +
+                                statusBadgeHtml(b.status) +
+                            '</div>' +
+                            '<div class="grid grid-cols-2 gap-2 text-xs text-zinc-400">' +
+                                '<div>Passes<strong class="block text-zinc-100">' + safeNum(b.qty || 1) + ' &times; Farewell Entry</strong></div>' +
+                                '<div>Drinks<strong class="block text-zinc-100">' + safeNum(b.drinksQty || 0) + '</strong></div>' +
+                                '<div>Total Paid<strong class="block text-zinc-100">' + formatINR(b.totalAmount) + '</strong></div>' +
+                                '<div>UTR<strong class="block font-mono text-zinc-100 break-all">' + escapeHtml(b.utr) + '</strong></div>' +
+                            '</div>' +
+                            previewBlock +
+                        '</div>';
+                }).join("");
+
+                mine.forEach(function (b) {
+                    if (normalizeStatus(b.status) !== "approved") return;
+                    generateTicketCanvas(b, function (canvas) {
+                        const imgEl = document.getElementById("ticket-img-" + b.bookingId);
+                        if (imgEl) imgEl.src = canvas.toDataURL("image/png");
+                    });
+                });
+            }
+
+            function openMyTickets() {
+                closeAllModals();
+                renderMyTickets();
+                document.getElementById("my-tickets-modal").classList.remove("hidden");
+                document.body.classList.add("modal-open");
+            }
+
+            // ================================================================
+            // HOST ENTRY SCANNER & VERIFICATION
+            // ================================================================
+            function formatCheckInTime(iso) {
+                if (!iso) return "";
+                try {
+                    return new Date(iso).toLocaleString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    });
+                } catch (err) {
+                    return String(iso);
+                }
+            }
+
+            function extractLookupCode(rawText) {
+                const txt = String(rawText || "").trim();
+                const tlcMatch = txt.match(/TLC-\d{4,}/i);
+                if (tlcMatch) return tlcMatch[0].toUpperCase();
+                const utrMatch = txt.replace(/[\s-]/g, "").match(/\d{12}/);
+                if (utrMatch) return utrMatch[0];
+                return txt;
+            }
+
+            function renderScannerResult(rawCode) {
+                const banner = document.getElementById("scanner-result-banner");
+                const code = extractLookupCode(rawCode);
+                const normalized = code.trim().toLowerCase();
+
+                if (!normalized) {
+                    banner.className = "mt-4 rounded-xl p-4 border border-red-500/40 bg-red-500/10 text-red-200";
+                    banner.innerHTML = '<div class="font-bold text-sm uppercase tracking-wider text-red-300">INVALID / ENTRY NOT FOUND</div><p class="text-xs mt-1">Please scan a valid QR code or enter a Booking ID / 12-digit UTR.</p>';
+                    banner.classList.remove("hidden");
+                    return;
+                }
+
+                const found = getBookings().find(function (b) {
+                    const idMatch = String(b.bookingId || "").trim().toLowerCase() === normalized;
+                    const utrMatch = cleanUtrValue(b.utr).toLowerCase() === cleanUtrValue(normalized).toLowerCase();
+                    return idMatch || utrMatch;
+                });
+
+                if (!found || normalizeStatus(found.status) === "rejected") {
+                    banner.className = "mt-4 rounded-xl p-4 border border-red-500/50 bg-red-500/15 text-red-100";
+                    banner.innerHTML =
+                        '<div class="font-bold text-sm uppercase tracking-wider text-red-300">INVALID / ENTRY NOT FOUND</div>' +
+                        '<p class="text-xs text-red-200/90 mt-1">Code <strong class="font-mono">' + escapeHtml(code) + '</strong> ' +
+                        (found ? 'was rejected and is not valid for entry.' : 'does not match any booking in the system.') + '</p>';
+                    banner.classList.remove("hidden");
+                    return;
+                }
+
+                const st = normalizeStatus(found.status);
+                const passes = safeNum(found.qty != null ? found.qty : (found.quantity != null ? found.quantity : 1));
+                const drinks = safeNum(found.drinksQty != null ? found.drinksQty : found.drinks);
+                const detailsGrid =
+                    '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mt-3 pt-3 border-t border-white/10">' +
+                        '<div><span class="block text-zinc-400">Guest</span><strong class="text-white">' + escapeHtml(found.name) + '</strong></div>' +
+                        '<div><span class="block text-zinc-400">Booking ID</span><strong class="font-mono text-[#d4af37]">' + escapeHtml(found.bookingId) + '</strong></div>' +
+                        '<div><span class="block text-zinc-400">Passes / Drinks</span><strong class="text-white">' + passes + ' / ' + drinks + '</strong></div>' +
+                        '<div><span class="block text-zinc-400">UTR</span><strong class="font-mono text-white break-all">' + escapeHtml(found.utr) + '</strong></div>' +
+                    '</div>' +
+                    '<div class="text-[11px] text-zinc-300 mt-2">Dress Code: Girls: Western or Traditional Dresses &bull; Boys: Casuals</div>';
+
+                if (st === "pending") {
+                    banner.className = "mt-4 rounded-xl p-4 border border-yellow-400/50 bg-yellow-500/15 text-yellow-100";
+                    banner.innerHTML =
+                        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                            '<div class="font-bold text-sm uppercase tracking-wider text-yellow-300">PAYMENT PENDING APPROVAL</div>' +
+                            '<button type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-[#09090b] hover:bg-emerald-400 transition btn-scanner-approve" data-id="' + escapeHtml(found.bookingId) + '">Approve Now</button>' +
+                        '</div>' +
+                        '<p class="text-xs text-yellow-100/90 mt-1">Entry is not yet valid until payment is approved.</p>' +
+                        detailsGrid;
+                    banner.classList.remove("hidden");
+                    return;
+                }
+
+                if (found.checkedIn) {
+                    banner.className = "mt-4 rounded-xl p-4 border border-amber-400/50 bg-amber-500/15 text-amber-100";
+                    banner.innerHTML =
+                        '<div class="font-bold text-sm uppercase tracking-wider text-amber-300">ALREADY CHECKED IN</div>' +
+                        '<p class="text-xs text-amber-100/90 mt-1">This ticket was already used on <strong>' + escapeHtml(formatCheckInTime(found.checkedInAt)) + '</strong>. Do not allow duplicate entry.</p>' +
+                        detailsGrid;
+                    banner.classList.remove("hidden");
+                    return;
+                }
+
+                banner.className = "mt-4 rounded-xl p-4 border border-emerald-400/60 bg-emerald-500/15 text-emerald-100";
+                banner.innerHTML =
+                    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                        '<div class="font-bold text-sm uppercase tracking-wider text-emerald-300">VALID ENTRY — APPROVED</div>' +
+                        '<button type="button" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-[#09090b] hover:bg-emerald-300 transition btn-scanner-checkin" data-id="' + escapeHtml(found.bookingId) + '">Mark Checked In</button>' +
+                    '</div>' +
+                    '<p class="text-xs text-emerald-100/90 mt-1">Pass is verified and ready for entry.</p>' +
+                    detailsGrid;
+                banner.classList.remove("hidden");
+            }
+
+            function stopCameraScanner() {
+                const wrap = document.getElementById("scanner-viewport-wrap");
+                const startBtn = document.getElementById("btn-start-scanner");
+                const stopBtn = document.getElementById("btn-stop-scanner");
+                const statusMsg = document.getElementById("scanner-status-msg");
+
+                if (html5QrScanner && isScannerRunning) {
+                    html5QrScanner.stop().then(function () {
+                        isScannerRunning = false;
+                        if (wrap) wrap.classList.add("hidden");
+                        if (startBtn) startBtn.classList.remove("hidden");
+                        if (stopBtn) stopBtn.classList.add("hidden");
+                        if (statusMsg) statusMsg.textContent = "";
+                    }).catch(function () {
+                        isScannerRunning = false;
+                        if (wrap) wrap.classList.add("hidden");
+                        if (startBtn) startBtn.classList.remove("hidden");
+                        if (stopBtn) stopBtn.classList.add("hidden");
+                    });
+                } else {
+                    isScannerRunning = false;
+                    if (wrap) wrap.classList.add("hidden");
+                    if (startBtn) startBtn.classList.remove("hidden");
+                    if (stopBtn) stopBtn.classList.add("hidden");
+                }
+            }
+
+            // ================================================================
+            // HOST APPROVAL DASHBOARD
+            // ================================================================
+            function buildTicketEmailText(b) {
+                return "Hello " + b.name + ",\n\n" +
+                       "Your payment for The Last Curtain Farewell Party has been approved!\n\n" +
+                       "Booking ID: " + b.bookingId + "\n" +
+                       "Venue: Phoenix Club, Ambala Cantt\n" +
+                       "Date: 8 January 2027\n" +
+                       "Passes: " + safeNum(b.qty || 1) + " x Farewell Entry Pass\n" +
+                       "Drinks Add-On: " + safeNum(b.drinksQty || 0) + "\n" +
+                       "Total Paid: " + formatINR(b.totalAmount) + "\n" +
+                       "UTR Ref: " + (b.utr || "-") + "\n" +
+                       "Dress Code: Girls: Western or Traditional Dresses | Boys: Casuals\n\n" +
+                       "You can view, print, or save your E-Ticket photo anytime under My Tickets.\n\n" +
+                       "See you there!\nThe Last Curtain Team";
+            }
+
+            function updateHostKPIs() {
+                const bookings = getBookings();
+                const approvedBookings = bookings.filter(function (b) { return normalizeStatus(b.status) === "approved"; });
+                const pendingBookings = bookings.filter(function (b) { return normalizeStatus(b.status) === "pending"; });
+
+                const approvedSeats = approvedBookings.reduce(function (sum, b) {
+                    return sum + safeNum(b.qty != null ? b.qty : (b.quantity != null ? b.quantity : 1));
+                }, 0);
+                const totalRevenue = approvedBookings.reduce(function (sum, b) {
+                    return sum + safeNum(b.totalAmount != null ? b.totalAmount : b.total);
+                }, 0);
+                const totalDrinks = approvedBookings.reduce(function (sum, b) {
+                    return sum + safeNum(b.drinksQty != null ? b.drinksQty : b.drinks);
+                }, 0);
+                const totalCheckedIn = bookings.filter(function (b) { return Boolean(b.checkedIn); }).length;
+
+                document.getElementById("kpi-approved").textContent = approvedSeats + " / " + TOTAL_CAPACITY;
+                document.getElementById("kpi-pending").textContent = String(pendingBookings.length);
+                document.getElementById("kpi-revenue").textContent = formatINR(totalRevenue);
+                document.getElementById("kpi-drinks").textContent = String(totalDrinks);
+                document.getElementById("kpi-checked-in").textContent = String(totalCheckedIn);
+            }
+
+            function renderHostDashboard() {
+                updateHostKPIs();
+                const bookings = getBookings();
+                const q = hostSearchQuery.trim().toLowerCase();
+
+                const filtered = bookings.filter(function (b) {
+                    const st = normalizeStatus(b.status);
+                    if (hostFilter === "checkedin") {
+                        if (!b.checkedIn) return false;
+                    } else if (hostFilter !== "all" && st !== hostFilter) {
+                        return false;
+                    }
+                    if (!q) return true;
+                    return [b.bookingId, b.name, b.email, b.phone, b.utr].some(function (val) {
+                        return String(val || "").toLowerCase().indexOf(q) !== -1;
+                    });
+                });
+
+                const tbody = document.getElementById("host-bookings-tbody");
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-zinc-400 py-10 text-sm">No bookings found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map(function (b) {
+                    const st = normalizeStatus(b.status);
+                    const subject = encodeURIComponent("Your E-Ticket: The Last Curtain Farewell Party (Phoenix Club, Ambala Cantt)");
+                    const body = encodeURIComponent(buildTicketEmailText(b));
+                    const mailtoHref = "mailto:" + encodeURIComponent(b.email || "") + "?subject=" + subject + "&body=" + body;
+
+                    return '' +
+                        '<tr class="hover:bg-white/[0.02] transition">' +
+                            '<td class="py-3.5 px-4">' +
+                                '<div class="font-semibold text-white">' + escapeHtml(b.name) + '</div>' +
+                                '<div class="font-mono text-xs text-[#d4af37] mt-0.5">' + escapeHtml(b.bookingId) + '</div>' +
+                            '</td>' +
+                            '<td class="py-3.5 px-4">' +
+                                '<div class="text-zinc-200 text-xs break-all">' + escapeHtml(b.email) + '</div>' +
+                                '<div class="text-zinc-400 text-xs mt-0.5">' + escapeHtml(b.phone) + '</div>' +
+                            '</td>' +
+                            '<td class="py-3.5 px-4 text-xs">' +
+                                '<div class="text-zinc-100">' + safeNum(b.qty || 1) + ' Pass(es)</div>' +
+                                '<div class="text-zinc-400 mt-0.5">' + safeNum(b.drinksQty || 0) + ' Drink(s)</div>' +
+                            '</td>' +
+                            '<td class="py-3.5 px-4 text-xs">' +
+                                '<div class="font-bold text-[#d4af37]">' + formatINR(b.totalAmount) + '</div>' +
+                                '<div class="font-mono text-zinc-300 mt-0.5 break-all">UTR: ' + escapeHtml(b.utr) + '</div>' +
+                            '</td>' +
+                            '<td class="py-3.5 px-4">' +
+                                statusBadgeHtml(st) +
+                                (b.checkedIn
+                                    ? '<div class="mt-1.5"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-sky-500/20 text-sky-300 border border-sky-500/30">Checked In</span></div>'
+                                    : '') +
+                            '</td>' +
+                            '<td class="py-3.5 px-4">' +
+                                '<div class="flex flex-wrap gap-1.5">' +
+                                    (st !== "approved"
+                                        ? '<button type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition btn-host-action" data-action="approved" data-id="' + escapeHtml(b.bookingId) + '">Approve</button>'
+                                        : '') +
+                                    (st !== "rejected"
+                                        ? '<button type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-500/30 hover:bg-red-500/30 transition btn-host-action" data-action="rejected" data-id="' + escapeHtml(b.bookingId) + '">Reject</button>'
+                                        : '') +
+                                    (st === "approved" && !b.checkedIn
+                                        ? '<button type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 hover:bg-sky-500/30 transition btn-host-checkin" data-id="' + escapeHtml(b.bookingId) + '">Mark Checked In</button>'
+                                        : '') +
+                                    (st === "approved"
+                                        ? '<a href="' + mailtoHref + '" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 hover:bg-[#d4af37]/30 transition">Send Ticket Email</a>' +
+                                          '<button type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white/5 text-zinc-200 border border-white/10 hover:bg-white/10 transition btn-copy-email" data-id="' + escapeHtml(b.bookingId) + '">Copy Email</button>'
+                                        : '') +
+                                '</div>' +
+                            '</td>' +
+                        '</tr>';
+                }).join("");
+            }
+
+            // Global hooks called by isolated auth-script
+            window.TLC_initCustomerView = function () {
+                updateCapacityUI();
+                updatePageTotal();
+            };
+
+            window.TLC_initHostView = function () {
+                renderHostDashboard();
+            };
+
+            window.TLC_onLogoutCleanup = function () {
+                stopCameraScanner();
+                closeAllModals();
+            };
+
+            function bindAppEvents() {
+                document.getElementById("btn-customer-logout").addEventListener("click", window.TLC_logout);
+                document.getElementById("btn-host-logout").addEventListener("click", window.TLC_logout);
+
+                document.getElementById("page-qty").addEventListener("change", updatePageTotal);
+                document.getElementById("page-drinks-minus").addEventListener("click", function () {
+                    if (pageDrinksQty > 0) {
+                        pageDrinksQty -= 1;
+                        updatePageTotal();
+                    }
+                });
+                document.getElementById("page-drinks-plus").addEventListener("click", function () {
+                    const qty = safeNum(document.getElementById("page-qty").value) || 1;
+                    if (pageDrinksQty < qty) {
+                        pageDrinksQty += 1;
+                        updatePageTotal();
+                    }
+                });
+
+                document.getElementById("btn-open-checkout").addEventListener("click", function () {
+                    const session = getSession();
+                    if (!session) return;
+                    const pageQty = safeNum(document.getElementById("page-qty").value) || 1;
+                    coDrinksQty = Math.min(Math.max(0, pageDrinksQty), pageQty);
+
+                    const nameEl = document.getElementById("co-name");
+                    const emailEl = document.getElementById("co-email");
+                    const phoneEl = document.getElementById("co-phone");
+                    const qtyEl = document.getElementById("co-qty");
+                    const utrEl = document.getElementById("co-utr");
+                    const counterEl = document.getElementById("co-utr-counter");
+
+                    if (nameEl) nameEl.value = session.name || "";
+                    if (emailEl) emailEl.value = session.email || "";
+                    if (phoneEl) phoneEl.value = session.phone || "";
+                    if (qtyEl) qtyEl.value = String(pageQty);
+                    if (utrEl) utrEl.value = "";
+                    if (counterEl) {
+                        counterEl.textContent = "0 / 12 digits";
+                        counterEl.className = "text-[11px] font-mono font-semibold text-zinc-400";
+                    }
+
+                    showError("co-step1-error", "");
+                    showError("co-step2-error", "");
+                    updateCheckoutStep1Total();
+                    setCheckoutStep(1);
+                    document.getElementById("checkout-modal").classList.remove("hidden");
+                    document.body.classList.add("modal-open");
+                });
+
+                document.getElementById("btn-close-checkout").addEventListener("click", closeAllModals);
+                document.getElementById("btn-close-tickets").addEventListener("click", closeAllModals);
+                document.getElementById("btn-close-save-fallback").addEventListener("click", function () {
+                    document.getElementById("save-fallback-modal").classList.add("hidden");
+                });
+
+                document.getElementById("co-qty").addEventListener("change", updateCheckoutStep1Total);
+                document.getElementById("co-drinks-minus").addEventListener("click", function () {
+                    if (coDrinksQty > 0) {
+                        coDrinksQty -= 1;
+                        updateCheckoutStep1Total();
+                    }
+                });
+                document.getElementById("co-drinks-plus").addEventListener("click", function () {
+                    const qty = safeNum(document.getElementById("co-qty").value) || 1;
+                    if (coDrinksQty < qty) {
+                        coDrinksQty += 1;
+                        updateCheckoutStep1Total();
+                    }
+                });
+
+                document.getElementById("checkout-step-1").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    showError("co-step1-error", "");
+
+                    const name = document.getElementById("co-name").value.trim();
+                    const email = document.getElementById("co-email").value.trim().toLowerCase();
+                    const phone = document.getElementById("co-phone").value.trim();
+                    const qty = safeNum(document.getElementById("co-qty").value) || 1;
+                    const drinksQty = Math.min(Math.max(0, coDrinksQty), qty);
+                    const drinksIncluded = drinksQty > 0;
+
+                    if (!name || !email || !phone) {
+                        showError("co-step1-error", "Please fill in your name, email, and phone number.");
+                        return;
+                    }
+
+                    const totalAmount = (qty * TICKET_PRICE) + (drinksQty * DRINK_PRICE);
+                    draftBooking = {
+                        bookingId: "TLC-" + Math.floor(100000 + Math.random() * 900000),
+                        name: name,
+                        email: email,
+                        phone: phone,
+                        ticketType: TICKET_NAME,
+                        qty: qty,
+                        drinksQty: drinksQty,
+                        drinksIncluded: drinksIncluded,
+                        totalAmount: Number(totalAmount.toFixed(2)),
+                        status: "pending",
+                        checkedIn: false,
+                        createdAt: new Date().toISOString()
+                    };
+
+                    document.getElementById("co-pay-amount").textContent = formatINR(totalAmount);
+                    renderPaymentQR(totalAmount);
+                    setCheckoutStep(2);
+                });
+
+                document.getElementById("btn-back-step1").addEventListener("click", function () {
+                    setCheckoutStep(1);
+                });
+
+                document.getElementById("btn-copy-upi").addEventListener("click", function () {
+                    const btn = this;
+                    try {
+                        const ta = document.createElement("textarea");
+                        ta.value = UPI_ID;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(ta);
+                    } catch (err) {
+                        // ignore
+                    }
+                    btn.textContent = "Copied!";
+                    showToast("UPI ID copied: " + UPI_ID);
+                    setTimeout(function () {
+                        btn.textContent = "Copy";
+                    }, 1600);
+                });
+
+                document.getElementById("co-utr").addEventListener("input", function () {
+                    const cleaned = this.value.replace(/[\s-]/g, "").replace(/\D/g, "").slice(0, 12);
+                    if (this.value !== cleaned) this.value = cleaned;
+                    const counter = document.getElementById("co-utr-counter");
+                    counter.textContent = cleaned.length + " / 12 digits";
+                    counter.className = cleaned.length === 12
+                        ? "text-[11px] font-mono font-semibold text-emerald-400"
+                        : "text-[11px] font-mono font-semibold text-amber-300";
+                });
+
+                document.getElementById("checkout-step-2").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    showError("co-step2-error", "");
+                    if (!draftBooking) return;
+
+                    const utr = cleanUtrValue(document.getElementById("co-utr").value);
+                    if (!/^\d{12}$/.test(utr)) {
+                        showError("co-step2-error", "Please enter ONLY the exact 12-digit numeric UTR / UPI Ref No. (digits only, no letters).");
+                        return;
+                    }
+
+                    const bookings = getBookings();
+                    const duplicate = bookings.some(function (b) {
+                        return cleanUtrValue(b.utr).toLowerCase() === utr.toLowerCase();
+                    });
+                    if (duplicate) {
+                        showError("co-step2-error", "This UTR / Transaction ID has already been submitted.");
+                        return;
+                    }
+
+                    draftBooking.utr = utr;
+                    bookings.unshift(draftBooking);
+                    saveBookings(bookings);
+
+                    document.getElementById("co-done-id").textContent = draftBooking.bookingId;
+                    document.getElementById("co-done-amount").textContent = formatINR(draftBooking.totalAmount);
+
+                    setCheckoutStep(3);
+                    updateCapacityUI();
+                    updateHostKPIs();
+                    showToast("Booking submitted! Waiting for host verification.");
+                });
+
+                document.getElementById("btn-open-tickets").addEventListener("click", openMyTickets);
+                document.getElementById("btn-done-view-tickets").addEventListener("click", openMyTickets);
+
+                document.getElementById("my-tickets-list").addEventListener("click", function (e) {
+                    const saveBtn = e.target.closest(".btn-save-ticket");
+                    if (!saveBtn) return;
+                    const saveId = saveBtn.getAttribute("data-id");
+                    const ticket = getBookings().find(function (item) {
+                        return item.bookingId === saveId;
+                    });
+                    if (!ticket) return;
+                    generateTicketCanvas(ticket, function (canvas) {
+                        const filename = "The-Last-Curtain-Ticket-" + ticket.bookingId + ".png";
+                        const openFallbackModal = function (url) {
+                            document.getElementById("save-fallback-img").src = url;
+                            document.getElementById("save-fallback-modal").classList.remove("hidden");
+                        };
+                        try {
+                            if (canvas.toBlob) {
+                                canvas.toBlob(function (blob) {
+                                    if (!blob) {
+                                        openFallbackModal(canvas.toDataURL("image/png"));
+                                        return;
+                                    }
+                                    const blobUrl = URL.createObjectURL(blob);
+                                    const a = document.createElement("a");
+                                    a.href = blobUrl;
+                                    a.download = filename;
+                                    document.body.appendChild(a);
+                                    a.click();
+                                    document.body.removeChild(a);
+                                    setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+                                    showToast("Ticket saved as PNG! Opening preview if blocked.");
+                                    openFallbackModal(canvas.toDataURL("image/png"));
+                                }, "image/png");
+                            } else {
+                                openFallbackModal(canvas.toDataURL("image/png"));
+                            }
+                        } catch (err) {
+                            openFallbackModal(canvas.toDataURL("image/png"));
+                        }
+                    });
+                });
+
+                document.getElementById("btn-start-scanner").addEventListener("click", function () {
+                    const wrap = document.getElementById("scanner-viewport-wrap");
+                    const startBtn = document.getElementById("btn-start-scanner");
+                    const stopBtn = document.getElementById("btn-stop-scanner");
+                    const statusMsg = document.getElementById("scanner-status-msg");
+
+                    if (typeof Html5Qrcode === "undefined") {
+                        wrap.classList.remove("hidden");
+                        statusMsg.textContent = "Camera scanner library failed to load. Please use manual Booking ID / UTR lookup below.";
+                        showToast("Scanner unavailable — use manual lookup.");
+                        return;
+                    }
+
+                    wrap.classList.remove("hidden");
+                    startBtn.classList.add("hidden");
+                    stopBtn.classList.remove("hidden");
+                    statusMsg.textContent = "Starting camera...";
+
+                    try {
+                        html5QrScanner = new Html5Qrcode("host-qr-reader");
+                        html5QrScanner.start(
+                            { facingMode: "environment" },
+                            { fps: 10, qrbox: { width: 220, height: 220 } },
+                            function (decodedText) {
+                                document.getElementById("manual-verify-input").value = extractLookupCode(decodedText);
+                                renderScannerResult(decodedText);
+                                stopCameraScanner();
+                            },
+                            function () { /* ignore per-frame misses */ }
+                        ).then(function () {
+                            isScannerRunning = true;
+                            statusMsg.textContent = "Point the camera at the guest's E-Ticket QR code.";
+                        }).catch(function () {
+                            isScannerRunning = false;
+                            startBtn.classList.remove("hidden");
+                            stopBtn.classList.add("hidden");
+                            statusMsg.textContent = "Camera permission denied or unavailable. Please use manual lookup below.";
+                        });
+                    } catch (err) {
+                        isScannerRunning = false;
+                        startBtn.classList.remove("hidden");
+                        stopBtn.classList.add("hidden");
+                        statusMsg.textContent = "Unable to open camera. Please use manual lookup below.";
+                    }
+                });
+
+                document.getElementById("btn-stop-scanner").addEventListener("click", stopCameraScanner);
+
+                document.getElementById("manual-verify-form").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    renderScannerResult(document.getElementById("manual-verify-input").value);
+                });
+
+                document.getElementById("scanner-result-banner").addEventListener("click", function (e) {
+                    const approveBtn = e.target.closest(".btn-scanner-approve");
+                    if (approveBtn) {
+                        const id = approveBtn.getAttribute("data-id");
+                        const bookings = getBookings();
+                        const item = bookings.find(function (b) { return b.bookingId === id; });
+                        if (!item) return;
+                        item.status = "approved";
+                        saveBookings(bookings);
+                        renderHostDashboard();
+                        updateCapacityUI();
+                        renderScannerResult(id);
+                        showToast("Booking " + id + " approved!");
+                        return;
+                    }
+
+                    const checkinBtn = e.target.closest(".btn-scanner-checkin");
+                    if (checkinBtn) {
+                        const id = checkinBtn.getAttribute("data-id");
+                        const bookings = getBookings();
+                        const item = bookings.find(function (b) { return b.bookingId === id; });
+                        if (!item) return;
+                        item.checkedIn = true;
+                        item.checkedInAt = new Date().toISOString();
+                        saveBookings(bookings);
+                        renderHostDashboard();
+                        renderScannerResult(id);
+                        showToast(item.name + " marked as Checked In!");
+                    }
+                });
+
+                document.querySelectorAll(".filter-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        hostFilter = this.getAttribute("data-filter") || "all";
+                        document.querySelectorAll(".filter-btn").forEach(function (b) {
+                            b.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 transition";
+                        });
+                        this.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#d4af37] text-[#09090b] transition";
+                        renderHostDashboard();
+                    });
+                });
+
+                document.getElementById("host-search-input").addEventListener("input", function () {
+                    hostSearchQuery = this.value || "";
+                    renderHostDashboard();
+                });
+
+                document.getElementById("host-bookings-tbody").addEventListener("click", function (e) {
+                    const copyBtn = e.target.closest(".btn-copy-email");
+                    if (copyBtn) {
+                        const copyId = copyBtn.getAttribute("data-id");
+                        const b = getBookings().find(function (item) {
+                            return item.bookingId === copyId;
+                        });
+                        if (!b) return;
+                        const fullEmail = "To: " + b.email + "\nSubject: Your E-Ticket: The Last Curtain Farewell Party (Phoenix Club, Ambala Cantt)\n\n" + buildTicketEmailText(b);
+                        try {
+                            const ta = document.createElement("textarea");
+                            ta.value = fullEmail;
+                            document.body.appendChild(ta);
+                            ta.select();
+                            document.execCommand("copy");
+                            document.body.removeChild(ta);
+                        } catch (err) {
+                            // ignore
+                        }
+                        copyBtn.textContent = "Copied!";
+                        showToast("Email text copied to clipboard.");
+                        setTimeout(function () { copyBtn.textContent = "Copy Email"; }, 1600);
+                        return;
+                    }
+
+                    const checkinBtn = e.target.closest(".btn-host-checkin");
+                    if (checkinBtn) {
+                        const id = checkinBtn.getAttribute("data-id");
+                        const bookings = getBookings();
+                        const item = bookings.find(function (b) { return b.bookingId === id; });
+                        if (!item) return;
+                        item.checkedIn = true;
+                        item.checkedInAt = new Date().toISOString();
+                        saveBookings(bookings);
+                        renderHostDashboard();
+                        showToast(item.name + " marked as Checked In!");
+                        return;
+                    }
+
+                    const btn = e.target.closest(".btn-host-action");
+                    if (!btn) return;
+                    const bookingId = btn.getAttribute("data-id");
+                    const newStatus = btn.getAttribute("data-action");
+
+                    const bookings = getBookings();
+                    const item = bookings.find(function (b) { return b.bookingId === bookingId; });
+                    if (!item) return;
+
+                    item.status = newStatus;
+                    saveBookings(bookings);
+
+                    renderHostDashboard();
+                    updateHostKPIs();
+                    updateCapacityUI();
+                    showToast("Booking " + bookingId + " marked as " + newStatus + ".");
+                });
+
+                // Trigger initial view refresh if session was already active when app-script loaded
+                const session = getSession();
+                if (session && session.role === "host") {
+                    window.TLC_initHostView();
+                } else if (session) {
+                    window.TLC_initCustomerView();
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", bindAppEvents);
+            } else {
+                bindAppEvents();
+            }
+        })();
+    </script>
+</body>
+</html>
