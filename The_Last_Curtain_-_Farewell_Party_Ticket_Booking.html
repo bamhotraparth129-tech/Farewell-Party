@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Curtain — Farewell Party | Phoenix Club, Ambala Cantt</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config for Custom Fonts & Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0d0d10',
+                        charcoal: '#16161b',
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#f3d982',
+                            dark: '#aa8929',
+                        },
+                        offwhite: '#f5f5f7',
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #d4af37 0%, #f3d982 50%, #aa8929 100%)',
+                        'hero-glow': 'radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.14) 0%, rgba(13, 13, 16, 0) 65%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom styling for glassmorphism, print layout, and subtle animations */
+        body {
+            background-color: #0d0d10;
+            color: #f5f5f7;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-gold {
+            background: rgba(212, 175, 55, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3d982 0%, #d4af37 50%, #b5922b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Subtle grain overlay for editorial atmosphere */
+        .bg-grain {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+
+        /* Print styles so only the digital E-Ticket prints cleanly */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #ticket-print-area, #ticket-print-area * {
+                visibility: visible;
+            }
+            #ticket-print-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #0d0d10 !important;
+                color: #f5f5f7 !important;
+                padding: 2rem;
+                border: 2px solid #d4af37;
+                border-radius: 16px;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-offwhite antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-2 group">
+                <span class="w-8 h-8 rounded-full border border-gold/60 flex items-center justify-center text-gold font-serif font-bold text-sm group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                    LC
+                </span>
+                <span class="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-offwhite">
+                    The Last Curtain
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-offwhite/75">
+                <a href="#details" class="hover:text-gold transition-colors">Event Details</a>
+                <a href="#tickets" class="hover:text-gold transition-colors">Tickets</a>
+                <a href="#venue" class="hover:text-gold transition-colors">Venue</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center space-x-3">
+                <a href="#tickets" class="px-5 py-2.5 rounded-full bg-gold-gradient text-obsidian font-semibold text-sm hover:opacity-90 transition-all shadow-lg shadow-gold/15">
+                    Book Tickets
+                </a>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-offwhite/80 hover:text-gold focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-6 py-4 space-y-3 text-sm">
+            <a href="#details" class="block py-2 text-offwhite/80 hover:text-gold">Event Details</a>
+            <a href="#tickets" class="block py-2 text-offwhite/80 hover:text-gold">Tickets</a>
+            <a href="#venue" class="block py-2 text-offwhite/80 hover:text-gold">Venue</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 bg-hero-glow bg-grain overflow-hidden">
+        <!-- Decorative Top Blur -->
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gold/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <!-- Eyebrow Badge -->
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-card-gold text-gold text-xs uppercase tracking-[0.2em] mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                <span>Farewell Gala &bull; 2027</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-offwhite leading-tight mb-4">
+                The Last <span class="text-gold-gradient italic font-normal">Curtain</span>
+            </h1>
+            <p class="font-serif italic text-xl sm:text-2xl text-offwhite/70 mb-8">
+                One final evening to remember
+            </p>
+
+            <!-- Event Date & Venue Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-4 text-sm sm:text-base text-offwhite/85 mb-12">
+                <div class="flex items-center space-x-2 px-4 py-2 rounded-full glass-card">
+                    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Friday, January 8, 2027</span>
+                </div>
+                <div class="flex items-center space-x-2 px-4 py-2 rounded-full glass-card">
+                    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span>Phoenix Club, Ambala Cantt</span>
+                </div>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <div class="grid grid-cols-4 gap-3 sm:gap-6 max-w-xl mx-auto mb-12">
+                <div class="glass-card rounded-2xl p-3 sm:p-5">
+                    <div id="cd-days" class="font-serif text-3xl sm:text-4xl font-bold text-gold">00</div>
+                    <div class="text-[11px] sm:text-xs uppercase tracking-widest text-offwhite/60 mt-1">Days</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5">
+                    <div id="cd-hours" class="font-serif text-3xl sm:text-4xl font-bold text-gold">00</div>
+                    <div class="text-[11px] sm:text-xs uppercase tracking-widest text-offwhite/60 mt-1">Hours</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5">
+                    <div id="cd-minutes" class="font-serif text-3xl sm:text-4xl font-bold text-gold">00</div>
+                    <div class="text-[11px] sm:text-xs uppercase tracking-widest text-offwhite/60 mt-1">Minutes</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5">
+                    <div id="cd-seconds" class="font-serif text-3xl sm:text-4xl font-bold text-gold">00</div>
+                    <div class="text-[11px] sm:text-xs uppercase tracking-widest text-offwhite/60 mt-1">Seconds</div>
+                </div>
+            </div>
+
+            <!-- Hero CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#tickets" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold-gradient text-obsidian font-semibold text-base hover:scale-[1.02] transition-transform shadow-xl shadow-gold/20">
+                    Reserve Your Pass
+                </a>
+                <a href="#details" class="w-full sm:w-auto px-8 py-4 rounded-full glass-card text-offwhite font-medium text-base hover:border-gold/50 transition-colors">
+                    Explore the Evening
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. LIVE CAPACITY / TICKET AVAILABILITY BAR -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 -mt-6 mb-20 relative z-10">
+        <div class="glass-card-gold rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="font-serif text-xl font-semibold text-offwhite">Live Availability</h2>
+                    <p class="text-xs text-offwhite/60">Limited to 200 exclusive guests. Updated in real time.</p>
+                </div>
+                <div class="text-right">
+                    <span id="remaining-count" class="font-serif text-2xl sm:text-3xl font-bold text-gold">200</span>
+                    <span class="text-sm text-offwhite/60"> / 200 passes left</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                <div id="capacity-bar" class="h-full bg-gold-gradient rounded-full transition-all duration-700" style="width: 100%;"></div>
+            </div>
+            <div class="flex justify-between text-xs text-offwhite/50 mt-2">
+                <span id="sold-count">0 passes booked</span>
+                <span>Phoenix Club Grand Hall</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. EVENT HIGHLIGHTS / WHAT TO EXPECT -->
+    <section id="details" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-gold text-xs uppercase tracking-[0.2em]">The Experience</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">What Awaits You</h2>
+            <p class="text-offwhite/65 text-sm sm:text-base">
+                An unforgettable night crafted to celebrate years of friendship, memories, and new beginnings.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Card 1 -->
+            <div class="glass-card rounded-2xl p-8 hover:border-gold/40 transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold mb-3">Live Music & DJ</h3>
+                <p class="text-offwhite/65 text-sm leading-relaxed">
+                    Start the evening with acoustic classics and nostalgic melodies before the DJ takes over the floor for a high-energy finale.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card rounded-2xl p-8 hover:border-gold/40 transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold mb-3">Curated Dinner & Drinks</h3>
+                <p class="text-offwhite/65 text-sm leading-relaxed">
+                    Indulge in a gourmet multi-course buffet spread featuring signature starters, mains, desserts, and refreshing mocktails.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-card rounded-2xl p-8 hover:border-gold/40 transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold mb-3">Memory Wall & Photo Booth</h3>
+                <p class="text-offwhite/65 text-sm leading-relaxed">
+                    Capture your sharpest formal looks at our custom gold-accented photo booth and leave a parting message on the Memory Wall.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TICKET SELECTION SECTION -->
+    <section id="tickets" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-gold text-xs uppercase tracking-[0.2em]">Reserve Your Seat</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">Choose Your Pass</h2>
+            <p class="text-offwhite/65 text-sm sm:text-base">
+                Select your preferred tier and quantity below. Instant digital E-Ticket confirmation upon booking.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Regular Ticket Card -->
+            <div class="glass-card rounded-3xl p-8 flex flex-col justify-between hover:border-white/25 transition-all">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-medium uppercase tracking-wider text-offwhite/80">Standard</span>
+                        <span class="text-gold font-serif text-3xl font-bold">₹1,300</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-2">Regular Pass</h3>
+                    <p class="text-sm text-offwhite/60 mb-6">Everything you need for an unforgettable farewell evening.</p>
+
+                    <ul class="space-y-3 text-sm text-offwhite/80 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <span class="text-gold">&#10003;</span>
+                            <span>Entry to Phoenix Club Grand Hall</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-gold">&#10003;</span>
+                            <span>Full Gala Dinner & Dessert Buffet</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-gold">&#10003;</span>
+                            <span>Access to Live Music, DJ & Dance Floor</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-gold">&#10003;</span>
+                            <span>Photo Booth & Memory Wall Access</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-6 border-t border-white/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm text-offwhite/70">Quantity</span>
+                        <div class="flex items-center space-x-3 bg-white/5 rounded-full p-1 border border-white/10">
+                            <button type="button" onclick="adjustQty('regular', -1)" class="w-8 h-8 rounded-full hover:bg-white/10 text-lg flex items-center justify-center">&minus;</button>
+                            <span id="qty-regular" class="w-6 text-center font-semibold">1</span>
+                            <button type="button" onclick="adjustQty('regular', 1)" class="w-8 h-8 rounded-full hover:bg-white/10 text-lg flex items-center justify-center">&plus;</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openCheckout('Regular Ticket', 1300, 'regular')" class="w-full py-3.5 rounded-full border border-gold text-gold font-semibold hover:bg-gold hover:text-obsidian transition-colors">
+                        Book Regular &bull; <span id="total-regular">₹1,300</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIP Ticket Card -->
+            <div class="relative glass-card-gold rounded-3xl p-8 flex flex-col justify-between shadow-2xl shadow-gold/5">
+                <!-- Popular Badge -->
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold-gradient text-obsidian text-xs font-bold uppercase tracking-widest shadow-md">
+                    Best Experience
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-4 mt-2">
+                        <span class="px-3 py-1 rounded-full bg-gold/15 text-xs font-medium uppercase tracking-wider text-gold">Exclusive</span>
+                        <span class="text-gold font-serif text-3xl font-bold">₹1,500</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-2">VIP Pass</h3>
+                    <p class="text-sm text-offwhite/65 mb-6">Elevated comfort, priority access, and special hospitality.</p>
+
+                    <ul class="space-y-3 text-sm text-offwhite/90 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <span class="text-gold">&#10003;</span>
+                            <span><strong>Everything in Regular Pass</strong></span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-gold">&#10003;</span>
+                            <span>Priority Red-Carpet Entry</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-gold">&#10003;</span>
+                            <span>Reserved VIP Lounge Seating</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-gold">&#10003;</span>
+                            <span>Complimentary Welcome Drink</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-6 border-t border-gold/20">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm text-offwhite/75">Quantity</span>
+                        <div class="flex items-center space-x-3 bg-gold/10 rounded-full p-1 border border-gold/25">
+                            <button type="button" onclick="adjustQty('vip', -1)" class="w-8 h-8 rounded-full hover:bg-gold/20 text-lg flex items-center justify-center text-gold">&minus;</button>
+                            <span id="qty-vip" class="w-6 text-center font-semibold">1</span>
+                            <button type="button" onclick="adjustQty('vip', 1)" class="w-8 h-8 rounded-full hover:bg-gold/20 text-lg flex items-center justify-center text-gold">&plus;</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openCheckout('VIP Ticket', 1500, 'vip')" class="w-full py-3.5 rounded-full bg-gold-gradient text-obsidian font-semibold hover:opacity-95 transition-opacity shadow-lg shadow-gold/20">
+                        Book VIP &bull; <span id="total-vip">₹1,500</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. VENUE & DRESS CODE -->
+    <section id="venue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
+                <span class="text-gold text-xs uppercase tracking-[0.2em]">Location & Details</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">Phoenix Club, Ambala Cantt</h2>
+                <p class="text-offwhite/70 text-sm sm:text-base leading-relaxed mb-6">
+                    Join us in the elegant ambiance of Phoenix Club, Ambala Cantt's premier venue. Ample parking and dedicated reception desks will welcome you starting 6:30 PM.
+                </p>
+                <div class="space-y-4 text-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-offwhite">Doors Open</div>
+                            <div class="text-offwhite/60">Friday, January 8, 2027 &bull; 6:30 PM Onwards</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-offwhite">Dress Code</div>
+                            <div class="text-offwhite/60">Formal / Cocktail Attire (Black, Gold & Evening Hues Encouraged)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stylized Venue Card -->
+            <div class="rounded-2xl bg-charcoal border border-gold/20 p-8 text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-hero-glow opacity-60 pointer-events-none"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 rounded-full bg-gold/10 border border-gold/30 text-gold mx-auto flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-offwhite">Ambala Cantt, Haryana</h3>
+                    <p class="text-xs text-offwhite/55 mt-1 mb-6">Phoenix Club &bull; Main Lawn & Grand Hall</p>
+                    <a href="https://maps.google.com/?q=Phoenix+Club+Ambala+Cantt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full glass-card-gold text-gold text-sm hover:bg-gold hover:text-obsidian transition-colors">
+                        <span>Open in Google Maps</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="border-t border-white/10 mt-12 py-12 bg-charcoal/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-offwhite/55">
+            <div class="text-center md:text-left">
+                <div class="font-serif text-lg text-offwhite font-semibold">The Last Curtain</div>
+                <p class="text-xs mt-1">&copy; 2027 The Last Curtain Farewell Committee. All rights reserved.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs">
+                <span>Organiser Contact: <span class="text-offwhite/80">+91 XXXXX XXXXX</span></span>
+                <span>Email: <span class="text-offwhite/80">hello@thelastcurtain.example</span></span>
+            </div>
+            <button onclick="resetDemoData()" class="text-xs text-offwhite/40 hover:text-gold underline transition-colors">
+                Reset Demo Capacity
+            </button>
+        </div>
+    </footer>
+
+    <!-- 8. CHECKOUT & UPI PAYMENT MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="relative w-full max-w-lg bg-charcoal border border-gold/30 rounded-3xl p-6 sm:p-8 shadow-2xl my-8">
+            <!-- Close Button -->
+            <button type="button" onclick="closeModal('checkout-modal')" class="absolute top-5 right-5 text-offwhite/60 hover:text-gold p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <h3 class="font-serif text-2xl font-bold text-offwhite mb-1">Complete Your Booking</h3>
+            <p class="text-xs text-offwhite/60 mb-6">Fill in your details and complete the UPI payment below.</p>
+
+            <!-- Selected Summary -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mb-6 flex items-center justify-between">
+                <div>
+                    <div id="modal-tier-name" class="font-semibold text-offwhite">VIP Ticket</div>
+                    <div id="modal-tier-qty" class="text-xs text-offwhite/60">1 &times; ₹1,500</div>
+                </div>
+                <div id="modal-total-amount" class="font-serif text-2xl font-bold text-gold">₹1,500</div>
+            </div>
+
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-offwhite/70 mb-1.5">Full Name</label>
+                    <input type="text" id="attendee-name" required placeholder="Enter your full name" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-offwhite text-sm focus:border-gold focus:outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-offwhite/70 mb-1.5">Email Address</label>
+                        <input type="email" id="attendee-email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-offwhite text-sm focus:border-gold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-offwhite/70 mb-1.5">Phone Number</label>
+                        <input type="tel" id="attendee-phone" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-offwhite text-sm focus:border-gold focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- UPI Payment Placeholder Box -->
+                <div class="bg-gold/5 border border-gold/25 rounded-2xl p-4 mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gold">UPI Payment</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-gold/20 text-gold">To Be Configured</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <!-- Simulated QR Code Placeholder -->
+                        <div class="w-24 h-24 rounded-xl bg-white p-2 flex flex-col items-center justify-center shrink-0 text-obsidian text-center">
+                            <svg class="w-12 h-12 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                            </svg>
+                            <span class="text-[8px] font-bold leading-tight mt-0.5">QR PLACEHOLDER</span>
+                        </div>
+
+                        <div class="text-xs space-y-2 w-full">
+                            <p class="text-offwhite/75 leading-snug">
+                                <strong class="text-gold">Organiser Note:</strong> Replace the placeholder below with your official UPI ID and QR code before going live.
+                            </p>
+                            <div class="flex items-center justify-between bg-obsidian px-3 py-2 rounded-lg border border-white/10">
+                                <code id="upi-id-text" class="text-gold font-mono text-xs">your-upi-id@bank</code>
+                                <button type="button" onclick="copyUpiId()" class="text-[11px] text-offwhite/70 hover:text-gold font-medium ml-2">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-xs uppercase tracking-wider text-offwhite/70 mb-1.5">UPI Transaction ID / UTR Reference</label>
+                        <input type="text" id="utr-input" required placeholder="e.g. 400812345678 (Enter demo ref)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-offwhite text-sm focus:border-gold focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Inline Error Message Box -->
+                <div id="form-error" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-2.5"></div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-gold-gradient text-obsidian font-semibold text-sm hover:opacity-95 transition-opacity shadow-lg shadow-gold/15">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. DIGITAL E-TICKET CONFIRMATION MODAL -->
+    <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="relative w-full max-w-md bg-charcoal border border-gold/40 rounded-3xl p-6 sm:p-8 shadow-2xl my-8">
+            <button type="button" onclick="closeModal('ticket-modal')" class="no-print absolute top-4 right-4 text-offwhite/60 hover:text-gold p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Printable Digital Pass Area -->
+            <div id="ticket-print-area" class="text-center">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-medium mb-4">
+                    <span>&#10003; Booking Confirmed</span>
+                </div>
+
+                <h3 class="font-serif text-3xl font-bold text-gold-gradient">The Last Curtain</h3>
+                <p class="text-xs uppercase tracking-[0.2em] text-offwhite/60 mt-1 mb-6">Official E-Ticket Pass</p>
+
+                <div class="bg-obsidian border border-gold/25 rounded-2xl p-5 text-left space-y-3 text-sm mb-6">
+                    <div class="flex justify-between border-b border-white/10 pb-2">
+                        <span class="text-offwhite/55">Booking ID</span>
+                        <span id="eticket-id" class="font-mono font-semibold text-gold">TLC-000000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-offwhite/55">Guest Name</span>
+                        <span id="eticket-name" class="font-semibold text-offwhite">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-offwhite/55">Ticket Tier</span>
+                        <span id="eticket-tier" class="font-semibold text-gold">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-offwhite/55">Quantity</span>
+                        <span id="eticket-qty" class="font-semibold text-offwhite">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-offwhite/55">Total Paid</span>
+                        <span id="eticket-total" class="font-semibold text-offwhite">-</span>
+                    </div>
+                    <div class="flex justify-between border-t border-white/10 pt-2">
+                        <span class="text-offwhite/55">Date</span>
+                        <span class="text-offwhite">Jan 8, 2027 &bull; 6:30 PM</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-offwhite/55">Venue</span>
+                        <span class="text-offwhite text-right">Phoenix Club, Ambala Cantt</span>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-offwhite/50 mb-6">
+                    Please present this digital pass at the Phoenix Club reception desk.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="no-print flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="window.print()" class="flex-1 py-3 rounded-full bg-gold-gradient text-obsidian font-semibold text-sm hover:opacity-95 transition-opacity">
+                    Download / Print Pass
+                </button>
+                <button type="button" onclick="closeModal('ticket-modal')" class="py-3 px-6 rounded-full border border-white/20 text-offwhite text-sm hover:bg-white/5 transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-gold text-obsidian text-xs font-semibold shadow-xl">
+        Copied to clipboard!
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script>
+        // Constants & State
+        const TOTAL_CAPACITY = 200;
+        const STORAGE_KEY_SOLD = 'tlc_sold_tickets';
+        const STORAGE_KEY_BOOKINGS = 'tlc_bookings_list';
+
+        let quantities = {
+            regular: 1,
+            vip: 1
+        };
+
+        let currentSelection = {
+            tierName: '',
+            unitPrice: 0,
+            key: ''
+        };
+
+        // Initialize on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCapacityUI();
+            startCountdown();
+
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+
+        // 1. Countdown Timer to January 8, 2027 18:30 IST
+        function startCountdown() {
+            const eventDate = new Date('2027-01-08T18:30:00+05:30').getTime();
+
+            function tick() {
+                const now = new Date().getTime();
+                const diff = eventDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('cd-days').textContent = '00';
+                    document.getElementById('cd-hours').textContent = '00';
+                    document.getElementById('cd-minutes').textContent = '00';
+                    document.getElementById('cd-seconds').textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        // 2. Capacity Persistence (localStorage)
+        function getSoldCount() {
+            return parseInt(localStorage.getItem(STORAGE_KEY_SOLD) || '0', 10);
+        }
+
+        function updateCapacityUI() {
+            const sold = Math.min(getSoldCount(), TOTAL_CAPACITY);
+            const remaining = Math.max(0, TOTAL_CAPACITY - sold);
+            const percentRemaining = (remaining / TOTAL_CAPACITY) * 100;
+
+            document.getElementById('remaining-count').textContent = remaining;
+            document.getElementById('sold-count').textContent = `${sold} pass${sold === 1 ? '' : 'es'} booked`;
+            document.getElementById('capacity-bar').style.width = `${percentRemaining}%`;
+        }
+
+        // 3. Ticket Quantity Selector
+        function adjustQty(type, delta) {
+            const price = type === 'regular' ? 1300 : 1500;
+            const remaining = TOTAL_CAPACITY - getSoldCount();
+            const maxAllowed = Math.min(10, Math.max(1, remaining));
+
+            quantities[type] = Math.max(1, Math.min(maxAllowed, quantities[type] + delta));
+            document.getElementById(`qty-${type}`).textContent = quantities[type];
+            document.getElementById(`total-${type}`).textContent = `₹${(quantities[type] * price).toLocaleString('en-IN')}`;
+        }
+
+        // 4. Modal Controls
+        function openCheckout(tierName, unitPrice, key) {
+            const qty = quantities[key];
+            const remaining = TOTAL_CAPACITY - getSoldCount();
+            if (remaining < qty) {
+                showToast('Sorry, not enough tickets remaining.');
+                return;
+            }
+
+            currentSelection = { tierName, unitPrice, key };
+            document.getElementById('modal-tier-name').textContent = tierName;
+            document.getElementById('modal-tier-qty').textContent = `${qty} × ₹${unitPrice.toLocaleString('en-IN')}`;
+            document.getElementById('modal-total-amount').textContent = `₹${(qty * unitPrice).toLocaleString('en-IN')}`;
+            document.getElementById('form-error').classList.add('hidden');
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 5. Copy UPI ID (using execCommand for compatibility)
+        function copyUpiId() {
+            const text = document.getElementById('upi-id-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Placeholder UPI ID copied!');
+            } catch (err) {
+                showToast('Press Ctrl+C to copy');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        // 6. Handle Booking Form Submission
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('attendee-name').value.trim();
+            const email = document.getElementById('attendee-email').value.trim();
+            const phone = document.getElementById('attendee-phone').value.trim();
+            const utr = document.getElementById('utr-input').value.trim();
+            const qty = quantities[currentSelection.key];
+            const total = qty * currentSelection.unitPrice;
+            const errorBox = document.getElementById('form-error');
+
+            if (!name || !email || !phone || !utr) {
+                errorBox.textContent = 'Please complete all fields including your UPI Transaction ID / UTR reference.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            // Generate Booking ID
+            const bookingId = 'TLC-' + Math.floor(100000 + Math.random() * 900000);
+
+            // Persist in localStorage
+            const newSold = getSoldCount() + qty;
+            localStorage.setItem(STORAGE_KEY_SOLD, String(newSold));
+
+            const bookings = JSON.parse(localStorage.getItem(STORAGE_KEY_BOOKINGS) || '[]');
+            bookings.push({ bookingId, name, email, phone, tier: currentSelection.tierName, qty, total, utr, timestamp: new Date().toISOString() });
+            localStorage.setItem(STORAGE_KEY_BOOKINGS, JSON.stringify(bookings));
+
+            updateCapacityUI();
+
+            // Populate Digital E-Ticket
+            document.getElementById('eticket-id').textContent = bookingId;
+            document.getElementById('eticket-name').textContent = name;
+            document.getElementById('eticket-tier').textContent = currentSelection.tierName;
+            document.getElementById('eticket-qty').textContent = `${qty} Pass${qty > 1 ? 'es' : ''}`;
+            document.getElementById('eticket-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+
+            // Reset Form & Switch Modals
+            document.getElementById('booking-form').reset();
+            closeModal('checkout-modal');
+            const ticketModal = document.getElementById('ticket-modal');
+            ticketModal.classList.remove('hidden');
+            ticketModal.classList.add('flex');
+        }
+
+        // 7. Reset Demo Capacity
+        function resetDemoData() {
+            localStorage.removeItem(STORAGE_KEY_SOLD);
+            localStorage.removeItem(STORAGE_KEY_BOOKINGS);
+            updateCapacityUI();
+            showToast('Demo capacity reset to 200 passes.');
+        }
+    </script>
+</body>
+</html>
