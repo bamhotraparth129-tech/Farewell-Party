@@ -730,7 +730,7 @@
                     <div class="brand-sub">Welcome, <span id="cust-welcome-name">Guest</span></div>
                 </div>
                 <div class="flex items-center gap-2" style="flex-wrap: wrap;">
-                    <span id="seats-left-badge" class="badge badge-gold">150 / 150 SEATS LEFT</span>
+                    <span id="seats-left-badge" class="badge badge-gold">80 / 80 SEATS LEFT</span>
                     <button type="button" id="btn-my-tickets" class="btn btn-sm">My Tickets</button>
                     <button type="button" id="btn-cust-logout" class="btn btn-sm">Log Out</button>
                 </div>
@@ -1794,7 +1794,7 @@
             "use strict";
 
             var BOOKINGS_KEY = "tlc_bookings";
-            var CAPACITY = 150;
+            var CAPACITY = 80;
             var PRICE_INCREASE_AT = new Date("2026-12-31T23:59:59+05:30").getTime();
             var DRINK_PRICE = 300.00;
             var UPI_ID = "mr.tanmaysharma20@okaxis";
@@ -2903,14 +2903,14 @@
                         return;
                     }
 
-                    // Capacity check against 150 seats
+                    // Capacity check against 80 seats
                     var usedSeats = bookings.reduce(function (sum, b) {
                         if (b.status === "rejected") return sum;
                         return sum + (Number(b.passQty) || 0);
                     }, 0);
-                    var remainingSeats = Math.max(0, 150 - usedSeats);
+                    var remainingSeats = Math.max(0, 80 - usedSeats);
                     if (passes > remainingSeats) {
-                        showStep2Error("Only " + remainingSeats + " seat(s) remaining out of 150.");
+                        showStep2Error("Only " + remainingSeats + " seat(s) remaining out of 80.");
                         return;
                     }
 
@@ -4777,12 +4777,12 @@
         })();
 
         // =================================================================
-        // LIVE CUSTOMER SEAT COUNT MODULE (150 TOTAL CAPACITY)
+        // LIVE CUSTOMER SEAT COUNT MODULE (80 TOTAL CAPACITY)
         // =================================================================
         (function attachLiveSeatCountModule() {
             "use strict";
 
-            var TOTAL_CAPACITY = 150;
+            var TOTAL_CAPACITY = 80;
             var isFsSeatBound = false;
 
             function getBookingsList() {
@@ -4841,7 +4841,7 @@
                     var txt = String(el.textContent || "").trim();
                     if (/^\d+$/.test(txt)) {
                         el.textContent = String(remaining);
-                    } else if (/\/\s*150/i.test(txt)) {
+                    } else if (/\/\s*80/i.test(txt)) {
                         el.textContent = remaining + " / " + TOTAL_CAPACITY + " SEATS LEFT";
                     } else {
                         el.textContent = remaining + " / " + TOTAL_CAPACITY + " seats left";
@@ -4854,7 +4854,7 @@
                 var custView = getCustomerView();
                 if (!custView) return false;
                 var found = false;
-                var pattern = /\d+\s*(\/\s*150)?\s*seats?\s*(left|remaining|available)/i;
+                var pattern = /\d+\s*(\/\s*80)?\s*seats?\s*(left|remaining|available)/i;
                 var badges = custView.querySelectorAll("span, div, p, strong, small");
                 badges.forEach(function (el) {
                     if (el.children.length > 0) return;
@@ -4862,7 +4862,7 @@
                     var t = String(el.textContent || "").trim();
                     if (t && t.length <= 60 && pattern.test(t)) {
                         found = true;
-                        var nextText = t.replace(/\d+(\s*\/\s*150)?/, function (m, hasTotal) {
+                        var nextText = t.replace(/\d+(\s*\/\s*80)?/, function (m, hasTotal) {
                             return hasTotal ? remaining + " / " + TOTAL_CAPACITY : String(remaining);
                         });
                         if (nextText !== t) {
