@@ -562,7 +562,7 @@
         <div class="card card-gold auth-card">
             <span class="brand-eyebrow">Farewell Party &bull; 2027</span>
             <h1 class="auth-title">The Last Curtain</h1>
-            <p class="auth-meta">Phoenix Club, Ambala Cantt &bull; 8 Jan 2027 &bull; 5:00 PM – 8:30 PM</p>
+            <p class="auth-meta">The Palm Hotel, Ambala Cantt &bull; 8 Jan 2027 &bull; 5:00 PM – 8:30 PM</p>
 
             <div class="tabs-row">
                 <button type="button" id="tab-login" class="tab-btn active">Log In</button>
@@ -631,23 +631,53 @@
             <div class="hero-box">
                 <span class="brand-eyebrow">One Final Evening Together</span>
                 <h1 class="hero-title">Farewell Party 2027</h1>
-                <p class="muted-text" style="font-size: 15px;">Reserve your official pass for the grand farewell celebration at Phoenix Club, Ambala Cantt.</p>
+                <p class="muted-text" style="font-size: 15px;">Reserve your official pass for the grand farewell celebration at The Palm Hotel.</p>
                 <div class="hero-pills">
                     <span class="badge badge-muted">8 Jan 2027</span>
                     <span class="badge badge-muted">5:00 PM – 8:30 PM</span>
-                    <span class="badge badge-muted">Phoenix Club, Ambala Cantt</span>
+                    <span class="badge badge-muted">The Palm Hotel, Ambala Cantt</span>
+                </div>
+
+                <!-- The Palm Hotel Interactive Map & Directions -->
+                <div class="card card-gold" style="margin-top: 18px; padding: 0; overflow: hidden; text-align: left;">
+                    <div style="position: relative; width: 100%; height: 220px; background: #0c0c10;">
+                        <iframe
+                            title="The Palm Hotel Location Map"
+                            src="https://maps.google.com/maps?q=The+Palm+Hotel+Ambala+Cantt+Haryana+133001&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                            width="100%"
+                            height="100%"
+                            style="border: 0; display: block;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: rgba(17, 17, 21, 0.96); border-top: 1px solid rgba(212, 175, 55, 0.25);">
+                        <div>
+                            <div class="gold-text" style="font-weight: 700; font-size: 14px;">📍 The Palm Hotel, Ambala Cantt</div>
+                            <div class="muted-text" style="font-size: 11px;">Tap to open turn-by-turn navigation</div>
+                        </div>
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&destination=The+Palm+Hotel+Ambala+Cantt+Haryana+133001"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-gold btn-sm">
+                            Get Directions &#8599;
+                        </a>
+                    </div>
                 </div>
             </div>
 
+            <!-- Single Clean Farewell Entry Pass Booking Card -->
             <div class="card card-gold pass-card">
                 <div class="pass-header">
                     <div>
                         <span class="badge badge-gold" style="margin-bottom: 8px;">Official Entry</span>
-                        <h2 style="font-size: 26px; color: #fff;">Farewell Entry Pass</h2>
+                        <h2 style="font-size: 28px; color: #fff;">Farewell Entry Pass</h2>
                         <p class="muted-text" style="font-size: 13px; margin-top: 4px;">Includes full venue entry, dinner &amp; evening celebration.</p>
                     </div>
                     <div class="price-tag">
-                        <div class="price-big">₹1400.00</div>
+                        <div class="price-big">₹1500.00</div>
                         <div class="muted-text" style="font-size: 11px;">per pass</div>
                     </div>
                 </div>
@@ -660,11 +690,10 @@
                     <strong>Important:</strong> Each account can only book once. Please select all required passes (up to 10) and drinks in a single booking.
                 </div>
 
-                <!-- Pass Quantity Stepper -->
                 <div class="stepper-row">
                     <div class="stepper-info">
                         <div class="stepper-title">Farewell Entry Passes</div>
-                        <div class="stepper-sub">₹1400.00 each (Min 1, Max 10 per booking)</div>
+                        <div class="stepper-sub">₹1500.00 each (Min 1, Max 10 per booking)</div>
                     </div>
                     <div class="stepper-controls">
                         <button type="button" id="main-pass-minus" class="step-btn" aria-label="Decrease passes">&minus;</button>
@@ -673,7 +702,6 @@
                     </div>
                 </div>
 
-                <!-- Flexible Drinks Add-On Stepper -->
                 <div class="stepper-row">
                     <div class="stepper-info">
                         <div class="stepper-title">Drinks Add-On <span class="emerald-text" style="font-size: 12px;">(+₹300.00 each)</span></div>
@@ -688,14 +716,14 @@
 
                 <div class="total-row">
                     <div>
-                        <div class="muted-text" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;">Total Payable</div>
-                        <div id="main-breakdown" class="muted-text" style="font-size: 12px;">1 pass &bull; 0 drinks</div>
+                        <div class="muted-text" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;">Total Payable</div>
+                        <div id="main-breakdown" class="muted-text" style="font-size: 13px;">1 pass &bull; 0 drinks</div>
                     </div>
-                    <div id="main-total" class="price-big">₹1400.00</div>
+                    <strong id="main-total" class="price-big">₹1500.00</strong>
                 </div>
 
                 <div id="checkout-lock-notice" class="alert alert-warning hidden" style="margin-bottom: 12px;">
-                    <strong>Booking Limit Reached:</strong> This account has already used its one-time booking. Please open <strong>My Tickets</strong> to view your booking status or save your E-Ticket.
+                    <strong>Already Booked:</strong> Each account can only submit one booking. Click <strong>My Tickets</strong> above to check your status or download your E-Ticket PNG.
                 </div>
 
                 <button type="button" id="open-checkout-btn" class="btn btn-gold btn-full">Proceed to Checkout</button>
@@ -704,123 +732,44 @@
     </section>
 
     <!-- =========================================================
-         VIEW 3: HOST APPROVAL DASHBOARD
+         VIEW 3: HOST ADMIN DASHBOARD (SEPARATED & HIDDEN)
     ========================================================= -->
     <section id="host-view" class="hidden">
         <header class="topbar">
             <div class="topbar-inner">
                 <div>
                     <div class="font-serif gold-text" style="font-size: 22px; font-weight: 700;">Host Dashboard</div>
-                    <div class="muted-text" style="font-size: 12px;">The Last Curtain &bull; Signed in as <span id="host-user-name" style="color:#fff;">Host</span></div>
+                    <div class="muted-text" style="font-size: 12px;">Signed in as <span id="host-user-name" style="color:#fff;">Host</span></div>
                 </div>
                 <div class="topbar-actions">
-                    <span id="cloud-sync-badge" class="badge badge-muted">Connecting...</span>
+                    <span id="cloud-sync-badge" class="badge badge-muted">Syncing...</span>
                     <button type="button" id="btn-host-logout" class="btn btn-outline btn-sm">Log Out</button>
                 </div>
             </div>
         </header>
 
         <main class="container">
-            <!-- 5 KPI Cards -->
+            <!-- KPI Row -->
             <div class="kpi-grid">
                 <div class="kpi-card">
                     <div class="kpi-label">Approved Seats</div>
-                    <div class="kpi-value" id="kpi-approved">0</div>
+                    <div id="kpi-approved" class="kpi-value">0</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-label">Pending Requests</div>
-                    <div class="kpi-value" id="kpi-pending" style="color:#fcd34d;">0</div>
+                    <div class="kpi-label">Pending</div>
+                    <div id="kpi-pending" class="kpi-value" style="color: var(--amber);">0</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-label">Total Revenue</div>
-                    <div class="kpi-value" id="kpi-revenue">₹0.00</div>
+                    <div class="kpi-label">Revenue</div>
+                    <div id="kpi-revenue" class="kpi-value" style="color: var(--emerald);">₹0.00</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-label">Drinks Ordered</div>
-                    <div class="kpi-value" id="kpi-drinks" style="color: var(--emerald);">0</div>
+                    <div class="kpi-label">Drinks</div>
+                    <div id="kpi-drinks" class="kpi-value">0</div>
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-label">Checked In</div>
-                    <div class="kpi-value" id="kpi-checked-in" style="color: #93c5fd;">0</div>
-                </div>
-            </div>
-
-            <!-- Integrated Entry Scanner -->
-            <div class="card card-gold" style="margin-bottom: 20px;">
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
-                    <div>
-                        <h2 class="gold-text" style="font-size: 20px;">Entry Scanner &amp; Verification</h2>
-                        <p class="muted-text" style="font-size: 12px;">Scan a guest's E-Ticket QR code or enter a Booking ID / UTR Ref ID to check entry status.</p>
-                    </div>
-                    <div class="row-flex">
-                        <button type="button" id="btn-start-scanner" class="btn btn-gold btn-sm">Start Camera</button>
-                        <button type="button" id="btn-stop-scanner" class="btn btn-outline btn-sm hidden">Stop Camera</button>
-                    </div>
-                </div>
-
-                <div class="row-flex">
-                    <input type="text" id="manual-scan-input" class="input flex-1 mono" placeholder="Enter Booking ID (e.g. TLC-...) or UTR / Ref ID">
-                    <button type="button" id="btn-manual-verify" class="btn btn-gold-outline">Verify Entry</button>
-                </div>
-
-                <div id="qr-reader" class="hidden"></div>
-                <div id="scanner-status-msg" class="muted-text hidden" style="font-size:12px; margin-top:8px; text-align:center;"></div>
-                <div id="scanner-result-banner" class="hidden" style="margin-top: 14px;"></div>
-            </div>
-
-            <!-- Manage Hosts & Data Backup Row -->
-            <div class="two-col">
-                <!-- Manage Hosts Panel -->
-                <div class="card card-gold">
-                    <h2 class="gold-text" style="font-size: 20px; margin-bottom: 4px;">Manage Hosts</h2>
-                    <p class="muted-text" style="font-size: 12px; margin-bottom: 14px;">Add co-hosts who can sign in to approve bookings and scan tickets.</p>
-
-                    <div id="host-add-error" class="alert alert-error hidden"></div>
-                    <div id="host-add-success" class="alert alert-success hidden"></div>
-
-                    <form id="add-host-form" novalidate>
-                        <div class="grid-2-inputs">
-                            <input type="text" id="new-host-name" class="input" placeholder="Co-Host Name" autocomplete="off" required>
-                            <input type="email" id="new-host-email" class="input" placeholder="Co-Host Email" autocomplete="username" required>
-                        </div>
-                        <div class="row-flex" style="margin-bottom: 12px;">
-                            <input type="password" id="new-host-password" class="input flex-1" placeholder="Co-Host Password (min 4 chars)" autocomplete="new-password" required>
-                            <button type="button" id="btn-add-host" class="btn btn-gold">Add Host</button>
-                        </div>
-                    </form>
-
-                    <div id="hosts-list" style="max-height: 220px; overflow-y: auto;"></div>
-                    <div style="margin-top: 12px;">
-                        <button type="button" id="btn-copy-hardcode-hosts" class="btn btn-gold-outline btn-sm btn-full">Copy Hardcode Snippet</button>
-                        <p class="muted-text" style="font-size: 11px; margin-top: 6px;">Copy &amp; paste into <code>HARDCODED_CO_HOSTS</code> inside <code>index.html</code> and redeploy to Vercel if you want them permanently hardcoded.</p>
-                    </div>
-                </div>
-
-                <!-- Data Backup & Restore Panel -->
-                <div class="card card-gold">
-                    <h2 class="gold-text" style="font-size: 20px; margin-bottom: 4px;">Data Backup &amp; Restore</h2>
-                    <p class="muted-text" style="font-size: 12px; margin-bottom: 14px;">Export a JSON backup of bookings, users, and co-hosts or merge a saved file.</p>
-
-                    <div class="backup-stats">
-                        <div class="backup-stat-row">
-                            <span class="muted-text">Bookings Stored</span>
-                            <strong class="mono gold-text" id="backup-count-bookings">0</strong>
-                        </div>
-                        <div class="backup-stat-row">
-                            <span class="muted-text">User Accounts</span>
-                            <strong class="mono" id="backup-count-users">0</strong>
-                        </div>
-                        <div class="backup-stat-row">
-                            <span class="muted-text">Hosts (incl. Primary)</span>
-                            <strong class="mono" id="backup-count-hosts">1</strong>
-                        </div>
-                    </div>
-
-                    <div class="row-flex">
-                        <button type="button" id="btn-export-backup" class="btn btn-gold flex-1">Export Backup (.json)</button>
-                        <button type="button" id="btn-import-backup" class="btn btn-gold-outline flex-1">Import Backup (.json)</button>
-                        <input type="file" id="import-backup-input" accept="application/json,.json" class="hidden">
-                    </div>
+                    <div id="kpi-checked-in" class="kpi-value">0</div>
                 </div>
             </div>
 
@@ -890,7 +839,7 @@
                 <div class="stepper-row">
                     <div class="stepper-info">
                         <div class="stepper-title">Farewell Entry Passes</div>
-                        <div class="stepper-sub">₹1400.00 each (Min 1, Max 10)</div>
+                        <div class="stepper-sub">₹1500.00 each (Min 1, Max 10)</div>
                     </div>
                     <div class="stepper-controls">
                         <button type="button" id="co-pass-minus" class="step-btn" aria-label="Decrease passes">&minus;</button>
@@ -913,7 +862,7 @@
 
                 <div class="total-row">
                     <span class="muted-text" style="font-size: 13px; text-transform: uppercase;">Total Payable</span>
-                    <strong id="co-step1-total" class="price-big">₹1400.00</strong>
+                    <strong id="co-step1-total" class="price-big">₹1500.00</strong>
                 </div>
 
                 <button type="button" id="btn-to-step2" class="btn btn-gold btn-full">Continue to Payment</button>
@@ -925,7 +874,7 @@
 
                 <div style="text-align: center; margin-bottom: 10px;">
                     <div class="muted-text" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;">Pay Exact Amount via UPI to <strong style="color:#fff;">Tanmay Sharma</strong></div>
-                    <div id="co-step2-amount" class="price-big" style="margin-top: 4px;">₹1400.00</div>
+                    <div id="co-step2-amount" class="price-big" style="margin-top: 4px;">₹1500.00</div>
                 </div>
 
                 <div id="upi-qr-box" class="qr-panel"></div>
@@ -957,8 +906,8 @@
                 </div>
 
                 <div class="row-flex" style="margin-top: 16px;">
-                    <button type="button" id="btn-back-step1" class="btn btn-outline flex-1">Back</button>
-                    <button type="button" id="btn-submit-booking" class="btn btn-gold flex-1">Submit Booking</button>
+                    <button type="button" id="btn-back-step1" class="btn btn-outline flex-1">&larr; Back</button>
+                    <button type="button" id="btn-submit-booking" class="btn btn-gold flex-1">Confirm &amp; Submit Booking</button>
                 </div>
             </div>
         </div>
@@ -1818,13 +1767,14 @@
             var HOSTS_KEY = "tlc_hosts";
             var PRIMARY_HOST_EMAIL = window.TLC_PRIMARY_HOST_EMAIL || "bamhotraparth129@gmail.com";
             var CAPACITY = 150;
-            var PASS_PRICE = 1400.00;
+            var PASS_PRICE = 1500.00;
             var DRINK_PRICE = 300.00;
             var UPI_ID = "mr.tanmaysharma20@okaxis";
             var UPI_NAME = "Tanmay Sharma";
             var EVENT_DATE = "8 Jan 2027";
             var EVENT_TIME = "5:00 PM – 8:30 PM";
-            var VENUE = "Phoenix Club, Ambala Cantt";
+            var VENUE = "The Palm Hotel";
+            var VENUE_ADDRESS = "155, Gobind Nagar Rd, Durga Nagar, Mahesh Nagar, Ambala Cantt, Haryana 133001";
             var DRESS_CODE = "Girls: Western or Traditional Dresses | Boys: Casuals";
 
             var state = {
@@ -2184,13 +2134,13 @@
                 ctx.fillStyle = "#ffffff";
                 ctx.font = "bold 19px sans-serif";
                 ctx.fillText(VENUE, 60, 424);
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "12px sans-serif";
+                ctx.fillText(VENUE_ADDRESS, 60, 444);
 
                 ctx.fillStyle = "#d4af37";
                 ctx.font = "bold 13px sans-serif";
-                ctx.fillText("DRESS CODE:  " + DRESS_CODE, 60, 464);
-
-                ctx.fillStyle = "#ffffff";
-                ctx.fillRect(745, 95, 200, 200);
+                ctx.fillText("DRESS CODE:  " + DRESS_CODE, 60, 472);
 
                 var qrPayload = String(b.bookingId || "") + "|" + String(b.utr || "");
                 var qrCanvas = await createRealQrCanvas(qrPayload, 184);
@@ -2405,6 +2355,7 @@
                     "Your booking for The Last Curtain — Farewell Party 2027 is APPROVED!\n\n" +
                     "Booking ID: " + b.bookingId + "\n" +
                     "Venue: " + VENUE + "\n" +
+                    "Address: " + VENUE_ADDRESS + "\n" +
                     "Date: " + EVENT_DATE + " (" + EVENT_TIME + ")\n" +
                     "Passes: " + safeNum(b.quantity) + "\n" +
                     "Drinks Included: " + safeNum(b.drinks) + "\n" +
