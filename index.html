@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Last Curtain — Farewell Party</title>
-    <!-- Optional client-side QR & Scanner libraries (graceful fallback if unavailable) -->
+    <title>The Last Curtain — Farewell Party 2027</title>
+    <!-- Client-side QR generator & Camera Scanner (graceful offline fallback if blocked) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
     <style>
@@ -508,7 +508,7 @@
             padding: 12px 14px;
             font-size: 13px;
             color: var(--text-primary);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .stepper-row {
@@ -719,7 +719,6 @@
             line-height: 1.65;
         }
 
-        /* Ticket item in My Tickets */
         .ticket-item {
             background: #0d0d12;
             border: 1px solid var(--border-subtle);
@@ -837,7 +836,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 780px;
+            min-width: 820px;
             font-size: 13px;
         }
 
@@ -892,6 +891,7 @@
             align-items: center;
             justify-content: space-between;
             padding: 4px 0;
+            gap: 12px;
         }
 
         .grid-2-inputs {
@@ -937,7 +937,7 @@
     ========================================================= -->
     <section id="auth-view" class="auth-wrapper">
         <div class="card card-gold auth-card">
-            <span class="brand-eyebrow">Farewell Party • 2027</span>
+            <span class="brand-eyebrow">Farewell Party &bull; 2027</span>
             <h1 class="auth-title">The Last Curtain</h1>
             <p class="auth-meta">Phoenix Club, Ambala Cantt &bull; 8 Jan 2027 &bull; 5:00 PM – 8:30 PM</p>
 
@@ -1200,7 +1200,7 @@
 
             <!-- Search & Filter Bar -->
             <div class="toolbar">
-                <input type="text" id="host-search-input" class="input" style="max-width: 360px;" placeholder="Search by last 4 of UTR, full UTR, ID, name, email...">
+                <input type="text" id="host-search-input" class="input" style="max-width: 360px;" placeholder="Search by last 4 of UTR, full UTR, ID, name, email, phone...">
                 <div class="filter-pills" id="host-filter-pills">
                     <button type="button" class="filter-btn active" data-filter="all">All</button>
                     <button type="button" class="filter-btn" data-filter="pending">Pending</button>
@@ -1371,7 +1371,9 @@
         </div>
     </div>
 
-    <!-- MODAL 4: CLEAR GUEST DATA CONFIRMATION (HOST) -->
+    <!-- =========================================================
+         MODAL 4: CLEAR GUEST DATA CONFIRMATION (HOST)
+    ========================================================= -->
     <div id="clear-guest-modal" class="modal-backdrop hidden" style="z-index: 160;">
         <div class="modal-box">
             <div class="modal-header">
@@ -1420,7 +1422,7 @@
     <div id="toast"></div>
 
     <!-- =========================================================
-         ISOLATED SCRIPT 1: AUTHENTICATION (LOGIN / SIGN UP / HOST)
+         SCRIPT 1: AUTHENTICATION (ISOLATED)
     ========================================================= -->
     <script id="auth-script">
         (function () {
@@ -1568,21 +1570,6 @@
                     });
                 }
 
-                // Delegated tab/toggle guard
-                document.addEventListener("click", function (e) {
-                    var target = e.target && e.target.closest ? e.target.closest("#tab-login, #tab-signup, #auth-toggle-btn") : null;
-                    if (!target) return;
-                    if (target === tabLogin || target === tabSignup || target === toggleBtn) return;
-                    e.preventDefault();
-                    if (target.id === "tab-login") {
-                        setMode("login");
-                    } else if (target.id === "tab-signup") {
-                        setMode("signup");
-                    } else if (target.id === "auth-toggle-btn") {
-                        setMode(mode === "login" ? "signup" : "login");
-                    }
-                });
-
                 form.addEventListener("submit", function (e) {
                     e.preventDefault();
                     setError("");
@@ -1661,7 +1648,7 @@
                         return;
                     }
 
-                    // LOGIN FLOW (Silent host routing)
+                    // Silent host login routing (primary owner + co-hosts in tlc_hosts)
                     if (email === HOST_EMAIL.toLowerCase() && password === HOST_PASS) {
                         safeSet(SESSION_KEY, {
                             name: "Primary Host",
@@ -1750,7 +1737,7 @@
     </script>
 
     <!-- =========================================================
-         ISOLATED SCRIPT 1B: MANAGE HOSTS (STANDALONE)
+         SCRIPT 2: MANAGE HOSTS (STANDALONE & ISOLATED)
     ========================================================= -->
     <script id="hosts-script">
         (function () {
@@ -1955,13 +1942,6 @@
                     });
                 }
 
-                // Delegated fallback for mobile / iOS Safari taps on #btn-add-host
-                document.addEventListener("click", function (e) {
-                    var targetBtn = e.target && e.target.closest ? e.target.closest("#btn-add-host") : null;
-                    if (!targetBtn || targetBtn === addBtn) return;
-                    handleAddHost(e);
-                });
-
                 renderHostsList();
             }
 
@@ -1974,7 +1954,7 @@
     </script>
 
     <!-- =========================================================
-         ISOLATED SCRIPT 2: APP, TICKETS, CHECKOUT, SCANNER & ADMIN
+         SCRIPT 3: APP, TICKETS, CHECKOUT, SCANNER & ADMIN
     ========================================================= -->
     <script id="app-script">
         (function () {
@@ -2002,7 +1982,645 @@
                 ticketDataUrls: {},
                 pendingClearTarget: null
             };
-// ... existing code ... -->
+
+            function safeNum(val) {
+                var n = parseFloat(String(val == null ? "" : val).replace(/[^\d.-]/g, ""));
+                return isNaN(n) ? 0 : n;
+            }
+
+            function normStatus(val) {
+                return String(val || "pending").trim().toLowerCase();
+            }
+
+            function cleanUtr(val) {
+                return String(val || "").replace(/[\s-]/g, "");
+            }
+
+            function escapeHtml(str) {
+                return String(str == null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function getBookings() {
+                var list = window.TLC_safeGet(BOOKINGS_KEY, []);
+                return Array.isArray(list) ? list : [];
+            }
+
+            function saveBookings(list) {
+                window.TLC_safeSet(BOOKINGS_KEY, list);
+            }
+
+            function getUsers() {
+                var list = window.TLC_safeGet(USERS_KEY, []);
+                return Array.isArray(list) ? list : [];
+            }
+
+            function saveUsers(list) {
+                window.TLC_safeSet(USERS_KEY, list);
+            }
+
+            function getHosts() {
+                var list = window.TLC_safeGet(HOSTS_KEY, []);
+                return Array.isArray(list) ? list : [];
+            }
+
+            function saveHosts(list) {
+                window.TLC_safeSet(HOSTS_KEY, list);
+            }
+
+            function showToast(msg) {
+                var el = document.getElementById("toast");
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add("show");
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(function () {
+                    el.classList.remove("show");
+                }, 2600);
+            }
+
+            function copyText(text, btnEl, resetLabel) {
+                try {
+                    var ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    if (btnEl) {
+                        var old = resetLabel || btnEl.textContent;
+                        btnEl.textContent = "Copied!";
+                        setTimeout(function () { btnEl.textContent = old; }, 1600);
+                    }
+                    showToast("Copied to clipboard!");
+                } catch (e) {
+                    showToast("Unable to copy automatically.");
+                }
+            }
+
+            function setBoxError(id, msg) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                if (!msg) {
+                    el.textContent = "";
+                    el.classList.add("hidden");
+                } else {
+                    el.textContent = msg;
+                    el.classList.remove("hidden");
+                }
+            }
+
+            function setBodyLock(locked) {
+                document.body.classList.toggle("modal-open", !!locked);
+            }
+
+            /* =========================================================
+               ONE BOOKING PER ACCOUNT RULE (STRICT & PERMANENT)
+            ========================================================= */
+            function hasExistingBooking(email) {
+                var cleanEmail = String(email || "").trim().toLowerCase();
+                if (!cleanEmail) return false;
+                return getBookings().some(function (b) {
+                    return String(b && b.email ? b.email : "").trim().toLowerCase() === cleanEmail;
+                });
+            }
+
+            function syncCheckoutLockUI() {
+                var session = window.TLC_getSession ? window.TLC_getSession() : null;
+                var locked = session && session.email ? hasExistingBooking(session.email) : false;
+                var noticeEl = document.getElementById("checkout-lock-notice");
+                var checkoutBtn = document.getElementById("open-checkout-btn");
+
+                if (noticeEl) noticeEl.classList.toggle("hidden", !locked);
+                if (checkoutBtn) {
+                    checkoutBtn.disabled = !!locked;
+                    checkoutBtn.textContent = locked ? "Already Booked — View My Tickets" : "Proceed to Checkout";
+                }
+            }
+
+            function calcTotal() {
+                return (state.passQty * PASS_PRICE) + (state.drinksQty * DRINK_PRICE);
+            }
+
+            function syncQuantityUI() {
+                if (state.passQty < 1) state.passQty = 1;
+                if (state.passQty > 10) state.passQty = 10;
+                if (state.drinksQty < 0) state.drinksQty = 0;
+                if (state.drinksQty > state.passQty) state.drinksQty = state.passQty;
+
+                var totalFixed = calcTotal().toFixed(2);
+                var helperText = "Selected: " + state.drinksQty + " of " + state.passQty + " passes with drinks";
+
+                document.getElementById("main-pass-qty").textContent = String(state.passQty);
+                document.getElementById("main-drinks-qty").textContent = String(state.drinksQty);
+                document.getElementById("main-drinks-helper").textContent = helperText;
+                document.getElementById("main-breakdown").textContent =
+                    state.passQty + " pass" + (state.passQty === 1 ? "" : "es") +
+                    " • " + state.drinksQty + " drink" + (state.drinksQty === 1 ? "" : "s");
+                document.getElementById("main-total").textContent = "₹" + totalFixed;
+
+                document.getElementById("main-pass-minus").disabled = state.passQty <= 1;
+                document.getElementById("main-pass-plus").disabled = state.passQty >= 10;
+                document.getElementById("main-drinks-minus").disabled = state.drinksQty <= 0;
+                document.getElementById("main-drinks-plus").disabled = state.drinksQty >= state.passQty;
+
+                document.getElementById("co-pass-qty").textContent = String(state.passQty);
+                document.getElementById("co-drinks-qty").textContent = String(state.drinksQty);
+                document.getElementById("co-drinks-helper").textContent = helperText;
+                document.getElementById("co-step1-total").textContent = "₹" + totalFixed;
+                document.getElementById("co-step2-amount").textContent = "₹" + totalFixed;
+
+                document.getElementById("co-pass-minus").disabled = state.passQty <= 1;
+                document.getElementById("co-pass-plus").disabled = state.passQty >= 10;
+                document.getElementById("co-drinks-minus").disabled = state.drinksQty <= 0;
+                document.getElementById("co-drinks-plus").disabled = state.drinksQty >= state.passQty;
+            }
+
+            function updateCapacityUI() {
+                var approvedSeats = getBookings().reduce(function (sum, b) {
+                    return normStatus(b.status) === "approved" ? sum + safeNum(b.quantity) : sum;
+                }, 0);
+                var left = Math.max(0, CAPACITY - approvedSeats);
+                var el = document.getElementById("seats-remaining");
+                if (el) el.textContent = String(left);
+            }
+
+            function renderUpiQr() {
+                var box = document.getElementById("upi-qr-box");
+                if (!box) return;
+                var totalFixed = calcTotal().toFixed(2);
+                var upiUri = "upi://pay?pa=" + UPI_ID + "&pn=The%20Last%20Curtain&am=" + totalFixed + "&cu=INR";
+                box.innerHTML = "";
+
+                try {
+                    if (typeof QRCode === "function") {
+                        new QRCode(box, {
+                            text: upiUri,
+                            width: 196,
+                            height: 196,
+                            colorDark: "#09090b",
+                            colorLight: "#ffffff"
+                        });
+                        return;
+                    }
+                } catch (err) {}
+
+                box.innerHTML =
+                    '<div style="padding:10px; color:#18181b;">' +
+                        '<div style="font-weight:800; font-size:14px; margin-bottom:6px;">QR Unavailable</div>' +
+                        '<div style="font-size:12px; color:#3f3f46;">Copy <strong>' + UPI_ID + '</strong> below and pay exactly <strong>₹' + totalFixed + '</strong> manually.</div>' +
+                    '</div>';
+            }
+
+            /* =========================================================
+               1000x520 E-TICKET PNG GENERATOR (REAL SCANNABLE QR)
+            ========================================================= */
+            function createRealQrCanvas(payload, size) {
+                return new Promise(function (resolve) {
+                    if (typeof QRCode !== "function") {
+                        resolve(null);
+                        return;
+                    }
+                    var temp = document.createElement("div");
+                    temp.style.position = "fixed";
+                    temp.style.left = "-9999px";
+                    temp.style.top = "-9999px";
+                    document.body.appendChild(temp);
+
+                    try {
+                        new QRCode(temp, {
+                            text: payload,
+                            width: size,
+                            height: size,
+                            colorDark: "#09090b",
+                            colorLight: "#ffffff"
+                        });
+
+                        setTimeout(function () {
+                            try {
+                                var qrCanvas = temp.querySelector("canvas");
+                                if (qrCanvas) {
+                                    var out = document.createElement("canvas");
+                                    out.width = size;
+                                    out.height = size;
+                                    out.getContext("2d").drawImage(qrCanvas, 0, 0, size, size);
+                                    document.body.removeChild(temp);
+                                    resolve(out);
+                                    return;
+                                }
+                                var qrImg = temp.querySelector("img");
+                                if (qrImg && qrImg.src) {
+                                    var img = new Image();
+                                    img.onload = function () {
+                                        var out = document.createElement("canvas");
+                                        out.width = size;
+                                        out.height = size;
+                                        out.getContext("2d").drawImage(img, 0, 0, size, size);
+                                        if (temp.parentNode) document.body.removeChild(temp);
+                                        resolve(out);
+                                    };
+                                    img.onerror = function () {
+                                        if (temp.parentNode) document.body.removeChild(temp);
+                                        resolve(null);
+                                    };
+                                    img.src = qrImg.src;
+                                    return;
+                                }
+                            } catch (e) {}
+                            if (temp.parentNode) document.body.removeChild(temp);
+                            resolve(null);
+                        }, 60);
+                    } catch (e) {
+                        if (temp.parentNode) document.body.removeChild(temp);
+                        resolve(null);
+                    }
+                });
+            }
+
+            async function generateTicketDataUrl(b) {
+                var drinksCount = safeNum(b.drinks);
+                var hasDrinks = drinksCount > 0;
+                var canvas = document.createElement("canvas");
+                canvas.width = 1000;
+                canvas.height = 520;
+                var ctx = canvas.getContext("2d");
+
+                // Background gradient (distinct design for Drinks Included vs Standard)
+                var bg = ctx.createLinearGradient(0, 0, 1000, 520);
+                if (hasDrinks) {
+                    bg.addColorStop(0, "#0a1612");
+                    bg.addColorStop(0.55, "#111915");
+                    bg.addColorStop(1, "#09090b");
+                } else {
+                    bg.addColorStop(0, "#14110b");
+                    bg.addColorStop(0.55, "#0f0f13");
+                    bg.addColorStop(1, "#09090b");
+                }
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 1000, 520);
+
+                // Outer decorative border
+                var accent = hasDrinks ? "#10b981" : "#d4af37";
+                ctx.strokeStyle = accent;
+                ctx.lineWidth = 4;
+                ctx.strokeRect(20, 20, 960, 480);
+
+                ctx.strokeStyle = "rgba(212, 175, 55, 0.35)";
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(32, 32, 936, 456);
+
+                // Tear-line separator
+                ctx.save();
+                ctx.setLineDash([8, 8]);
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(700, 32);
+                ctx.lineTo(700, 488);
+                ctx.stroke();
+                ctx.restore();
+
+                // Header eyebrow & title
+                ctx.fillStyle = "#d4af37";
+                ctx.font = "bold 16px sans-serif";
+                ctx.fillText("OFFICIAL E-TICKET  •  FAREWELL PARTY 2027", 60, 82);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 48px Georgia, serif";
+                ctx.fillText("The Last Curtain", 60, 138);
+
+                // Pass type badge
+                ctx.fillStyle = hasDrinks ? "rgba(16, 185, 129, 0.22)" : "rgba(212, 175, 55, 0.18)";
+                ctx.fillRect(60, 162, hasDrinks ? 290 : 230, 36);
+                ctx.strokeStyle = accent;
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(60, 162, hasDrinks ? 290 : 230, 36);
+                ctx.fillStyle = hasDrinks ? "#6ee7b7" : "#f3d26b";
+                ctx.font = "bold 15px sans-serif";
+                ctx.fillText(hasDrinks ? "ENTRY PASS + DRINKS INCLUDED" : "STANDARD ENTRY PASS", 76, 186);
+
+                // Details grid
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "bold 13px sans-serif";
+                ctx.fillText("GUEST NAME", 60, 240);
+                ctx.fillText("BOOKING ID", 380, 240);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 24px sans-serif";
+                ctx.fillText(String(b.name || "Guest").slice(0, 24), 60, 270);
+                ctx.fillStyle = "#f3d26b";
+                ctx.font = "bold 22px monospace";
+                ctx.fillText(String(b.bookingId || ""), 380, 270);
+
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "bold 13px sans-serif";
+                ctx.fillText("DATE & TIME", 60, 322);
+                ctx.fillText("PASSES / DRINKS", 380, 322);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 20px sans-serif";
+                ctx.fillText(EVENT_DATE + "  •  " + EVENT_TIME, 60, 350);
+                ctx.fillStyle = hasDrinks ? "#6ee7b7" : "#ffffff";
+                ctx.fillText(safeNum(b.quantity) + " Pass(es)  •  " + drinksCount + " Drink(s)", 380, 350);
+
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "bold 13px sans-serif";
+                ctx.fillText("VENUE", 60, 398);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 19px sans-serif";
+                ctx.fillText(VENUE, 60, 424);
+
+                ctx.fillStyle = "#d4af37";
+                ctx.font = "bold 13px sans-serif";
+                ctx.fillText("DRESS CODE:  " + DRESS_CODE, 60, 464);
+
+                // Right stub: Real scannable QR code
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(745, 95, 200, 200);
+
+                var qrPayload = String(b.bookingId || "") + "|" + String(b.utr || "");
+                var qrCanvas = await createRealQrCanvas(qrPayload, 184);
+                if (qrCanvas) {
+                    ctx.drawImage(qrCanvas, 753, 103, 184, 184);
+                } else {
+                    ctx.fillStyle = "#18181b";
+                    ctx.font = "bold 14px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("QR UNAVAILABLE", 845, 188);
+                    ctx.font = "12px monospace";
+                    ctx.fillText("USE BOOKING ID", 845, 210);
+                    ctx.textAlign = "left";
+                }
+
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "bold 12px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("SCAN AT ENTRANCE", 845, 326);
+
+                ctx.fillStyle = "#f3d26b";
+                ctx.font = "bold 15px monospace";
+                ctx.fillText(String(b.bookingId || ""), 845, 360);
+
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "13px monospace";
+                ctx.fillText("UTR: " + String(b.utr || ""), 845, 390);
+
+                ctx.fillStyle = "#10b981";
+                ctx.font = "bold 18px sans-serif";
+                ctx.fillText("PAID: ₹" + safeNum(b.totalAmount).toFixed(2), 845, 434);
+                ctx.textAlign = "left";
+
+                return canvas.toDataURL("image/png");
+            }
+
+            function dataUrlToBlob(dataUrl) {
+                var parts = dataUrl.split(",");
+                var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+                var binary = atob(parts[1]);
+                var len = binary.length;
+                var u8 = new Uint8Array(len);
+                for (var i = 0; i < len; i++) {
+                    u8[i] = binary.charCodeAt(i);
+                }
+                return new Blob([u8], { type: mime });
+            }
+
+            function openFallbackImageModal(dataUrl, filename) {
+                var modal = document.getElementById("image-fallback-modal");
+                var img = document.getElementById("fallback-ticket-img");
+                var dl = document.getElementById("fallback-ticket-download");
+                if (img) img.src = dataUrl;
+                if (dl) {
+                    dl.href = dataUrl;
+                    dl.download = filename;
+                }
+                if (modal) {
+                    modal.classList.remove("hidden");
+                    setBodyLock(true);
+                }
+            }
+
+            async function downloadTicketPng(booking, triggerBtn) {
+                if (!booking) return;
+                var origText = triggerBtn ? triggerBtn.textContent : "";
+                if (triggerBtn) {
+                    triggerBtn.disabled = true;
+                    triggerBtn.textContent = "Saving...";
+                }
+
+                try {
+                    var dataUrl = state.ticketDataUrls[booking.bookingId] || await generateTicketDataUrl(booking);
+                    state.ticketDataUrls[booking.bookingId] = dataUrl;
+                    var filename = "The-Last-Curtain-Ticket-" + booking.bookingId + ".png";
+
+                    try {
+                        var blob = dataUrlToBlob(dataUrl);
+                        var blobUrl = URL.createObjectURL(blob);
+                        var a = document.createElement("a");
+                        a.href = blobUrl;
+                        a.download = filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2500);
+                        showToast("E-Ticket PNG saved!");
+                    } catch (dlErr) {
+                        openFallbackImageModal(dataUrl, filename);
+                    }
+                } catch (err) {
+                    showToast("Unable to generate ticket PNG right now.");
+                } finally {
+                    if (triggerBtn) {
+                        triggerBtn.disabled = false;
+                        triggerBtn.textContent = origText;
+                    }
+                }
+            }
+
+            /* =========================================================
+               MY TICKETS MODAL
+            ========================================================= */
+            async function renderMyTickets() {
+                var session = window.TLC_getSession ? window.TLC_getSession() : null;
+                var listEl = document.getElementById("my-tickets-list");
+                if (!listEl) return;
+
+                try {
+                    if (!session || !session.email) {
+                        listEl.innerHTML =
+                            '<div style="text-align:center; padding:32px 16px;" class="muted-text">' +
+                                '<div style="font-size:15px; color:#fff; margin-bottom:6px;">Session not found</div>' +
+                                '<div style="font-size:13px;">Please log in again to view your tickets.</div>' +
+                            '</div>';
+                        return;
+                    }
+
+                    var myBookings = getBookings().filter(function (b) {
+                        return String(b.email || "").trim().toLowerCase() === String(session.email || "").trim().toLowerCase();
+                    }).slice().reverse();
+
+                    if (myBookings.length === 0) {
+                        listEl.innerHTML =
+                            '<div style="text-align:center; padding:32px 16px;" class="muted-text">' +
+                                '<div style="font-size:15px; color:#fff; margin-bottom:6px;">No tickets yet</div>' +
+                                '<div style="font-size:13px;">Book your Farewell Entry Pass to see it here.</div>' +
+                            '</div>';
+                        return;
+                    }
+
+                    listEl.innerHTML = myBookings.map(function (b) {
+                        var st = normStatus(b.status);
+                        var badgeClass = st === "approved" ? "badge-emerald" : (st === "rejected" ? "badge-crimson" : "badge-amber");
+                        var label = b.checkedIn ? "Checked In" : st.toUpperCase();
+                        var previewHtml = "";
+                        if (st === "approved") {
+                            var cached = state.ticketDataUrls[b.bookingId];
+                            previewHtml =
+                                '<div class="muted-text" data-ticket-loading="' + escapeHtml(b.bookingId) + '" style="font-size:12px; padding:18px; text-align:center; border:1px dashed rgba(212,175,55,0.35); border-radius:12px; margin:12px 0;' + (cached ? "display:none;" : "") + '">Generating scannable E-Ticket QR...</div>' +
+                                '<img id="ticket-img-' + escapeHtml(b.bookingId) + '" src="' + (cached ? escapeHtml(cached) : "") + '" class="ticket-preview-img' + (cached ? "" : " hidden") + '" alt="E-Ticket ' + escapeHtml(b.bookingId) + '">' +
+                                '<button type="button" class="btn btn-gold btn-full btn-save-ticket" data-id="' + escapeHtml(b.bookingId) + '">Save Ticket (.png)</button>';
+                        } else if (st === "pending") {
+                            previewHtml = '<div class="muted-text" style="font-size:12px; margin-top:8px;">Your UTR is being verified by the host. Once approved, your E-Ticket PNG will appear here.</div>';
+                        } else {
+                            previewHtml = '<div class="crimson-text" style="font-size:12px; margin-top:8px;">This booking was rejected. Please contact the host if you believe this is a mistake.</div>';
+                        }
+
+                        return '' +
+                            '<div class="ticket-item">' +
+                                '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">' +
+                                    '<strong class="mono gold-text" style="font-size:14px;">' + escapeHtml(b.bookingId) + '</strong>' +
+                                    '<span class="badge ' + badgeClass + '">' + escapeHtml(label) + '</span>' +
+                                '</div>' +
+                                '<div class="muted-text" style="font-size:13px; line-height:1.6;">' +
+                                    'Passes: <strong style="color:#fff;">' + safeNum(b.quantity) + '</strong> &bull; ' +
+                                    'Drinks: <strong style="color:#fff;">' + safeNum(b.drinks) + '</strong> &bull; ' +
+                                    'Total: <strong class="gold-text">₹' + safeNum(b.totalAmount).toFixed(2) + '</strong><br>' +
+                                    'UTR: <span class="mono">' + escapeHtml(b.utr) + '</span>' +
+                                '</div>' +
+                                previewHtml +
+                            '</div>';
+                    }).join("");
+
+                    for (var i = 0; i < myBookings.length; i++) {
+                        var booking = myBookings[i];
+                        if (normStatus(booking.status) !== "approved") continue;
+                        var imgEl = document.getElementById("ticket-img-" + booking.bookingId);
+                        var loadEl = listEl.querySelector('[data-ticket-loading="' + booking.bookingId + '"]');
+                        try {
+                            var dataUrl = state.ticketDataUrls[booking.bookingId] || await generateTicketDataUrl(booking);
+                            state.ticketDataUrls[booking.bookingId] = dataUrl;
+                            if (imgEl && dataUrl) {
+                                imgEl.src = dataUrl;
+                                imgEl.classList.remove("hidden");
+                            }
+                            if (loadEl) loadEl.classList.add("hidden");
+                        } catch (ticketErr) {
+                            if (loadEl) {
+                                loadEl.textContent = "QR preview unavailable offline. Use Save Ticket (.png) to download.";
+                            }
+                        }
+                    }
+                } catch (err) {
+                    listEl.innerHTML =
+                        '<div class="alert alert-error" style="margin:12px 0;">Unable to load tickets right now. Please try again.</div>';
+                }
+            }
+
+            /* =========================================================
+               HOST DASHBOARD: KPIs, TABLE, CLEAR DATA, BACKUP, SCANNER
+            ========================================================= */
+            function updateHostKPIs() {
+                var bookings = getBookings();
+                var approvedSeats = 0;
+                var pendingCount = 0;
+                var totalRev = 0;
+                var totalDrinks = 0;
+                var totalCheckedIn = 0;
+
+                bookings.forEach(function (b) {
+                    var st = normStatus(b.status);
+                    if (st === "approved") {
+                        approvedSeats += safeNum(b.quantity);
+                        totalRev += safeNum(b.totalAmount);
+                        totalDrinks += safeNum(b.drinks);
+                    } else if (st === "pending") {
+                        pendingCount += 1;
+                    }
+                    if (b.checkedIn) totalCheckedIn += 1;
+                });
+
+                document.getElementById("kpi-approved").textContent = String(approvedSeats);
+                document.getElementById("kpi-pending").textContent = String(pendingCount);
+                document.getElementById("kpi-revenue").textContent = "₹" + totalRev.toFixed(2);
+                document.getElementById("kpi-drinks").textContent = String(totalDrinks);
+                document.getElementById("kpi-checked-in").textContent = String(totalCheckedIn);
+            }
+
+            function updateBackupCounts() {
+                document.getElementById("backup-count-bookings").textContent = String(getBookings().length);
+                document.getElementById("backup-count-users").textContent = String(getUsers().length);
+                document.getElementById("backup-count-hosts").textContent = String(getHosts().length + 1);
+            }
+
+            function buildMailBody(b) {
+                return "Hi " + b.name + ",\n\n" +
+                    "Your booking for The Last Curtain — Farewell Party 2027 is APPROVED!\n\n" +
+                    "Booking ID: " + b.bookingId + "\n" +
+                    "Venue: " + VENUE + "\n" +
+                    "Date: " + EVENT_DATE + " (" + EVENT_TIME + ")\n" +
+                    "Passes: " + safeNum(b.quantity) + "\n" +
+                    "Drinks Included: " + safeNum(b.drinks) + "\n" +
+                    "Total Paid: ₹" + safeNum(b.totalAmount).toFixed(2) + "\n" +
+                    "UTR / Ref No: " + b.utr + "\n" +
+                    "Dress Code: " + DRESS_CODE + "\n\n" +
+                    "Please find your E-Ticket PNG attached (or log in to 'My Tickets' to save it anytime).\n\nSee you there!\nTeam The Last Curtain";
+            }
+
+            function renderBookingsTable() {
+                var tbody = document.getElementById("host-bookings-tbody");
+                if (!tbody) return;
+                var q = state.hostSearch.trim().toLowerCase();
+                var f = state.hostFilter;
+
+                var list = getBookings().filter(function (b) {
+                    var st = normStatus(b.status);
+                    if (f === "checkedin" && !b.checkedIn) return false;
+                    if (f !== "all" && f !== "checkedin" && st !== f) return false;
+                    if (!q) return true;
+                    var hay = [b.bookingId, b.name, b.email, b.phone, b.utr].join(" ").toLowerCase();
+                    return hay.indexOf(q) !== -1;
+                }).slice().reverse();
+
+                if (list.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:28px; color:#a1a1aa;">No matching bookings found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = list.map(function (b) {
+                    var st = normStatus(b.status);
+                    var badgeClass = st === "approved" ? "badge-emerald" : (st === "rejected" ? "badge-crimson" : "badge-amber");
+
+                    return '' +
+                        '<tr>' +
+                            '<td>' +
+                                '<strong style="color:#fff;">' + escapeHtml(b.name) + '</strong><br>' +
+                                '<span class="muted-text" style="font-size:11px;">' + escapeHtml(b.email) + '</span><br>' +
+                                '<span class="muted-text" style="font-size:11px;">' + escapeHtml(b.phone || "") + '</span>' +
+                            '</td>' +
+                            '<td class="mono gold-text">' + escapeHtml(b.bookingId) + '</td>' +
+                            '<td>' + safeNum(b.quantity) + ' pass / ' + safeNum(b.drinks) + ' drink' + (safeNum(b.drinks) === 1 ? "" : "s") + '</td>' +
+                            '<td class="mono">₹' + safeNum(b.totalAmount).toFixed(2) + '</td>' +
+                            '<td class="mono">' + escapeHtml(b.utr) + '</td>' +
+                            '<td>' +
+                                '<span class="badge ' + badgeClass + '">' + st.toUpperCase() + '</span>' +
+                                (b.checkedIn ? '<div style="margin-top:4px;"><span class="badge badge-gold">Checked In</span></div>' : '') +
+                            '</td>' +
                             '<td>' +
                                 '<div class="actions-wrap">' +
                                     (st !== "approved" ? '<button type="button" class="btn btn-emerald btn-sm btn-approve" data-id="' + escapeHtml(b.bookingId) + '">Approve</button>' : '') +
@@ -2035,8 +2653,7 @@
                     return b.bookingId === bookingId;
                 });
 
-                var users = getUsers();
-                var hasUserAccount = email ? users.some(function (u) {
+                var hasUserAccount = email ? getUsers().some(function (u) {
                     return String(u && u.email ? u.email : "").trim().toLowerCase() === email;
                 }) : false;
 
@@ -2093,9 +2710,8 @@
                 var mode = checkedMode ? checkedMode.value : "both";
                 if (target.protectedHost) mode = "bookings_only";
 
-                var beforeBookings = getBookings();
                 var removedIds = [];
-                var remainingBookings = beforeBookings.filter(function (b) {
+                var remainingBookings = getBookings().filter(function (b) {
                     var bEmail = String(b && b.email ? b.email : "").trim().toLowerCase();
                     var matches = target.email ? (bEmail === target.email) : (b.bookingId === target.bookingId);
                     if (matches) {
@@ -2108,8 +2724,7 @@
 
                 var removedUserCount = 0;
                 if (mode === "both" && target.email && !target.protectedHost) {
-                    var beforeUsers = getUsers();
-                    var remainingUsers = beforeUsers.filter(function (u) {
+                    var remainingUsers = getUsers().filter(function (u) {
                         var uEmail = String(u && u.email ? u.email : "").trim().toLowerCase();
                         if (uEmail === target.email) {
                             removedUserCount += 1;
@@ -2149,8 +2764,6 @@
                 updateHostKPIs();
                 if (typeof window.TLC_renderHostsList === "function") {
                     window.TLC_renderHostsList();
-                } else {
-                    renderHostsList();
                 }
                 updateBackupCounts();
                 renderBookingsTable();
@@ -2160,37 +2773,6 @@
             /* =========================================================
                DATA BACKUP & RESTORE HELPERS
             ========================================================= */
-            function getImportBackupInput() {
-                var inputEl = document.getElementById("import-backup-input");
-                if (!inputEl) {
-                    var btn = document.getElementById("btn-import-backup");
-                    var parent = btn && btn.parentElement ? btn.parentElement : document.body;
-                    inputEl = document.createElement("input");
-                    inputEl.type = "file";
-                    inputEl.id = "import-backup-input";
-                    inputEl.accept = ".json,application/json";
-                    inputEl.style.display = "none";
-                    parent.appendChild(inputEl);
-                }
-                return inputEl;
-            }
-
-            function triggerImportBackupPicker() {
-                try {
-                    var inputEl = getImportBackupInput();
-                    inputEl.value = "";
-                    if (typeof inputEl.showPicker === "function") {
-                        try {
-                            inputEl.showPicker();
-                            return;
-                        } catch (pickerErr) {}
-                    }
-                    inputEl.click();
-                } catch (err) {
-                    showToast("Unable to open file picker. Please try again.");
-                }
-            }
-
             function normalizeBackupPayload(rawData) {
                 var users = [];
                 var hosts = [];
@@ -2209,12 +2791,6 @@
                 if (Array.isArray(rawData.hosts)) hosts = hosts.concat(rawData.hosts);
                 if (Array.isArray(rawData.tlc_bookings)) bookings = bookings.concat(rawData.tlc_bookings);
                 if (Array.isArray(rawData.bookings)) bookings = bookings.concat(rawData.bookings);
-
-                if (rawData.data && typeof rawData.data === "object") {
-                    if (Array.isArray(rawData.data.users)) users = users.concat(rawData.data.users);
-                    if (Array.isArray(rawData.data.hosts)) hosts = hosts.concat(rawData.data.hosts);
-                    if (Array.isArray(rawData.data.bookings)) bookings = bookings.concat(rawData.data.bookings);
-                }
 
                 return { users: users, hosts: hosts, bookings: bookings };
             }
@@ -2397,13 +2973,12 @@
             }
 
             /* =========================================================
-               AUTH READY HOOK & EVENT BINDINGS
+               AUTH READY HOOK & INITIALIZATION
             ========================================================= */
             window.TLC_onAuthReady = function (viewName) {
                 var session = window.TLC_getSession();
                 if (viewName === "customer" && session) {
                     document.getElementById("customer-user-name").textContent = session.name || "Guest";
-                    showCustomerSubView("book");
                     updateCapacityUI();
                     syncQuantityUI();
                     syncCheckoutLockUI();
@@ -2414,7 +2989,7 @@
             };
 
             function initApp() {
-                // Main & Checkout Stepper listeners
+                // Stepper Controls
                 document.getElementById("main-pass-minus").addEventListener("click", function () { state.passQty -= 1; syncQuantityUI(); });
                 document.getElementById("main-pass-plus").addEventListener("click", function () { state.passQty += 1; syncQuantityUI(); });
                 document.getElementById("main-drinks-minus").addEventListener("click", function () { state.drinksQty -= 1; syncQuantityUI(); });
@@ -2425,7 +3000,42 @@
                 document.getElementById("co-drinks-minus").addEventListener("click", function () { state.drinksQty -= 1; syncQuantityUI(); });
                 document.getElementById("co-drinks-plus").addEventListener("click", function () { state.drinksQty += 1; syncQuantityUI(); });
 
-                // Open / Close Checkout Modal
+                // My Tickets Modal
+                var ticketsModal = document.getElementById("my-tickets-modal");
+                var myTicketsBtn = document.getElementById("my-tickets-btn");
+                var closeTicketsBtn = document.getElementById("close-my-tickets-btn");
+
+                function openMyTickets() {
+                    renderMyTickets();
+                    ticketsModal.classList.remove("hidden");
+                    setBodyLock(true);
+                }
+
+                function closeMyTickets() {
+                    ticketsModal.classList.add("hidden");
+                    setBodyLock(false);
+                }
+
+                myTicketsBtn.addEventListener("click", openMyTickets);
+                closeTicketsBtn.addEventListener("click", closeMyTickets);
+                ticketsModal.addEventListener("click", function (e) {
+                    if (e.target === ticketsModal) closeMyTickets();
+                });
+
+                document.getElementById("my-tickets-list").addEventListener("click", function (e) {
+                    var btn = e.target.closest(".btn-save-ticket");
+                    if (!btn) return;
+                    var id = btn.getAttribute("data-id");
+                    var booking = getBookings().find(function (b) { return b.bookingId === id; });
+                    if (booking) downloadTicketPng(booking, btn);
+                });
+
+                document.getElementById("close-fallback-img-btn").addEventListener("click", function () {
+                    document.getElementById("image-fallback-modal").classList.add("hidden");
+                    setBodyLock(false);
+                });
+
+                // Checkout Modal
                 var coModal = document.getElementById("checkout-modal");
                 var step1 = document.getElementById("checkout-step-1");
                 var step2 = document.getElementById("checkout-step-2");
@@ -2461,7 +3071,6 @@
                 document.getElementById("open-checkout-btn").addEventListener("click", openCheckout);
                 document.getElementById("close-checkout-btn").addEventListener("click", closeCheckout);
 
-                // Step 1 -> Step 2
                 document.getElementById("btn-to-step2").addEventListener("click", function () {
                     var session = window.TLC_getSession() || {};
                     var name = document.getElementById("co-name").value.trim();
@@ -2496,7 +3105,6 @@
                     copyText(UPI_ID, this, "Copy");
                 });
 
-                // Live 12-digit numeric UTR cleaner & counter
                 var utrInput = document.getElementById("co-utr");
                 var utrCounter = document.getElementById("utr-digit-counter");
                 utrInput.addEventListener("input", function () {
@@ -2506,7 +3114,6 @@
                     utrCounter.style.color = cleaned.length === 12 ? "#10b981" : "#a1a1aa";
                 });
 
-                // Submit Booking
                 document.getElementById("btn-submit-booking").addEventListener("click", function () {
                     setBoxError("co-step2-error", "");
                     var session = window.TLC_getSession() || {};
@@ -2536,7 +3143,7 @@
                     var newBooking = {
                         bookingId: "TLC-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(10 + Math.random() * 89),
                         name: document.getElementById("co-name").value.trim(),
-                        email: document.getElementById("co-email").value.trim().toLowerCase(),
+                        email: bookingEmail,
                         phone: document.getElementById("co-phone").value.trim(),
                         quantity: state.passQty,
                         drinks: state.drinksQty,
@@ -2559,73 +3166,14 @@
                     showToast("Booking submitted! ID: " + newBooking.bookingId);
                 });
 
-                // My Tickets Modal (FIXED ID: #my-tickets-btn + delegated fallback)
-                var ticketsModal = document.getElementById("my-tickets-modal");
-                var myTicketsBtn = document.getElementById("my-tickets-btn");
-                var closeTicketsBtn = document.getElementById("close-my-tickets-btn");
-
-                function openMyTickets() {
-                    showCustomerSubView("tickets");
-                    renderMyTickets();
-                }
-
-                function closeMyTickets() {
-                    showCustomerSubView("book");
-                }
-
-                if (myTicketsBtn) {
-                    myTicketsBtn.addEventListener("click", function (e) {
-                        e.preventDefault();
-                        openMyTickets();
-                    });
-                }
-
-                document.addEventListener("click", function (e) {
-                    var targetBtn = e.target && e.target.closest ? e.target.closest("#my-tickets-btn, #btn-my-tickets, [data-action='my-tickets']") : null;
-                    if (!targetBtn || targetBtn === myTicketsBtn) return;
-                    e.preventDefault();
-                    openMyTickets();
-                });
-
-                if (closeTicketsBtn) {
-                    closeTicketsBtn.addEventListener("click", function (e) {
-                        e.preventDefault();
-                        closeMyTickets();
-                    });
-                }
-
-                if (ticketsModal) {
-                    ticketsModal.addEventListener("click", function (e) {
-                        if (e.target === ticketsModal) closeMyTickets();
-                    });
-                }
-
-                document.getElementById("my-tickets-list").addEventListener("click", function (e) {
-                    var btn = e.target.closest(".btn-save-ticket");
-                    if (!btn) return;
-                    var id = btn.getAttribute("data-id");
-                    var booking = getBookings().find(function (b) { return b.bookingId === id; });
-                    if (booking) downloadTicketPng(booking, btn);
-                });
-
-                document.getElementById("close-fallback-img-btn").addEventListener("click", function () {
-                    document.getElementById("image-fallback-modal").classList.add("hidden");
-                    setBodyLock(false);
-                });
-
-                // Clear Guest Data Modal Events
+                // Clear Guest Data Modal
                 var clearGuestModal = document.getElementById("clear-guest-modal");
-                var closeClearGuestBtn = document.getElementById("close-clear-guest-btn");
-                var cancelClearGuestBtn = document.getElementById("cancel-clear-guest-btn");
-                var confirmClearGuestBtn = document.getElementById("confirm-clear-guest-btn");
-                if (closeClearGuestBtn) closeClearGuestBtn.addEventListener("click", closeClearGuestModal);
-                if (cancelClearGuestBtn) cancelClearGuestBtn.addEventListener("click", closeClearGuestModal);
-                if (confirmClearGuestBtn) confirmClearGuestBtn.addEventListener("click", executeClearGuestData);
-                if (clearGuestModal) {
-                    clearGuestModal.addEventListener("click", function (e) {
-                        if (e.target === clearGuestModal) closeClearGuestModal();
-                    });
-                }
+                document.getElementById("close-clear-guest-btn").addEventListener("click", closeClearGuestModal);
+                document.getElementById("cancel-clear-guest-btn").addEventListener("click", closeClearGuestModal);
+                document.getElementById("confirm-clear-guest-btn").addEventListener("click", executeClearGuestData);
+                clearGuestModal.addEventListener("click", function (e) {
+                    if (e.target === clearGuestModal) closeClearGuestModal();
+                });
 
                 // Host Search & Filter
                 document.getElementById("host-search-input").addEventListener("input", function () {
@@ -2669,7 +3217,7 @@
                             var mailBody = encodeURIComponent(buildMailBody(sBooking));
                             var mailtoUrl = "mailto:" + encodeURIComponent(sBooking.email || "") + "?subject=" + mailSubject + "&body=" + mailBody;
 
-                            // 1. Trigger mailto: SYNCHRONOUSLY inside the click gesture so iOS Safari/Chrome/Vercel webviews don't block it
+                            // Open Mail app synchronously inside the click gesture
                             var mailLink = document.createElement("a");
                             mailLink.href = mailtoUrl;
                             mailLink.rel = "noopener";
@@ -2680,7 +3228,6 @@
 
                             showToast("Opening Mail app — PNG downloaded to attach.");
 
-                            // 2. Non-blocking PNG download slightly after mailto: launch
                             setTimeout(function () {
                                 downloadTicketPng(sBooking, sendEmailPngBtn);
                             }, 350);
@@ -2690,13 +3237,11 @@
                         var booking = getBookings().find(function (b) { return b.bookingId === cid; });
                         if (booking) copyText(buildMailBody(booking), copyBtn, "Copy Email");
                     } else if (clearBtn) {
-                        var clearId = clearBtn.getAttribute("data-id") || "";
-                        var clearEmail = clearBtn.getAttribute("data-email") || "";
-                        openClearGuestModal(clearId, clearEmail);
+                        openClearGuestModal(clearBtn.getAttribute("data-id") || "", clearBtn.getAttribute("data-email") || "");
                     }
                 });
 
-                // Scanner Events
+                // Entry Scanner Controls
                 document.getElementById("btn-start-scanner").addEventListener("click", startScanner);
                 document.getElementById("btn-stop-scanner").addEventListener("click", window.TLC_stopScanner);
                 document.getElementById("btn-manual-verify").addEventListener("click", function () {
@@ -2730,115 +3275,7 @@
                     }
                 });
 
-                // Manage Hosts
-                function setHostAddSuccess(msg) {
-                    var el = document.getElementById("host-add-success");
-                    if (!el) return;
-                    if (!msg) {
-                        el.textContent = "";
-                        el.classList.add("hidden");
-                    } else {
-                        el.textContent = msg;
-                        el.classList.remove("hidden");
-                    }
-                }
-
-                function handleAddHost(e) {
-                    if (e) {
-                        if (typeof e.preventDefault === "function") e.preventDefault();
-                        if (typeof e.stopPropagation === "function") e.stopPropagation();
-                    }
-                    setBoxError("host-add-error", "");
-                    setHostAddSuccess("");
-
-                    var nameEl = document.getElementById("new-host-name");
-                    var emailEl = document.getElementById("new-host-email");
-                    var passEl = document.getElementById("new-host-password");
-
-                    if (!nameEl || !emailEl || !passEl) {
-                        setBoxError("host-add-error", "Host form inputs are missing. Please refresh the page.");
-                        return;
-                    }
-
-                    var name = String(nameEl.value || "").trim();
-                    var email = String(emailEl.value || "").trim().toLowerCase();
-                    var password = String(passEl.value || "");
-
-                    if (!name || !email || !password) {
-                        setBoxError("host-add-error", "Please fill in name, email, and password.");
-                        return;
-                    }
-                    if (password.length < 4) {
-                        setBoxError("host-add-error", "Password must be at least 4 characters.");
-                        return;
-                    }
-                    if (email === PRIMARY_HOST_EMAIL.toLowerCase()) {
-                        setBoxError("host-add-error", "This email is already the Primary Owner.");
-                        return;
-                    }
-
-                    var hosts = getHosts();
-                    if (!Array.isArray(hosts)) hosts = [];
-                    if (hosts.some(function (h) { return String(h && h.email ? h.email : "").trim().toLowerCase() === email; })) {
-                        setBoxError("host-add-error", "A co-host with this email already exists.");
-                        return;
-                    }
-
-                    hosts.push({
-                        name: name,
-                        email: email,
-                        password: password,
-                        addedAt: new Date().toISOString()
-                    });
-
-                    try {
-                        localStorage.setItem("tlc_hosts", JSON.stringify(hosts));
-                    } catch (storageErr) {
-                        setBoxError("host-add-error", "Could not save co-host: browser storage is blocked or full.");
-                        return;
-                    }
-
-                    nameEl.value = "";
-                    emailEl.value = "";
-                    passEl.value = "";
-                    setBoxError("host-add-error", "");
-                    setHostAddSuccess("Co-host added: " + name + " (" + email + "). They can now log in.");
-                    renderHostsList();
-                    updateBackupCounts();
-                    showToast("Co-host added: " + name);
-                }
-
-                var addHostBtn = document.getElementById("btn-add-host");
-                if (addHostBtn) {
-                    addHostBtn.addEventListener("click", function (e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleAddHost(e);
-                    });
-                }
-
-                var addHostForm = document.getElementById("add-host-form");
-                if (addHostForm) {
-                    addHostForm.addEventListener("submit", function (e) {
-                        e.preventDefault();
-                        handleAddHost(e);
-                    });
-                }
-
-                document.getElementById("hosts-list").addEventListener("click", function (e) {
-                    var rmBtn = e.target.closest(".btn-remove-host");
-                    if (!rmBtn) return;
-                    var targetEmail = String(rmBtn.getAttribute("data-email") || "").trim().toLowerCase();
-                    if (!targetEmail || targetEmail === PRIMARY_HOST_EMAIL.toLowerCase()) return;
-                    saveHosts(getHosts().filter(function (h) {
-                        return String(h.email || "").trim().toLowerCase() !== targetEmail;
-                    }));
-                    renderHostsList();
-                    updateBackupCounts();
-                // Manage Hosts is now handled exclusively by standalone <script id="hosts-script">
-                // (Listeners removed here to prevent duplicate execution or conflicts.)
-
-                // Data Backup & Restore
+                // Data Backup & Restore (.json)
                 document.getElementById("btn-export-backup").addEventListener("click", function () {
                     try {
                         var payload = {
@@ -2864,21 +3301,15 @@
                     }
                 });
 
-                var importBackupBtn = document.getElementById("btn-import-backup");
-                if (importBackupBtn) {
-                    importBackupBtn.addEventListener("click", function (e) {
-                        e.preventDefault();
-                        triggerImportBackupPicker();
-                    });
-                }
+                var importBackupInput = document.getElementById("import-backup-input");
+                document.getElementById("btn-import-backup").addEventListener("click", function () {
+                    importBackupInput.value = "";
+                    importBackupInput.click();
+                });
 
-                getImportBackupInput().addEventListener("change", function () {
+                importBackupInput.addEventListener("change", function () {
                     var file = this.files && this.files[0];
-                    var inputEl = this;
-                    if (!file) {
-                        inputEl.value = "";
-                        return;
-                    }
+                    if (!file) return;
                     var reader = new FileReader();
                     reader.onload = function (evt) {
                         try {
@@ -2886,17 +3317,17 @@
                         } catch (err) {
                             showToast("Invalid JSON backup file.");
                         } finally {
-                            inputEl.value = "";
+                            importBackupInput.value = "";
                         }
                     };
                     reader.onerror = function () {
                         showToast("Could not read backup file.");
-                        inputEl.value = "";
+                        importBackupInput.value = "";
                     };
                     reader.readAsText(file);
                 });
 
-                // Hydrate active session view if auth-script already showed it
+                // Hydrate active session on page load
                 var session = window.TLC_getSession();
                 if (session && session.role === "customer") {
                     window.TLC_onAuthReady("customer");
