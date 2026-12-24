@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Last Curtain — Farewell Party 2027</title>
-    <!-- Client-side QR generator & Camera Scanner (graceful offline fallback if blocked) -->
+    <!-- Client-side QR generator & Camera Scanner -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
     <!-- Firebase v10 Compat SDK (App + Firestore) -->
@@ -12,7 +12,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
     <style>
         /* =========================================================
-           1. DESIGN TOKENS & RESET (100% BUILT-IN, ZERO CDN)
+           1. DESIGN TOKENS & RESET (100% BUILT-IN DARK & GOLD CSS)
         ========================================================= */
         :root {
             --bg-obsidian: #09090b;
@@ -35,7 +35,7 @@
             --radius-sm: 10px;
             --radius-md: 14px;
             --radius-lg: 20px;
-            --font-serif: Georgia, "Times New Roman", "Playfair Display", serif;
+            --font-serif: Georgia, "Times New Roman", serif;
             --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
             --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
@@ -78,21 +78,10 @@
             font-family: var(--font-mono);
         }
 
-        .gold-text {
-            color: var(--gold);
-        }
-
-        .emerald-text {
-            color: var(--emerald);
-        }
-
-        .crimson-text {
-            color: var(--crimson);
-        }
-
-        .muted-text {
-            color: var(--text-secondary);
-        }
+        .gold-text { color: var(--gold); }
+        .emerald-text { color: var(--emerald); }
+        .crimson-text { color: var(--crimson); }
+        .muted-text { color: var(--text-secondary); }
 
         .container {
             width: 100%;
@@ -171,21 +160,14 @@
             white-space: nowrap;
         }
 
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .btn-gold {
             background: linear-gradient(135deg, #e7c85c 0%, #c89d24 100%);
             color: #09090b;
             box-shadow: 0 8px 24px rgba(212, 175, 55, 0.24);
         }
-
         .btn-gold:hover:not(:disabled) {
             background: linear-gradient(135deg, #f3d875 0%, #d4af37 100%);
         }
@@ -195,7 +177,6 @@
             color: var(--text-primary);
             border-color: #3a3a42;
         }
-
         .btn-outline:hover:not(:disabled) {
             border-color: var(--gold);
             color: var(--gold);
@@ -206,7 +187,6 @@
             color: var(--gold);
             border-color: rgba(212, 175, 55, 0.4);
         }
-
         .btn-gold-outline:hover:not(:disabled) {
             background: rgba(212, 175, 55, 0.18);
         }
@@ -216,7 +196,6 @@
             color: #6ee7b7;
             border-color: rgba(16, 185, 129, 0.45);
         }
-
         .btn-emerald:hover:not(:disabled) {
             background: rgba(16, 185, 129, 0.3);
         }
@@ -226,20 +205,12 @@
             color: #fca5a5;
             border-color: rgba(239, 68, 68, 0.4);
         }
-
         .btn-danger:hover:not(:disabled) {
             background: rgba(239, 68, 68, 0.28);
         }
 
-        .btn-sm {
-            font-size: 12px;
-            padding: 7px 12px;
-            border-radius: 8px;
-        }
-
-        .btn-full {
-            width: 100%;
-        }
+        .btn-sm { font-size: 12px; padding: 7px 12px; border-radius: 8px; }
+        .btn-full { width: 100%; }
 
         /* =========================================================
            3. ALERTS, BADGES & TOAST
@@ -252,23 +223,9 @@
             border: 1px solid transparent;
         }
 
-        .alert-error {
-            background: var(--crimson-dim);
-            border-color: rgba(239, 68, 68, 0.45);
-            color: #fecaca;
-        }
-
-        .alert-warning {
-            background: rgba(245, 158, 11, 0.13);
-            border: 1px solid rgba(245, 158, 11, 0.55);
-            color: #fde68a;
-        }
-
-        .alert-success {
-            background: var(--emerald-dim);
-            border-color: rgba(16, 185, 129, 0.45);
-            color: #a7f3d0;
-        }
+        .alert-error { background: var(--crimson-dim); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+        .alert-warning { background: rgba(245, 158, 11, 0.13); border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
+        .alert-success { background: var(--emerald-dim); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
 
         .badge {
             display: inline-flex;
@@ -283,35 +240,11 @@
             border: 1px solid transparent;
         }
 
-        .badge-gold {
-            background: var(--gold-dim);
-            color: var(--gold-bright);
-            border-color: rgba(212, 175, 55, 0.4);
-        }
-
-        .badge-emerald {
-            background: var(--emerald-dim);
-            color: #6ee7b7;
-            border-color: rgba(16, 185, 129, 0.4);
-        }
-
-        .badge-amber {
-            background: var(--amber-dim);
-            color: #fcd34d;
-            border-color: rgba(245, 158, 11, 0.4);
-        }
-
-        .badge-crimson {
-            background: var(--crimson-dim);
-            color: #fca5a5;
-            border-color: rgba(239, 68, 68, 0.4);
-        }
-
-        .badge-muted {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-secondary);
-            border-color: #3f3f46;
-        }
+        .badge-gold { background: var(--gold-dim); color: var(--gold-bright); border-color: rgba(212, 175, 55, 0.4); }
+        .badge-emerald { background: var(--emerald-dim); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+        .badge-amber { background: var(--amber-dim); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+        .badge-crimson { background: var(--crimson-dim); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+        .badge-muted { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); border-color: #3f3f46; }
 
         #toast {
             position: fixed;
@@ -333,7 +266,6 @@
             max-width: calc(100vw - 32px);
             text-align: center;
         }
-
         #toast.show {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
@@ -350,33 +282,10 @@
             padding: 20px 16px;
         }
 
-        .auth-card {
-            width: 100%;
-            max-width: 440px;
-        }
-
-        .brand-eyebrow {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.22em;
-            color: var(--gold);
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .auth-title {
-            font-size: 32px;
-            line-height: 1.15;
-            color: #ffffff;
-            margin-bottom: 8px;
-        }
-
-        .auth-meta {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 22px;
-        }
+        .auth-card { width: 100%; max-width: 440px; }
+        .brand-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 8px; display: block; }
+        .auth-title { font-size: 32px; line-height: 1.15; color: #fff; margin-bottom: 8px; }
+        .auth-meta { font-size: 13px; color: var(--text-secondary); margin-bottom: 22px; }
 
         .tabs-row {
             display: grid;
@@ -401,29 +310,13 @@
             cursor: pointer;
             transition: background 0.2s, color 0.2s;
         }
-
         .tab-btn.active {
             background: linear-gradient(135deg, #e7c85c 0%, #c89d24 100%);
             color: #09090b;
         }
 
-        .auth-footer-link {
-            text-align: center;
-            margin-top: 16px;
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
-        .link-btn {
-            background: none;
-            border: none;
-            color: var(--gold);
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            padding: 0;
-            text-decoration: underline;
-        }
+        .auth-footer-link { text-align: center; margin-top: 16px; font-size: 13px; color: var(--text-secondary); }
+        .link-btn { background: none; border: none; color: var(--gold); font-weight: 700; font-size: 13px; cursor: pointer; padding: 0; text-decoration: underline; }
 
         /* =========================================================
            5. HEADER & CUSTOMER VIEW
@@ -448,61 +341,16 @@
             margin: 0 auto;
         }
 
-        .topbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-        .hero-box {
-            text-align: center;
-            padding: 28px 16px 20px;
-            max-width: 720px;
-            margin: 0 auto;
-        }
+        .hero-box { text-align: center; padding: 28px 16px 20px; max-width: 720px; margin: 0 auto; }
+        .hero-title { font-size: clamp(30px, 6vw, 48px); line-height: 1.1; margin-bottom: 10px; }
+        .hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
 
-        .hero-title {
-            font-size: clamp(30px, 6vw, 48px);
-            line-height: 1.1;
-            margin-bottom: 10px;
-        }
-
-        .hero-pills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 14px;
-        }
-
-        .pass-card {
-            max-width: 620px;
-            margin: 12px auto 40px;
-        }
-
-        .pass-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-subtle);
-            margin-bottom: 16px;
-        }
-
-        .price-tag {
-            text-align: right;
-            flex-shrink: 0;
-        }
-
-        .price-big {
-            font-family: var(--font-serif);
-            font-size: 30px;
-            font-weight: 700;
-            color: var(--gold);
-            line-height: 1;
-        }
+        .pass-card { max-width: 620px; margin: 12px auto 40px; }
+        .pass-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 16px; }
+        .price-tag { text-align: right; flex-shrink: 0; }
+        .price-big { font-family: var(--font-serif); font-size: 30px; font-weight: 700; color: var(--gold); line-height: 1; }
 
         .dress-box {
             background: rgba(212, 175, 55, 0.06);
@@ -525,29 +373,10 @@
             padding: 14px 16px;
             margin-bottom: 12px;
         }
-
-        .stepper-info {
-            min-width: 0;
-        }
-
-        .stepper-title {
-            font-weight: 700;
-            font-size: 15px;
-            color: #fff;
-        }
-
-        .stepper-sub {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
-
-        .stepper-controls {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
+        .stepper-info { min-width: 0; }
+        .stepper-title { font-weight: 700; font-size: 15px; color: #fff; }
+        .stepper-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+        .stepper-controls { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
         .step-btn {
             width: 36px;
@@ -564,25 +393,9 @@
             cursor: pointer;
             transition: border-color 0.15s, background 0.15s;
         }
-
-        .step-btn:hover:not(:disabled) {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
-        .step-btn:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-        }
-
-        .step-val {
-            min-width: 28px;
-            text-align: center;
-            font-family: var(--font-mono);
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--gold-bright);
-        }
+        .step-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+        .step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+        .step-val { min-width: 28px; text-align: center; font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--gold-bright); }
 
         .total-row {
             display: flex;
@@ -619,10 +432,7 @@
             padding: 20px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
         }
-
-        .modal-box-lg {
-            max-width: 720px;
-        }
+        .modal-box-lg { max-width: 720px; }
 
         .modal-header {
             display: flex;
@@ -647,14 +457,10 @@
             align-items: center;
             justify-content: center;
         }
-
-        .close-btn:hover {
-            border-color: var(--gold);
-            color: #fff;
-        }
+        .close-btn:hover { border-color: var(--gold); color: #fff; }
 
         .qr-panel {
-            background: #ffffff;
+            background: #fff;
             color: #09090b;
             border-radius: var(--radius-md);
             padding: 18px;
@@ -678,21 +484,8 @@
             padding: 8px 8px 8px 12px;
             margin-bottom: 14px;
         }
-
-        .upi-copy-row .mono {
-            flex: 1;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            font-size: 14px;
-            color: var(--gold-bright);
-        }
-
-        .copy-fixed-btn {
-            width: 84px;
-            flex-shrink: 0;
-        }
+        .upi-copy-row .mono { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--gold-bright); }
+        .copy-fixed-btn { width: 84px; flex-shrink: 0; }
 
         details.guide {
             background: #0d0d12;
@@ -703,170 +496,38 @@
             font-size: 12px;
             color: var(--text-secondary);
         }
+        details.guide summary { cursor: pointer; color: var(--gold); font-weight: 700; font-size: 13px; list-style: none; }
+        details.guide summary::-webkit-details-marker { display: none; }
+        details.guide ul { margin: 10px 0 2px; padding-left: 18px; line-height: 1.65; }
 
-        details.guide summary {
-            cursor: pointer;
-            color: var(--gold);
-            font-weight: 700;
-            font-size: 13px;
-            list-style: none;
-        }
-
-        details.guide summary::-webkit-details-marker {
-            display: none;
-        }
-
-        details.guide ul {
-            margin: 10px 0 2px;
-            padding-left: 18px;
-            line-height: 1.65;
-        }
-
-        .ticket-item {
-            background: #0d0d12;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 16px;
-            margin-bottom: 16px;
-        }
-
-        .ticket-preview-img {
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-            border: 1px solid var(--border-gold);
-            margin: 12px 0;
-            display: block;
-        }
+        .ticket-item { background: #0d0d12; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; }
+        .ticket-preview-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-gold); margin: 12px 0; display: block; }
 
         /* =========================================================
            7. HOST DASHBOARD
         ========================================================= */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
+        .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+        @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(5, 1fr); } }
+        .kpi-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; }
+        .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 6px; }
+        .kpi-value { font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--gold); }
 
-        @media (min-width: 768px) {
-            .kpi-grid {
-                grid-template-columns: repeat(5, 1fr);
-            }
-        }
+        .two-col { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 20px; }
+        @media (min-width: 820px) { .two-col { grid-template-columns: 1fr 1fr; } }
 
-        .kpi-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 16px;
-        }
+        .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+        @media (min-width: 768px) { .toolbar { flex-direction: row; align-items: center; justify-content: space-between; } }
 
-        .kpi-label {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-secondary);
-            margin-bottom: 6px;
-        }
+        .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+        .filter-btn { border: 1px solid #32323a; background: #141419; color: var(--text-secondary); font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+        .filter-btn.active { background: var(--gold); color: #09090b; border-color: var(--gold); }
 
-        .kpi-value {
-            font-family: var(--font-serif);
-            font-size: 26px;
-            font-weight: 700;
-            color: var(--gold);
-        }
-
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        @media (min-width: 820px) {
-            .two-col {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .toolbar {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        @media (min-width: 768px) {
-            .toolbar {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-            }
-        }
-
-        .filter-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .filter-btn {
-            border: 1px solid #32323a;
-            background: #141419;
-            color: var(--text-secondary);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 7px 12px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-
-        .filter-btn.active {
-            background: var(--gold);
-            color: #09090b;
-            border-color: var(--gold);
-        }
-
-        .table-wrap {
-            width: 100%;
-            overflow-x: auto;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            background: var(--bg-card);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 820px;
-            font-size: 13px;
-        }
-
-        th, td {
-            padding: 12px 14px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-subtle);
-            vertical-align: top;
-        }
-
-        th {
-            background: #16161c;
-            color: var(--gold);
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        .actions-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
+        .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); }
+        table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+        th { background: #16161c; color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+        tr:last-child td { border-bottom: none; }
+        .actions-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
 
         .host-item {
             display: flex;
@@ -880,63 +541,22 @@
             margin-top: 8px;
         }
 
-        .backup-stats {
-            background: #0d0d12;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 12px 14px;
-            margin-bottom: 14px;
-            font-size: 13px;
-        }
+        .backup-stats { background: #0d0d12; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 14px; font-size: 13px; }
+        .backup-stat-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; gap: 12px; }
 
-        .backup-stat-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 4px 0;
-            gap: 12px;
-        }
+        .grid-2-inputs { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+        @media (min-width: 520px) { .grid-2-inputs { grid-template-columns: 1fr 1fr; } }
 
-        .grid-2-inputs {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
+        .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .flex-1 { flex: 1; min-width: 180px; }
 
-        @media (min-width: 520px) {
-            .grid-2-inputs {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .row-flex {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .flex-1 {
-            flex: 1;
-            min-width: 180px;
-        }
-
-        #qr-reader {
-            width: 100%;
-            max-width: 340px;
-            margin: 12px auto 0;
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            border: 1px solid var(--border-gold);
-            background: #000;
-        }
+        #qr-reader { width: 100%; max-width: 340px; margin: 12px auto 0; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-gold); background: #000; }
     </style>
 </head>
 <body>
 
     <!-- =========================================================
-         VIEW 1: AUTHENTICATION PORTAL (DEFAULT FIRST SCREEN)
+         VIEW 1: AUTHENTICATION PORTAL
     ========================================================= -->
     <section id="auth-view" class="auth-wrapper">
         <div class="card card-gold auth-card">
@@ -966,7 +586,7 @@
 
                 <div class="field">
                     <label class="label" for="auth-email">Email Address</label>
-                    <input id="auth-email" type="email" class="input" placeholder="you@example.com" autocomplete="email">
+                    <input id="auth-email" type="email" class="input" placeholder="you@example.com" autocomplete="username">
                 </div>
 
                 <div class="field">
@@ -1130,7 +750,7 @@
                 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
                     <div>
                         <h2 class="gold-text" style="font-size: 20px;">Entry Scanner &amp; Verification</h2>
-                        <p class="muted-text" style="font-size: 12px;">Scan a guest's E-Ticket QR code or enter a Booking ID / 12-digit UTR to check entry status.</p>
+                        <p class="muted-text" style="font-size: 12px;">Scan a guest's E-Ticket QR code or enter a Booking ID / UTR Ref ID to check entry status.</p>
                     </div>
                     <div class="row-flex">
                         <button type="button" id="btn-start-scanner" class="btn btn-gold btn-sm">Start Camera</button>
@@ -1160,8 +780,8 @@
 
                     <form id="add-host-form" novalidate>
                         <div class="grid-2-inputs">
-                            <input type="text" id="new-host-name" class="input" placeholder="Co-Host Name" required>
-                            <input type="email" id="new-host-email" class="input" placeholder="Co-Host Email" required>
+                            <input type="text" id="new-host-name" class="input" placeholder="Co-Host Name" autocomplete="off" required>
+                            <input type="email" id="new-host-email" class="input" placeholder="Co-Host Email" autocomplete="username" required>
                         </div>
                         <div class="row-flex" style="margin-bottom: 12px;">
                             <input type="password" id="new-host-password" class="input flex-1" placeholder="Co-Host Password (min 4 chars)" autocomplete="new-password" required>
@@ -1172,14 +792,41 @@
                     <div id="hosts-list" style="max-height: 220px; overflow-y: auto;"></div>
                     <div style="margin-top: 12px;">
                         <button type="button" id="btn-copy-hardcode-hosts" class="btn btn-gold-outline btn-sm btn-full">Copy Hardcode Snippet</button>
-                        <p class="muted-text" style="font-size: 11px; margin-top: 6px;">Copy &amp; paste into <code>HARDCODED_CO_HOSTS</code> inside <code>index.html</code> and redeploy to Vercel so co-hosts can log in from any device.</p>
+                        <p class="muted-text" style="font-size: 11px; margin-top: 6px;">Copy &amp; paste into <code>HARDCODED_CO_HOSTS</code> inside <code>index.html</code> and redeploy to Vercel if you want them permanently hardcoded.</p>
+                    </div>
+                </div>
+
+                <!-- Data Backup & Restore Panel -->
+                <div class="card card-gold">
+                    <h2 class="gold-text" style="font-size: 20px; margin-bottom: 4px;">Data Backup &amp; Restore</h2>
+                    <p class="muted-text" style="font-size: 12px; margin-bottom: 14px;">Export a JSON backup of bookings, users, and co-hosts or merge a saved file.</p>
+
+                    <div class="backup-stats">
+                        <div class="backup-stat-row">
+                            <span class="muted-text">Bookings Stored</span>
+                            <strong class="mono gold-text" id="backup-count-bookings">0</strong>
+                        </div>
+                        <div class="backup-stat-row">
+                            <span class="muted-text">User Accounts</span>
+                            <strong class="mono" id="backup-count-users">0</strong>
+                        </div>
+                        <div class="backup-stat-row">
+                            <span class="muted-text">Hosts (incl. Primary)</span>
+                            <strong class="mono" id="backup-count-hosts">1</strong>
+                        </div>
+                    </div>
+
+                    <div class="row-flex">
+                        <button type="button" id="btn-export-backup" class="btn btn-gold flex-1">Export Backup (.json)</button>
+                        <button type="button" id="btn-import-backup" class="btn btn-gold-outline flex-1">Import Backup (.json)</button>
+                        <input type="file" id="import-backup-input" accept="application/json,.json" class="hidden">
                     </div>
                 </div>
             </div>
 
             <!-- Search & Filter Bar -->
             <div class="toolbar">
-                <input type="text" id="host-search-input" class="input" style="max-width: 360px;" placeholder="Search by last 4 of UTR, full UTR, ID, name, email, phone...">
+                <input type="text" id="host-search-input" class="input" style="max-width: 360px;" placeholder="Search by UTR, ID, name, email, phone...">
                 <div class="filter-pills" id="host-filter-pills">
                     <button type="button" class="filter-btn active" data-filter="all">All</button>
                     <button type="button" class="filter-btn" data-filter="pending">Pending</button>
@@ -1210,7 +857,7 @@
     </section>
 
     <!-- =========================================================
-         MODAL 1: 2-STEP CHECKOUT MODAL (FAMX UPI + 12-DIGIT UTR)
+         MODAL 1: 2-STEP CHECKOUT MODAL (FAMX UPI + ALPHANUMERIC UTR)
     ========================================================= -->
     <div id="checkout-modal" class="modal-backdrop hidden">
         <div class="modal-box">
@@ -1272,7 +919,7 @@
                 <button type="button" id="btn-to-step2" class="btn btn-gold btn-full">Continue to Payment</button>
             </div>
 
-            <!-- Step 2: FamX UPI QR & Strict 12-Digit UTR Verification -->
+            <!-- Step 2: FamX UPI QR & Alphanumeric UTR Verification -->
             <div id="checkout-step-2" class="hidden">
                 <div id="co-step2-error" class="alert alert-error hidden"></div>
 
@@ -1307,23 +954,6 @@
                         <span id="utr-digit-counter" class="mono muted-text" style="font-size:12px;">0 chars (10–24 letters/digits)</span>
                     </div>
                     <input type="text" id="co-utr" class="input mono" maxlength="24" autocomplete="off" placeholder="e.g. 435819204712 or FMPIB7263136411">
-                </div>
-
-                <details class="guide">
-                    <summary>Where to find my 12-digit UTR number? &#9662;</summary>
-                    <ul>
-                        <li><strong>FamX / FamPay:</strong> Open the transaction &rarr; tap <em>Transaction Details</em> &rarr; copy the 12-digit <strong>UTR / UPI Ref ID</strong>.</li>
-                        <li><strong>Google Pay:</strong> Open payment &rarr; copy the 12-digit <strong>UPI transaction ID</strong>.</li>
-                        <li><strong>PhonePe / Paytm:</strong> Open history &rarr; tap payment &rarr; copy the 12-digit <strong>UTR / Ref No.</strong></li>
-                    </ul>
-                </details>
-
-                <div class="field">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <label class="label" for="co-utr" style="margin-bottom:0;">12-Digit Numeric UTR / Ref No.</label>
-                        <span id="utr-digit-counter" class="mono muted-text" style="font-size:12px;">0 / 12 digits</span>
-                    </div>
-                    <input type="text" id="co-utr" class="input mono" inputmode="numeric" maxlength="12" placeholder="Enter 12 digits only">
                 </div>
 
                 <div class="row-flex" style="margin-top: 16px;">
@@ -1378,7 +1008,7 @@
             </div>
 
             <div class="alert alert-warning" style="margin-bottom: 14px;">
-                <strong>Permanent Action:</strong> This removes the selected guest's stored data from this browser. Primary host and co-host accounts are never removed.
+                <strong>Permanent Action:</strong> This removes the selected guest's stored data. Primary host and co-host accounts are never removed.
             </div>
 
             <div id="clear-guest-summary" class="backup-stats" style="margin-bottom: 14px;"></div>
@@ -1418,7 +1048,7 @@
     <div id="toast"></div>
 
     <!-- =========================================================
-         SCRIPT 0: FIREBASE FIRESTORE REAL-TIME CLOUD SYNC
+         SCRIPT 1: FIREBASE FIRESTORE REAL-TIME CLOUD SYNC
     ========================================================= -->
     <script id="firebase-sync-script">
         (function () {
@@ -1440,11 +1070,23 @@
                 var badge = document.getElementById("cloud-sync-badge");
                 if (!badge) return;
                 badge.textContent = label;
-                badge.className = "badge " + (status === "live" ? "badge-emerald" : (status === "offline" ? "badge-amber" : "badge-muted"));
+                if (status === "live") {
+                    badge.className = "badge badge-emerald";
+                } else if (status === "offline") {
+                    badge.className = "badge badge-amber";
+                } else {
+                    badge.className = "badge badge-muted";
+                }
             }
 
             function docKeyFromEmail(email) {
                 return String(email || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+            }
+
+            function dispatchUpdate(eventName) {
+                try {
+                    window.dispatchEvent(new CustomEvent(eventName));
+                } catch (e) {}
             }
 
             try {
@@ -1453,166 +1095,11 @@
                         firebase.initializeApp(firebaseConfig);
                     }
                     db = firebase.firestore();
-                    window.TLC_DB = db;
-                    isConnected = true;
-                    setSyncBadge("live", "Live Cloud Sync");
-                } else {
-                    setSyncBadge("offline", "Local Mode");
-                }
-            } catch (err) {
-                console.warn("Firebase init failed, falling back to localStorage:", err);
-                setSyncBadge("offline", "Local Mode");
-            }
-
-            function notifyCloudChange(collectionName) {
-                try {
-                    if (collectionName === "hosts" && typeof window.TLC_renderHostsList === "function") {
-                        window.TLC_renderHostsList();
-                    }
-                    if (typeof window.TLC_onCloudSync === "function") {
-                        window.TLC_onCloudSync(collectionName);
-                    }
-                } catch (e) {}
-            }
-
-            function startRealtimeListeners() {
-                if (!db) return;
-
-                // 1. Real-time Bookings sync
-                try {
-                    db.collection("bookings").onSnapshot(function (snap) {
-                        var list = [];
-                        snap.forEach(function (doc) {
-                            var data = doc.data() || {};
-                            if (!data.bookingId) data.bookingId = doc.id;
-                            list.push(data);
-                        });
-                        try { localStorage.setItem("tlc_bookings", JSON.stringify(list)); } catch (e) {}
-                        setSyncBadge("live", "Live Cloud Sync");
-                        notifyCloudChange("bookings");
-                    }, function (err) {
-                        console.warn("Bookings snapshot error:", err);
-                        setSyncBadge("offline", "Sync Offline");
-                    });
-                } catch (e) {}
-
-                // 2. Real-time Users sync
-                try {
-                    db.collection("users").onSnapshot(function (snap) {
-                        var list = [];
-                        snap.forEach(function (doc) {
-                            var data = doc.data() || {};
-                            if (data && data.email) list.push(data);
-                        });
-                        try { localStorage.setItem("tlc_users", JSON.stringify(list)); } catch (e) {}
-                        notifyCloudChange("users");
-                    }, function (err) {
-                        console.warn("Users snapshot error:", err);
-                    });
-                } catch (e) {}
-
-                // 3. Real-time Co-Hosts sync
-                try {
-                    db.collection("hosts").onSnapshot(function (snap) {
-                        var list = [];
-                        snap.forEach(function (doc) {
-                            var data = doc.data() || {};
-                            if (data && data.email) list.push(data);
-                        });
-                        try { localStorage.setItem("tlc_hosts", JSON.stringify(list)); } catch (e) {}
-                        notifyCloudChange("hosts");
-                    }, function (err) {
-                        console.warn("Hosts snapshot error:", err);
-                    });
-                } catch (e) {}
-            }
-
-            window.TLC_CLOUD = {
-                isReady: function () { return !!db && isConnected; },
-                saveBooking: function (booking) {
-                    if (!db || !booking || !booking.bookingId) return Promise.resolve();
-                    return db.collection("bookings").doc(String(booking.bookingId)).set(booking, { merge: true }).catch(function (e) {
-                        console.warn("Cloud saveBooking failed:", e);
-                    });
-                },
-                updateBooking: function (bookingId, patch) {
-                    if (!db || !bookingId) return Promise.resolve();
-                    return db.collection("bookings").doc(String(bookingId)).set(patch, { merge: true }).catch(function (e) {
-                        console.warn("Cloud updateBooking failed:", e);
-                    });
-                },
-                deleteBooking: function (bookingId) {
-                    if (!db || !bookingId) return Promise.resolve();
-                    return db.collection("bookings").doc(String(bookingId)).delete().catch(function (e) {
-                        console.warn("Cloud deleteBooking failed:", e);
-                    });
-                },
-                saveUser: function (user) {
-                    if (!db || !user || !user.email) return Promise.resolve();
-                    return db.collection("users").doc(docKeyFromEmail(user.email)).set(user, { merge: true }).catch(function (e) {
-                        console.warn("Cloud saveUser failed:", e);
-                    });
-                },
-                deleteUser: function (email) {
-                    if (!db || !email) return Promise.resolve();
-                    return db.collection("users").doc(docKeyFromEmail(email)).delete().catch(function (e) {
-                        console.warn("Cloud deleteUser failed:", e);
-                    });
-                },
-                saveHost: function (host) {
-                    if (!db || !host || !host.email) return Promise.resolve();
-                    return db.collection("hosts").doc(docKeyFromEmail(host.email)).set(host, { merge: true }).catch(function (e) {
-                        console.warn("Cloud saveHost failed:", e);
-                    });
-                },
-                deleteHost: function (email) {
-                    if (!db || !email) return Promise.resolve();
-                    return db.collection("hosts").doc(docKeyFromEmail(email)).delete().catch(function (e) {
-                        console.warn("Cloud deleteHost failed:", e);
-                    });
-                }
-            };
-
-            startRealtimeListeners();
-        })();
-    </script>
-
-    <!-- =========================================================
-         SCRIPT 1: AUTHENTICATION (ISOLATED)
-    ========================================================= -->
-    <script id="auth-script">
-        (function () {
-            "use strict";
-
-            var USERS_KEY = "tlc_users";
-            var HOSTS_KEY = "tlc_hosts";
-            var SESSION_KEY = "tlc_session";
-            var HOST_EMAIL = "bamhotraparth129@gmail.com";
-            var HOST_PASS = "Parth2026@&$";
-
-            var HARDCODED_CO_HOSTS = [
-                // Add co-hosts here so they can log in from any device after deploying to Vercel:
-            function safeGet(key, fallback) {
-                try {
-                    var raw = localStorage.getItem(key);
-                    if (!raw) return fallback;
-                    var parsed = JSON.parse(raw);
-                    return parsed === null || parsed === undefined ? fallback : parsed;
-                } catch (e) {
-                    try { localStorage.removeItem(key); } catch (ignore) {}
-                    return fallback;
-                }
-            }
-
-            function safeSet(key, val) {
-                try {
-                if (typeof firebase !== "undefined" && typeof firebase.initializeApp === "function") {
-                    if (!firebase.apps || firebase.apps.length === 0) {
-                        firebase.initializeApp(firebaseConfig);
-                    }
-                    db = firebase.firestore();
                     try {
-                        db.settings({ experimentalForceLongPolling: true, ignoreUndefinedProperties: true });
+                        db.settings({
+                            experimentalForceLongPolling: true,
+                            ignoreUndefinedProperties: true
+                        });
                     } catch (settingsErr) {}
                     window.TLC_DB = db;
                     isConnected = true;
@@ -1621,6 +1108,522 @@
                     setSyncBadge("offline", "Local Mode");
                 }
             } catch (err) {
+                setSyncBadge("offline", "Local Mode");
+            }
+
+            function startRealtimeListeners() {
+                if (!db) return;
+
+                try {
+                    db.collection("tlc_bookings").onSnapshot(function (snap) {
+                        var list = [];
+                        snap.forEach(function (doc) {
+                            var data = doc.data() || {};
+                            if (!data.bookingId) data.bookingId = doc.id;
+                            list.push(data);
+                        });
+                        try { localStorage.setItem("tlc_bookings", JSON.stringify(list)); } catch (e) {}
+                        setSyncBadge("live", "Live Cloud Sync");
+                        dispatchUpdate("tlc:bookings-updated");
+                    }, function () {
+                        setSyncBadge("offline", "Sync Offline");
+                    });
+                } catch (e) {}
+
+                try {
+                    db.collection("tlc_users").onSnapshot(function (snap) {
+                        var list = [];
+                        snap.forEach(function (doc) {
+                            var data = doc.data() || {};
+                            if (data && data.email) list.push(data);
+                        });
+                        try { localStorage.setItem("tlc_users", JSON.stringify(list)); } catch (e) {}
+                        dispatchUpdate("tlc:users-updated");
+                    }, function () {});
+                } catch (e) {}
+
+                try {
+                    db.collection("tlc_hosts").onSnapshot(function (snap) {
+                        var list = [];
+                        snap.forEach(function (doc) {
+                            var data = doc.data() || {};
+                            if (data && data.email) list.push(data);
+                        });
+                        try { localStorage.setItem("tlc_hosts", JSON.stringify(list)); } catch (e) {}
+                        dispatchUpdate("tlc:hosts-updated");
+                    }, function () {});
+                } catch (e) {}
+            }
+
+            window.TLC_CLOUD = {
+                isReady: function () {
+                    return Boolean(db && isConnected);
+                },
+                saveBooking: function (booking) {
+                    if (!db || !booking || !booking.bookingId) return Promise.resolve();
+                    try {
+                        return db.collection("tlc_bookings").doc(String(booking.bookingId)).set(booking, { merge: true }).catch(function () {});
+                    } catch (e) {
+                        return Promise.resolve();
+                    }
+                },
+                deleteBooking: function (bookingId) {
+                    if (!db || !bookingId) return Promise.resolve();
+                    try {
+                        return db.collection("tlc_bookings").doc(String(bookingId)).delete().catch(function () {});
+                    } catch (e) {
+                        return Promise.resolve();
+                    }
+                },
+                saveUser: function (user) {
+                    if (!db || !user || !user.email) return Promise.resolve();
+                    try {
+                        return db.collection("tlc_users").doc(docKeyFromEmail(user.email)).set(user, { merge: true }).catch(function () {});
+                    } catch (e) {
+                        return Promise.resolve();
+                    }
+                },
+                deleteUser: function (email) {
+                    if (!db || !email) return Promise.resolve();
+                    try {
+                        return db.collection("tlc_users").doc(docKeyFromEmail(email)).delete().catch(function () {});
+                    } catch (e) {
+                        return Promise.resolve();
+                    }
+                },
+                saveHost: function (host) {
+                    if (!db || !host || !host.email) return Promise.resolve();
+                    try {
+                        return db.collection("tlc_hosts").doc(docKeyFromEmail(host.email)).set(host, { merge: true }).catch(function () {});
+                    } catch (e) {
+                        return Promise.resolve();
+                    }
+                },
+                deleteHost: function (email) {
+                    if (!db || !email) return Promise.resolve();
+                    try {
+                        return db.collection("tlc_hosts").doc(docKeyFromEmail(email)).delete().catch(function () {});
+                    } catch (e) {
+                        return Promise.resolve();
+                    }
+                },
+                clearAllBookings: function () {
+                    if (!db) return Promise.resolve();
+                    try {
+                        return db.collection("tlc_bookings").get().then(function (snap) {
+                            var batch = db.batch();
+                            snap.forEach(function (doc) { batch.delete(doc.ref); });
+                            return batch.commit();
+                        }).catch(function () {});
+                    } catch (e) {
+                        return Promise.resolve();
+                    }
+                }
+            };
+
+            startRealtimeListeners();
+        })();
+    </script>
+
+    <!-- =========================================================
+         SCRIPT 2: AUTHENTICATION (ISOLATED)
+    ========================================================= -->
+    <script id="auth-script">
+        (function () {
+            "use strict";
+
+            var USERS_KEY = "tlc_users";
+            var HOSTS_KEY = "tlc_hosts";
+            var SESSION_KEY = "tlc_session";
+
+            var PRIMARY_HOST = {
+                name: "Primary Host",
+                email: "bamhotraparth129@gmail.com",
+                password: "Parth2026@&$"
+            };
+
+            var HARDCODED_CO_HOSTS = [
+                // Example: { name: "Alex", email: "alex@example.com", password: "secret" }
+            ];
+
+            var currentMode = "login";
+
+            function safeGet(key, fallback) {
+                try {
+                    var raw = localStorage.getItem(key);
+                    if (!raw) return fallback;
+                    var parsed = JSON.parse(raw);
+                    return (parsed === null || parsed === undefined) ? fallback : parsed;
+                } catch (e) {
+                    try { localStorage.removeItem(key); } catch (ignore) {}
+                    return fallback;
+                }
+            }
+
+            function safeSet(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function setAuthAlert(id, msg) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                if (!msg) {
+                    el.textContent = "";
+                    el.classList.add("hidden");
+                } else {
+                    el.textContent = msg;
+                    el.classList.remove("hidden");
+                }
+            }
+
+            function showView(viewName) {
+                var authView = document.getElementById("auth-view");
+                var custView = document.getElementById("customer-view");
+                var hostView = document.getElementById("host-view");
+
+                if (authView) authView.classList.toggle("hidden", viewName !== "auth");
+                if (custView) custView.classList.toggle("hidden", viewName !== "customer");
+                if (hostView) hostView.classList.toggle("hidden", viewName !== "host");
+
+                if (typeof window.TLC_onAuthReady === "function") {
+                    window.TLC_onAuthReady(viewName);
+                }
+            }
+
+            function switchAuthMode(mode) {
+                currentMode = mode === "signup" ? "signup" : "login";
+                var isSignup = currentMode === "signup";
+
+                var tabLogin = document.getElementById("tab-login");
+                var tabSignup = document.getElementById("tab-signup");
+                var extraFields = document.getElementById("signup-extra-fields");
+                var confirmWrap = document.getElementById("signup-confirm-wrap");
+                var submitBtn = document.getElementById("auth-submit-btn");
+                var togglePrompt = document.getElementById("auth-toggle-prompt");
+                var toggleBtn = document.getElementById("auth-toggle-btn");
+
+                if (tabLogin) tabLogin.classList.toggle("active", !isSignup);
+                if (tabSignup) tabSignup.classList.toggle("active", isSignup);
+                if (extraFields) extraFields.classList.toggle("hidden", !isSignup);
+                if (confirmWrap) confirmWrap.classList.toggle("hidden", !isSignup);
+                if (submitBtn) submitBtn.textContent = isSignup ? "Create Account" : "Log In";
+                if (togglePrompt) togglePrompt.textContent = isSignup ? "Already have an account?" : "Don't have an account?";
+                if (toggleBtn) toggleBtn.textContent = isSignup ? "Log In" : "Create Account";
+
+                setAuthAlert("auth-error", "");
+                setAuthAlert("auth-msg", "");
+            }
+
+            function handleLogin(email, password) {
+                var cleanEmail = String(email || "").trim().toLowerCase();
+                var pass = String(password || "");
+
+                if (!cleanEmail || !pass) {
+                    setAuthAlert("auth-error", "Please enter both email and password.");
+                    return;
+                }
+
+                // 1. Primary Host check
+                if (cleanEmail === PRIMARY_HOST.email.toLowerCase() && pass === PRIMARY_HOST.password) {
+                    safeSet(SESSION_KEY, {
+                        role: "host",
+                        name: PRIMARY_HOST.name,
+                        email: PRIMARY_HOST.email
+                    });
+                    showView("host");
+                    return;
+                }
+
+                // 2. Hardcoded Co-Hosts check
+                var hcMatch = HARDCODED_CO_HOSTS.find(function (h) {
+                    return h && String(h.email || "").trim().toLowerCase() === cleanEmail && String(h.password || "") === pass;
+                });
+                if (hcMatch) {
+                    safeSet(SESSION_KEY, {
+                        role: "host",
+                        name: hcMatch.name || "Co-Host",
+                        email: cleanEmail
+                    });
+                    showView("host");
+                    return;
+                }
+
+                // 3. Stored / Cloud Co-Hosts check (tlc_hosts)
+                var hosts = safeGet(HOSTS_KEY, []);
+                if (Array.isArray(hosts)) {
+                    var hostMatch = hosts.find(function (h) {
+                        return h && String(h.email || "").trim().toLowerCase() === cleanEmail && String(h.password || "") === pass;
+                    });
+                    if (hostMatch) {
+                        safeSet(SESSION_KEY, {
+                            role: "host",
+                            name: hostMatch.name || "Co-Host",
+                            email: cleanEmail
+                        });
+                        showView("host");
+                        return;
+                    }
+                }
+
+                // 4. Customer check (tlc_users)
+                var users = safeGet(USERS_KEY, []);
+                if (Array.isArray(users)) {
+                    var userMatch = users.find(function (u) {
+                        return u && String(u.email || "").trim().toLowerCase() === cleanEmail && String(u.password || "") === pass;
+                    });
+                    if (userMatch) {
+                        safeSet(SESSION_KEY, {
+                            role: "customer",
+                            name: userMatch.name || "Guest",
+                            email: cleanEmail,
+                            phone: userMatch.phone || ""
+                        });
+                        showView("customer");
+                        return;
+                    }
+                }
+
+                setAuthAlert("auth-error", "Invalid email or password.");
+            }
+
+            function handleSignup() {
+                var nameEl = document.getElementById("auth-name");
+                var phoneEl = document.getElementById("auth-phone");
+                var emailEl = document.getElementById("auth-email");
+                var passEl = document.getElementById("auth-password");
+                var confirmEl = document.getElementById("auth-confirm");
+
+                var name = nameEl ? nameEl.value.trim() : "";
+                var phone = phoneEl ? phoneEl.value.trim() : "";
+                var email = emailEl ? emailEl.value.trim().toLowerCase() : "";
+                var password = passEl ? passEl.value : "";
+                var confirm = confirmEl ? confirmEl.value : "";
+
+                if (!name || !phone || !email || !password) {
+                    setAuthAlert("auth-error", "Please fill in all fields.");
+                    return;
+                }
+                if (password.length < 4) {
+                    setAuthAlert("auth-error", "Password must be at least 4 characters.");
+                    return;
+                }
+                if (password !== confirm) {
+                    setAuthAlert("auth-error", "Passwords do not match.");
+                    return;
+                }
+                if (email === PRIMARY_HOST.email.toLowerCase()) {
+                    setAuthAlert("auth-error", "This email is reserved.");
+                    return;
+                }
+
+                var users = safeGet(USERS_KEY, []);
+                if (!Array.isArray(users)) users = [];
+                var exists = users.some(function (u) {
+                    return u && String(u.email || "").trim().toLowerCase() === email;
+                });
+                if (exists) {
+                    setAuthAlert("auth-error", "An account with this email already exists. Please log in.");
+                    return;
+                }
+
+                var newUser = {
+                    name: name,
+                    phone: phone,
+                    email: email,
+                    password: password,
+                    createdAt: new Date().toISOString()
+                };
+                users.push(newUser);
+                safeSet(USERS_KEY, users);
+
+                if (window.TLC_CLOUD && typeof window.TLC_CLOUD.saveUser === "function") {
+                    window.TLC_CLOUD.saveUser(newUser);
+                }
+
+                safeSet(SESSION_KEY, {
+                    role: "customer",
+                    name: newUser.name,
+                    email: newUser.email,
+                    phone: newUser.phone
+                });
+
+                showView("customer");
+            }
+
+            function handleLogout() {
+                if (typeof window.TLC_stopScanner === "function") {
+                    window.TLC_stopScanner();
+                }
+                try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+                setAuthAlert("auth-error", "");
+                setAuthAlert("auth-msg", "You have been logged out.");
+                switchAuthMode("login");
+                showView("auth");
+            }
+
+            window.TLC_safeGet = safeGet;
+            window.TLC_safeSet = safeSet;
+            window.TLC_PRIMARY_HOST_EMAIL = PRIMARY_HOST.email;
+            window.TLC_HARDCODED_CO_HOSTS = HARDCODED_CO_HOSTS;
+            window.TLC_getSession = function () {
+                return safeGet(SESSION_KEY, null);
+            };
+
+            function initAuth() {
+                var tabLogin = document.getElementById("tab-login");
+                var tabSignup = document.getElementById("tab-signup");
+                var toggleBtn = document.getElementById("auth-toggle-btn");
+                var authForm = document.getElementById("auth-form");
+                var custLogout = document.getElementById("btn-customer-logout");
+                var hostLogout = document.getElementById("btn-host-logout");
+
+                if (tabLogin) {
+                    tabLogin.addEventListener("click", function () { switchAuthMode("login"); });
+                }
+                if (tabSignup) {
+                    tabSignup.addEventListener("click", function () { switchAuthMode("signup"); });
+                }
+                if (toggleBtn) {
+                    toggleBtn.addEventListener("click", function () {
+                        switchAuthMode(currentMode === "login" ? "signup" : "login");
+                    });
+                }
+                if (authForm) {
+                    authForm.addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        setAuthAlert("auth-error", "");
+                        setAuthAlert("auth-msg", "");
+                        if (currentMode === "signup") {
+                            handleSignup();
+                        } else {
+                            var emailEl = document.getElementById("auth-email");
+                            var passEl = document.getElementById("auth-password");
+                            handleLogin(emailEl ? emailEl.value : "", passEl ? passEl.value : "");
+                        }
+                    });
+                }
+                if (custLogout) custLogout.addEventListener("click", handleLogout);
+                if (hostLogout) hostLogout.addEventListener("click", handleLogout);
+
+                var session = safeGet(SESSION_KEY, null);
+                if (session && session.role === "host") {
+                    showView("host");
+                } else if (session && session.role === "customer") {
+                    showView("customer");
+                } else {
+                    showView("auth");
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initAuth);
+            } else {
+                initAuth();
+            }
+        })();
+    </script>
+
+    <!-- =========================================================
+         SCRIPT 3: MANAGE HOSTS (ISOLATED)
+    ========================================================= -->
+    <script id="hosts-script">
+        (function () {
+            "use strict";
+
+            var HOSTS_KEY = "tlc_hosts";
+            var PRIMARY_HOST_EMAIL = window.TLC_PRIMARY_HOST_EMAIL || "bamhotraparth129@gmail.com";
+
+            function escapeHtml(str) {
+                return String(str == null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            function readHosts() {
+                try {
+                    var raw = localStorage.getItem(HOSTS_KEY);
+                    if (!raw) return [];
+                    var parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function writeHosts(list) {
+                try {
+                    localStorage.setItem(HOSTS_KEY, JSON.stringify(list));
+                    return { ok: true };
+                } catch (e) {
+                    return { ok: false };
+                }
+            }
+
+            function setHostMsg(id, msg) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                if (!msg) {
+                    el.textContent = "";
+                    el.classList.add("hidden");
+                } else {
+                    el.textContent = msg;
+                    el.classList.remove("hidden");
+                }
+            }
+
+            function showToastMsg(msg) {
+                var el = document.getElementById("toast");
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add("show");
+                clearTimeout(showToastMsg._t);
+                showToastMsg._t = setTimeout(function () {
+                    el.classList.remove("show");
+                }, 2600);
+            }
+
+            function getHardcodedHosts() {
+                return Array.isArray(window.TLC_HARDCODED_CO_HOSTS) ? window.TLC_HARDCODED_CO_HOSTS : [];
+            }
+
+            function updateHostBackupCount() {
+                var countEl = document.getElementById("backup-count-hosts");
+                if (countEl) {
+                    countEl.textContent = String(1 + getHardcodedHosts().length + readHosts().length);
+                }
+            }
+
+            function copyHardcodeSnippet() {
+                var allCoHosts = getHardcodedHosts().concat(readHosts());
+                var snippet = "var HARDCODED_CO_HOSTS = " + JSON.stringify(allCoHosts.map(function (h) {
+                    return {
+                        name: h.name || "Co-Host",
+                        email: String(h.email || "").trim().toLowerCase(),
+                        password: h.password || ""
+                    };
+                }), null, 4) + ";";
+
+                try {
+                    var ta = document.createElement("textarea");
+                    ta.value = snippet;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    setHostMsg("host-add-error", "");
+                    setHostMsg("host-add-success", "Copied HARDCODED_CO_HOSTS snippet to clipboard.");
+                    showToastMsg("Hardcode snippet copied!");
+                } catch (e) {
                     setHostMsg("host-add-error", "Could not copy automatically.");
                 }
             }
@@ -1628,7 +1631,9 @@
             function renderHostsList() {
                 var listEl = document.getElementById("hosts-list");
                 if (!listEl) return;
-                var hosts = readHosts();
+
+                var hcHosts = getHardcodedHosts();
+                var storedHosts = readHosts();
 
                 var html =
                     '<div class="host-item" style="border-color:rgba(212,175,55,0.4);">' +
@@ -1639,7 +1644,18 @@
                         '<span class="badge badge-gold">Primary Owner</span>' +
                     '</div>';
 
-                hosts.forEach(function (h) {
+                hcHosts.forEach(function (h) {
+                    html +=
+                        '<div class="host-item">' +
+                            '<div style="min-width:0;">' +
+                                '<div style="font-size:13px; font-weight:700; color:#fff;">' + escapeHtml(h.name || "Co-Host") + '</div>' +
+                                '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(h.email || "") + '</div>' +
+                            '</div>' +
+                            '<span class="badge badge-emerald">Hardcoded (All Devices)</span>' +
+                        '</div>';
+                });
+
+                storedHosts.forEach(function (h) {
                     html +=
                         '<div class="host-item">' +
                             '<div style="min-width:0;">' +
@@ -1668,7 +1684,7 @@
                 var passEl = document.getElementById("new-host-password");
 
                 if (!nameEl || !emailEl || !passEl) {
-                    setHostMsg("host-add-error", "Host form inputs are missing. Please refresh the page.");
+                    setHostMsg("host-add-error", "Host form inputs are missing.");
                     return;
                 }
 
@@ -1690,32 +1706,35 @@
                 }
 
                 var hosts = readHosts();
-                if (hosts.some(function (h) { return String(h && h.email ? h.email : "").trim().toLowerCase() === email; })) {
+                var dup = hosts.some(function (h) {
+                    return h && String(h.email || "").trim().toLowerCase() === email;
+                });
+                if (dup) {
                     setHostMsg("host-add-error", "A co-host with this email already exists.");
                     return;
                 }
 
-                hosts.push({
+                var newHost = {
                     name: name,
                     email: email,
                     password: password,
                     addedAt: new Date().toISOString()
-                });
+                };
+                hosts.push(newHost);
 
-                var addedHost = hosts[hosts.length - 1];
-                var saveRes = writeHosts(hosts);
-                if (!saveRes.ok) {
-                    setHostMsg("host-add-error", "Could not save co-host: browser storage is blocked or full.");
+                var res = writeHosts(hosts);
+                if (!res.ok) {
+                    setHostMsg("host-add-error", "Browser storage is full or blocked.");
                     return;
                 }
+
                 if (window.TLC_CLOUD && typeof window.TLC_CLOUD.saveHost === "function") {
-                    window.TLC_CLOUD.saveHost(addedHost);
+                    window.TLC_CLOUD.saveHost(newHost);
                 }
 
                 nameEl.value = "";
                 emailEl.value = "";
                 passEl.value = "";
-                setHostMsg("host-add-error", "");
                 setHostMsg("host-add-success", "Co-host added: " + name + " (" + email + "). Synced to all devices.");
                 renderHostsList();
                 showToastMsg("Co-host added: " + name);
@@ -1726,14 +1745,15 @@
                 if (!cleanEmail || cleanEmail === PRIMARY_HOST_EMAIL.toLowerCase()) return;
 
                 var updated = readHosts().filter(function (h) {
-                    return String(h && h.email ? h.email : "").trim().toLowerCase() !== cleanEmail;
+                    return h && String(h.email || "").trim().toLowerCase() !== cleanEmail;
                 });
 
-                var saveRes = writeHosts(updated);
-                if (!saveRes.ok) {
-                    setHostMsg("host-add-error", "Could not remove co-host: browser storage is blocked.");
+                var res = writeHosts(updated);
+                if (!res.ok) {
+                    setHostMsg("host-add-error", "Could not remove co-host.");
                     return;
                 }
+
                 if (window.TLC_CLOUD && typeof window.TLC_CLOUD.deleteHost === "function") {
                     window.TLC_CLOUD.deleteHost(cleanEmail);
                 }
@@ -1750,21 +1770,18 @@
                 var addBtn = document.getElementById("btn-add-host");
                 var addForm = document.getElementById("add-host-form");
                 var listEl = document.getElementById("hosts-list");
-                var copySnippetBtn = document.getElementById("btn-copy-hardcode-hosts");
+                var copyBtn = document.getElementById("btn-copy-hardcode-hosts");
 
                 if (addBtn) {
                     addBtn.type = "button";
                     addBtn.addEventListener("click", handleAddHost);
                 }
-
                 if (addForm) {
                     addForm.addEventListener("submit", handleAddHost);
                 }
-
-                if (copySnippetBtn) {
-                    copySnippetBtn.addEventListener("click", copyHardcodeSnippet);
+                if (copyBtn) {
+                    copyBtn.addEventListener("click", copyHardcodeSnippet);
                 }
-
                 if (listEl) {
                     listEl.addEventListener("click", function (e) {
                         var rmBtn = e.target && e.target.closest ? e.target.closest(".btn-remove-host") : null;
@@ -1774,6 +1791,7 @@
                     });
                 }
 
+                window.addEventListener("tlc:hosts-updated", renderHostsList);
                 renderHostsList();
             }
 
@@ -1786,26 +1804,27 @@
     </script>
 
     <!-- =========================================================
-         SCRIPT 3: APP, TICKETS, CHECKOUT, SCANNER & ADMIN
+         SCRIPT 4: APP, TICKETS, CHECKOUT, SCANNER & HOST ADMIN
     ========================================================= -->
     <script id="app-script">
         (function () {
             "use strict";
 
+            var BOOKINGS_KEY = "tlc_bookings";
             var USERS_KEY = "tlc_users";
             var HOSTS_KEY = "tlc_hosts";
             var PRIMARY_HOST_EMAIL = window.TLC_PRIMARY_HOST_EMAIL || "bamhotraparth129@gmail.com";
 
-            function escapeHtml(str) {
-                return String(str == null ? "" : str)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&#39;");
-            }
+            var CAPACITY = 200;
+            var PASS_PRICE = 1.00;
+            var DRINK_PRICE = 1.00;
+            var UPI_ID = "9996534899@fam";
+            var EVENT_DATE = "8 Jan 2027";
+            var EVENT_TIME = "5:00 PM – 8:30 PM";
+            var VENUE = "Phoenix Club, Ambala Cantt";
+            var DRESS_CODE = "Girls: Western or Traditional Dresses | Boys: Casuals";
 
-            function getHardcodedHosts() {
+            var state = {
                 passQty: 1,
                 drinksQty: 0,
                 hostFilter: "all",
@@ -1825,7 +1844,7 @@
             }
 
             function cleanUtr(val) {
-                return String(val || "").replace(/[\s-]/g, "");
+                return String(val || "").replace(/[\s-]/g, "").toUpperCase();
             }
 
             function escapeHtml(str) {
@@ -1834,34 +1853,34 @@
                     .replace(/</g, "&lt;")
                     .replace(/>/g, "&gt;")
                     .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&#39;");
+                    .replace(/'/g, "&#039;");
             }
 
             function getBookings() {
-                var list = window.TLC_safeGet(BOOKINGS_KEY, []);
+                var list = window.TLC_safeGet ? window.TLC_safeGet(BOOKINGS_KEY, []) : [];
                 return Array.isArray(list) ? list : [];
             }
 
             function saveBookings(list) {
-                window.TLC_safeSet(BOOKINGS_KEY, list);
+                if (window.TLC_safeSet) window.TLC_safeSet(BOOKINGS_KEY, list);
             }
 
             function getUsers() {
-                var list = window.TLC_safeGet(USERS_KEY, []);
+                var list = window.TLC_safeGet ? window.TLC_safeGet(USERS_KEY, []) : [];
                 return Array.isArray(list) ? list : [];
             }
 
             function saveUsers(list) {
-                window.TLC_safeSet(USERS_KEY, list);
+                if (window.TLC_safeSet) window.TLC_safeSet(USERS_KEY, list);
             }
 
             function getHosts() {
-                var list = window.TLC_safeGet(HOSTS_KEY, []);
+                var list = window.TLC_safeGet ? window.TLC_safeGet(HOSTS_KEY, []) : [];
                 return Array.isArray(list) ? list : [];
             }
 
             function saveHosts(list) {
-                window.TLC_safeSet(HOSTS_KEY, list);
+                if (window.TLC_safeSet) window.TLC_safeSet(HOSTS_KEY, list);
             }
 
             function showToast(msg) {
@@ -1909,17 +1928,14 @@
             }
 
             function setBodyLock(locked) {
-                document.body.classList.toggle("modal-open", !!locked);
+                document.body.classList.toggle("modal-open", Boolean(locked));
             }
 
-            /* =========================================================
-               ONE BOOKING PER ACCOUNT RULE (STRICT & PERMANENT)
-            ========================================================= */
             function hasExistingBooking(email) {
                 var cleanEmail = String(email || "").trim().toLowerCase();
                 if (!cleanEmail) return false;
                 return getBookings().some(function (b) {
-                    return String(b && b.email ? b.email : "").trim().toLowerCase() === cleanEmail;
+                    return b && String(b.email || "").trim().toLowerCase() === cleanEmail;
                 });
             }
 
@@ -1931,13 +1947,23 @@
 
                 if (noticeEl) noticeEl.classList.toggle("hidden", !locked);
                 if (checkoutBtn) {
-                    checkoutBtn.disabled = !!locked;
+                    checkoutBtn.disabled = Boolean(locked);
                     checkoutBtn.textContent = locked ? "Already Booked — View My Tickets" : "Proceed to Checkout";
                 }
             }
 
             function calcTotal() {
                 return (state.passQty * PASS_PRICE) + (state.drinksQty * DRINK_PRICE);
+            }
+
+            function setText(id, val) {
+                var el = document.getElementById(id);
+                if (el) el.textContent = val;
+            }
+
+            function setDisabled(id, flag) {
+                var el = document.getElementById(id);
+                if (el) el.disabled = Boolean(flag);
             }
 
             function syncQuantityUI() {
@@ -1949,29 +1975,27 @@
                 var totalFixed = calcTotal().toFixed(2);
                 var helperText = "Selected: " + state.drinksQty + " of " + state.passQty + " passes with drinks";
 
-                document.getElementById("main-pass-qty").textContent = String(state.passQty);
-                document.getElementById("main-drinks-qty").textContent = String(state.drinksQty);
-                document.getElementById("main-drinks-helper").textContent = helperText;
-                document.getElementById("main-breakdown").textContent =
-                    state.passQty + " pass" + (state.passQty === 1 ? "" : "es") +
-                    " • " + state.drinksQty + " drink" + (state.drinksQty === 1 ? "" : "s");
-                document.getElementById("main-total").textContent = "₹" + totalFixed;
+                setText("main-pass-qty", String(state.passQty));
+                setText("main-drinks-qty", String(state.drinksQty));
+                setText("main-drinks-helper", helperText);
+                setText("main-breakdown", state.passQty + " pass" + (state.passQty === 1 ? "" : "es") + " • " + state.drinksQty + " drink" + (state.drinksQty === 1 ? "" : "s"));
+                setText("main-total", "₹" + totalFixed);
 
-                document.getElementById("main-pass-minus").disabled = state.passQty <= 1;
-                document.getElementById("main-pass-plus").disabled = state.passQty >= 10;
-                document.getElementById("main-drinks-minus").disabled = state.drinksQty <= 0;
-                document.getElementById("main-drinks-plus").disabled = state.drinksQty >= state.passQty;
+                setDisabled("main-pass-minus", state.passQty <= 1);
+                setDisabled("main-pass-plus", state.passQty >= 10);
+                setDisabled("main-drinks-minus", state.drinksQty <= 0);
+                setDisabled("main-drinks-plus", state.drinksQty >= state.passQty);
 
-                document.getElementById("co-pass-qty").textContent = String(state.passQty);
-                document.getElementById("co-drinks-qty").textContent = String(state.drinksQty);
-                document.getElementById("co-drinks-helper").textContent = helperText;
-                document.getElementById("co-step1-total").textContent = "₹" + totalFixed;
-                document.getElementById("co-step2-amount").textContent = "₹" + totalFixed;
+                setText("co-pass-qty", String(state.passQty));
+                setText("co-drinks-qty", String(state.drinksQty));
+                setText("co-drinks-helper", helperText);
+                setText("co-step1-total", "₹" + totalFixed);
+                setText("co-step2-amount", "₹" + totalFixed);
 
-                document.getElementById("co-pass-minus").disabled = state.passQty <= 1;
-                document.getElementById("co-pass-plus").disabled = state.passQty >= 10;
-                document.getElementById("co-drinks-minus").disabled = state.drinksQty <= 0;
-                document.getElementById("co-drinks-plus").disabled = state.drinksQty >= state.passQty;
+                setDisabled("co-pass-minus", state.passQty <= 1);
+                setDisabled("co-pass-plus", state.passQty >= 10);
+                setDisabled("co-drinks-minus", state.drinksQty <= 0);
+                setDisabled("co-drinks-plus", state.drinksQty >= state.passQty);
             }
 
             function updateCapacityUI() {
@@ -1979,8 +2003,7 @@
                     return normStatus(b.status) === "approved" ? sum + safeNum(b.quantity) : sum;
                 }, 0);
                 var left = Math.max(0, CAPACITY - approvedSeats);
-                var el = document.getElementById("seats-remaining");
-                if (el) el.textContent = String(left);
+                setText("seats-remaining", String(left));
             }
 
             function renderUpiQr() {
@@ -2010,9 +2033,6 @@
                     '</div>';
             }
 
-            /* =========================================================
-               1000x520 E-TICKET PNG GENERATOR (REAL SCANNABLE QR)
-            ========================================================= */
             function createRealQrCanvas(payload, size) {
                 return new Promise(function (resolve) {
                     if (typeof QRCode !== "function") {
@@ -2042,7 +2062,7 @@
                                     out.width = size;
                                     out.height = size;
                                     out.getContext("2d").drawImage(qrCanvas, 0, 0, size, size);
-                                    document.body.removeChild(temp);
+                                    if (temp.parentNode) document.body.removeChild(temp);
                                     resolve(out);
                                     return;
                                 }
@@ -2083,7 +2103,6 @@
                 canvas.height = 520;
                 var ctx = canvas.getContext("2d");
 
-                // Background gradient (distinct design for Drinks Included vs Standard)
                 var bg = ctx.createLinearGradient(0, 0, 1000, 520);
                 if (hasDrinks) {
                     bg.addColorStop(0, "#0a1612");
@@ -2097,7 +2116,6 @@
                 ctx.fillStyle = bg;
                 ctx.fillRect(0, 0, 1000, 520);
 
-                // Outer decorative border
                 var accent = hasDrinks ? "#10b981" : "#d4af37";
                 ctx.strokeStyle = accent;
                 ctx.lineWidth = 4;
@@ -2107,7 +2125,6 @@
                 ctx.lineWidth = 1.5;
                 ctx.strokeRect(32, 32, 936, 456);
 
-                // Tear-line separator
                 ctx.save();
                 ctx.setLineDash([8, 8]);
                 ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
@@ -2118,7 +2135,6 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Header eyebrow & title
                 ctx.fillStyle = "#d4af37";
                 ctx.font = "bold 16px sans-serif";
                 ctx.fillText("OFFICIAL E-TICKET  •  FAREWELL PARTY 2027", 60, 82);
@@ -2127,7 +2143,6 @@
                 ctx.font = "bold 48px Georgia, serif";
                 ctx.fillText("The Last Curtain", 60, 138);
 
-                // Pass type badge
                 ctx.fillStyle = hasDrinks ? "rgba(16, 185, 129, 0.22)" : "rgba(212, 175, 55, 0.18)";
                 ctx.fillRect(60, 162, hasDrinks ? 290 : 230, 36);
                 ctx.strokeStyle = accent;
@@ -2137,7 +2152,6 @@
                 ctx.font = "bold 15px sans-serif";
                 ctx.fillText(hasDrinks ? "ENTRY PASS + DRINKS INCLUDED" : "STANDARD ENTRY PASS", 76, 186);
 
-                // Details grid
                 ctx.fillStyle = "#a1a1aa";
                 ctx.font = "bold 13px sans-serif";
                 ctx.fillText("GUEST NAME", 60, 240);
@@ -2172,7 +2186,6 @@
                 ctx.font = "bold 13px sans-serif";
                 ctx.fillText("DRESS CODE:  " + DRESS_CODE, 60, 464);
 
-                // Right stub: Real scannable QR code
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(745, 95, 200, 200);
 
@@ -2275,9 +2288,6 @@
                 }
             }
 
-            /* =========================================================
-               MY TICKETS MODAL
-            ========================================================= */
             async function renderMyTickets() {
                 var session = window.TLC_getSession ? window.TLC_getSession() : null;
                 var listEl = document.getElementById("my-tickets-list");
@@ -2285,24 +2295,16 @@
 
                 try {
                     if (!session || !session.email) {
-                        listEl.innerHTML =
-                            '<div style="text-align:center; padding:32px 16px;" class="muted-text">' +
-                                '<div style="font-size:15px; color:#fff; margin-bottom:6px;">Session not found</div>' +
-                                '<div style="font-size:13px;">Please log in again to view your tickets.</div>' +
-                            '</div>';
+                        listEl.innerHTML = '<div style="text-align:center; padding:32px 16px;" class="muted-text">Please log in again to view your tickets.</div>';
                         return;
                     }
 
                     var myBookings = getBookings().filter(function (b) {
-                        return String(b.email || "").trim().toLowerCase() === String(session.email || "").trim().toLowerCase();
+                        return b && String(b.email || "").trim().toLowerCase() === String(session.email || "").trim().toLowerCase();
                     }).slice().reverse();
 
                     if (myBookings.length === 0) {
-                        listEl.innerHTML =
-                            '<div style="text-align:center; padding:32px 16px;" class="muted-text">' +
-                                '<div style="font-size:15px; color:#fff; margin-bottom:6px;">No tickets yet</div>' +
-                                '<div style="font-size:13px;">Book your Farewell Entry Pass to see it here.</div>' +
-                            '</div>';
+                        listEl.innerHTML = '<div style="text-align:center; padding:32px 16px;" class="muted-text"><strong style="color:#fff;">No tickets yet</strong><br>Book your Farewell Entry Pass to see it here.</div>';
                         return;
                     }
 
@@ -2353,20 +2355,14 @@
                             }
                             if (loadEl) loadEl.classList.add("hidden");
                         } catch (ticketErr) {
-                            if (loadEl) {
-                                loadEl.textContent = "QR preview unavailable offline. Use Save Ticket (.png) to download.";
-                            }
+                            if (loadEl) loadEl.textContent = "QR preview unavailable offline. Use Save Ticket (.png) to download.";
                         }
                     }
                 } catch (err) {
-                    listEl.innerHTML =
-                        '<div class="alert alert-error" style="margin:12px 0;">Unable to load tickets right now. Please try again.</div>';
+                    listEl.innerHTML = '<div class="alert alert-error">Unable to load tickets right now. Please try again.</div>';
                 }
             }
 
-            /* =========================================================
-               HOST DASHBOARD: KPIs, TABLE, CLEAR DATA, BACKUP, SCANNER
-            ========================================================= */
             function updateHostKPIs() {
                 var bookings = getBookings();
                 var approvedSeats = 0;
@@ -2387,17 +2383,18 @@
                     if (b.checkedIn) totalCheckedIn += 1;
                 });
 
-                document.getElementById("kpi-approved").textContent = String(approvedSeats);
-                document.getElementById("kpi-pending").textContent = String(pendingCount);
-                document.getElementById("kpi-revenue").textContent = "₹" + totalRev.toFixed(2);
-                document.getElementById("kpi-drinks").textContent = String(totalDrinks);
-                document.getElementById("kpi-checked-in").textContent = String(totalCheckedIn);
+                setText("kpi-approved", String(approvedSeats));
+                setText("kpi-pending", String(pendingCount));
+                setText("kpi-revenue", "₹" + totalRev.toFixed(2));
+                setText("kpi-drinks", String(totalDrinks));
+                setText("kpi-checked-in", String(totalCheckedIn));
             }
 
             function updateBackupCounts() {
-                document.getElementById("backup-count-bookings").textContent = String(getBookings().length);
-                document.getElementById("backup-count-users").textContent = String(getUsers().length);
-                document.getElementById("backup-count-hosts").textContent = String(getHosts().length + 1);
+                var hcLen = Array.isArray(window.TLC_HARDCODED_CO_HOSTS) ? window.TLC_HARDCODED_CO_HOSTS.length : 0;
+                setText("backup-count-bookings", String(getBookings().length));
+                setText("backup-count-users", String(getUsers().length));
+                setText("backup-count-hosts", String(getHosts().length + hcLen + 1));
             }
 
             function buildMailBody(b) {
@@ -2470,9 +2467,9 @@
                 var target = String(email || "").trim().toLowerCase();
                 if (!target) return false;
                 if (target === PRIMARY_HOST_EMAIL.toLowerCase()) return true;
-                return getHosts().some(function (h) {
-                    return String(h && h.email ? h.email : "").trim().toLowerCase() === target;
-                });
+                var hc = Array.isArray(window.TLC_HARDCODED_CO_HOSTS) ? window.TLC_HARDCODED_CO_HOSTS : [];
+                if (hc.some(function (h) { return h && String(h.email || "").trim().toLowerCase() === target; })) return true;
+                return getHosts().some(function (h) { return h && String(h.email || "").trim().toLowerCase() === target; });
             }
 
             function openClearGuestModal(bookingId, fallbackEmail) {
@@ -2486,7 +2483,7 @@
                 });
 
                 var hasUserAccount = email ? getUsers().some(function (u) {
-                    return String(u && u.email ? u.email : "").trim().toLowerCase() === email;
+                    return u && String(u.email || "").trim().toLowerCase() === email;
                 }) : false;
 
                 state.pendingClearTarget = {
@@ -2503,9 +2500,9 @@
                         '<div class="backup-stat-row"><span class="muted-text">Guest Name</span><strong>' + escapeHtml(guestName) + '</strong></div>' +
                         '<div class="backup-stat-row"><span class="muted-text">Email</span><span class="mono">' + escapeHtml(email || "N/A") + '</span></div>' +
                         '<div class="backup-stat-row"><span class="muted-text">Booking ID</span><span class="mono gold-text">' + escapeHtml(bookingId || "N/A") + '</span></div>' +
-                        '<div class="backup-stat-row"><span class="muted-text">12-Digit UTR</span><span class="mono">' + escapeHtml(utr) + '</span></div>' +
+                        '<div class="backup-stat-row"><span class="muted-text">UTR / Ref ID</span><span class="mono">' + escapeHtml(utr) + '</span></div>' +
                         '<div class="backup-stat-row"><span class="muted-text">Matching Bookings</span><strong class="mono">' + matchingBookings.length + '</strong></div>' +
-                        '<div class="backup-stat-row"><span class="muted-text">User Account (tlc_users)</span><strong class="mono">' + (state.pendingClearTarget.protectedHost ? "Protected Host" : (hasUserAccount ? "Found" : "Not Found")) + '</strong></div>';
+                        '<div class="backup-stat-row"><span class="muted-text">User Account</span><strong class="mono">' + (state.pendingClearTarget.protectedHost ? "Protected Host" : (hasUserAccount ? "Found" : "Not Found")) + '</strong></div>';
                 }
 
                 var bothRadio = document.querySelector('input[name="clear-guest-mode"][value="both"]');
@@ -2579,24 +2576,12 @@
                     }
                 }
 
-                var banner = document.getElementById("scanner-result-banner");
-                if (banner && !banner.classList.contains("hidden")) {
-                    var bannerText = (banner.textContent || "").toLowerCase();
-                    if ((target.bookingId && bannerText.indexOf(target.bookingId.toLowerCase()) !== -1) ||
-                        (target.email && bannerText.indexOf(target.email) !== -1)) {
-                        banner.classList.add("hidden");
-                        banner.innerHTML = "";
-                    }
-                }
-
                 closeClearGuestModal();
                 renderHostDashboard();
                 syncCheckoutLockUI();
 
                 var summaryMsg = "Cleared " + removedIds.length + " booking" + (removedIds.length === 1 ? "" : "s");
-                if (mode === "both" && !target.protectedHost) {
-                    summaryMsg += " & " + removedUserCount + " user account";
-                }
+                if (mode === "both" && !target.protectedHost) summaryMsg += " & " + removedUserCount + " user account";
                 showToast(summaryMsg + ".");
             }
 
@@ -2610,28 +2595,18 @@
                 updateCapacityUI();
             }
 
-            /* =========================================================
-               DATA BACKUP & RESTORE HELPERS
-            ========================================================= */
             function normalizeBackupPayload(rawData) {
                 var users = [];
                 var hosts = [];
                 var bookings = [];
-
-                if (Array.isArray(rawData)) {
-                    return { users: users, hosts: hosts, bookings: rawData };
-                }
-                if (!rawData || typeof rawData !== "object") {
-                    throw new Error("Invalid backup format");
-                }
-
+                if (Array.isArray(rawData)) return { users: users, hosts: hosts, bookings: rawData };
+                if (!rawData || typeof rawData !== "object") throw new Error("Invalid backup format");
                 if (Array.isArray(rawData.tlc_users)) users = users.concat(rawData.tlc_users);
                 if (Array.isArray(rawData.users)) users = users.concat(rawData.users);
                 if (Array.isArray(rawData.tlc_hosts)) hosts = hosts.concat(rawData.tlc_hosts);
                 if (Array.isArray(rawData.hosts)) hosts = hosts.concat(rawData.hosts);
                 if (Array.isArray(rawData.tlc_bookings)) bookings = bookings.concat(rawData.tlc_bookings);
                 if (Array.isArray(rawData.bookings)) bookings = bookings.concat(rawData.bookings);
-
                 return { users: users, hosts: hosts, bookings: bookings };
             }
 
@@ -2654,6 +2629,7 @@
                         if (k && !userMap[k]) {
                             userMap[k] = u;
                             addedUsers += 1;
+                            if (window.TLC_CLOUD) window.TLC_CLOUD.saveUser(u);
                         }
                     });
                     saveUsers(Object.keys(userMap).map(function (k) { return userMap[k]; }));
@@ -2671,6 +2647,7 @@
                         if (k && k !== PRIMARY_HOST_EMAIL.toLowerCase() && !hostMap[k]) {
                             hostMap[k] = h;
                             addedHosts += 1;
+                            if (window.TLC_CLOUD) window.TLC_CLOUD.saveHost(h);
                         }
                     });
                     saveHosts(Object.keys(hostMap).map(function (k) { return hostMap[k]; }));
@@ -2682,29 +2659,28 @@
                     var seenUtrs = {};
                     currentBookings.forEach(function (b) {
                         if (b && b.bookingId) seenIds[String(b.bookingId).trim().toLowerCase()] = true;
-                        if (b && b.utr) seenUtrs[cleanUtr(b.utr).toLowerCase()] = true;
+                        if (b && b.utr) seenUtrs[cleanUtr(b.utr)] = true;
                     });
                     normalized.bookings.forEach(function (b) {
                         if (!b || typeof b !== "object") return;
                         var idVal = String(b.bookingId || b.id || "").trim();
                         var idk = idVal.toLowerCase();
-                        var utrk = cleanUtr(b.utr).toLowerCase();
+                        var utrk = cleanUtr(b.utr);
                         if ((idk && seenIds[idk]) || (utrk && seenUtrs[utrk])) return;
-                        if (!idVal) {
-                            idVal = "TLC-IMP-" + Math.floor(100000 + Math.random() * 900000);
-                        }
+                        if (!idVal) idVal = "TLC-IMP-" + Math.floor(100000 + Math.random() * 900000);
                         var mergedBooking = Object.assign({}, b, {
                             bookingId: idVal,
                             quantity: safeNum(b.quantity) || 1,
                             drinks: safeNum(b.drinks),
                             totalAmount: Number(safeNum(b.totalAmount).toFixed(2)),
                             status: normStatus(b.status || "pending"),
-                            checkedIn: !!b.checkedIn
+                            checkedIn: Boolean(b.checkedIn)
                         });
                         if (idk) seenIds[idk] = true;
                         if (utrk) seenUtrs[utrk] = true;
                         currentBookings.push(mergedBooking);
                         addedBookings += 1;
+                        if (window.TLC_CLOUD) window.TLC_CLOUD.saveBooking(mergedBooking);
                     });
                     saveBookings(currentBookings);
                 }
@@ -2715,19 +2691,16 @@
                 showToast("Backup merged: +" + addedBookings + " bookings, +" + addedUsers + " users, +" + addedHosts + " hosts.");
             }
 
-            /* =========================================================
-               INTEGRATED QR & MANUAL ENTRY SCANNER
-            ========================================================= */
             function showScannerResult(rawInput) {
                 var banner = document.getElementById("scanner-result-banner");
                 if (!banner) return;
                 var query = String(rawInput || "").trim();
                 var token = query.split("|")[0].trim().toLowerCase();
-                var cleanQueryUtr = cleanUtr(query).toLowerCase();
+                var cleanQueryUtr = cleanUtr(query);
 
                 var found = getBookings().find(function (b) {
                     return String(b.bookingId || "").trim().toLowerCase() === token ||
-                        cleanUtr(b.utr).toLowerCase() === cleanQueryUtr;
+                        cleanUtr(b.utr) === cleanQueryUtr;
                 });
 
                 banner.classList.remove("hidden");
@@ -2763,9 +2736,7 @@
                 var startBtn = document.getElementById("btn-start-scanner");
                 var stopBtn = document.getElementById("btn-stop-scanner");
                 if (state.scannerInstance) {
-                    try {
-                        state.scannerInstance.stop().catch(function () {});
-                    } catch (e) {}
+                    try { state.scannerInstance.stop().catch(function () {}); } catch (e) {}
                     state.scannerInstance = null;
                 }
                 if (readerEl) readerEl.classList.add("hidden");
@@ -2778,17 +2749,17 @@
                 var msgEl = document.getElementById("scanner-status-msg");
                 var startBtn = document.getElementById("btn-start-scanner");
                 var stopBtn = document.getElementById("btn-stop-scanner");
-                msgEl.classList.remove("hidden");
+                if (msgEl) msgEl.classList.remove("hidden");
 
                 if (typeof Html5Qrcode !== "function") {
-                    msgEl.textContent = "Camera QR library unavailable. Please use the Manual Booking ID / UTR lookup above.";
+                    if (msgEl) msgEl.textContent = "Camera QR library unavailable. Please use the Manual lookup above.";
                     return;
                 }
 
-                readerEl.classList.remove("hidden");
-                startBtn.classList.add("hidden");
-                stopBtn.classList.remove("hidden");
-                msgEl.textContent = "Starting camera...";
+                if (readerEl) readerEl.classList.remove("hidden");
+                if (startBtn) startBtn.classList.add("hidden");
+                if (stopBtn) stopBtn.classList.remove("hidden");
+                if (msgEl) msgEl.textContent = "Starting camera...";
 
                 try {
                     state.scannerInstance = new Html5Qrcode("qr-reader");
@@ -2796,26 +2767,23 @@
                         { facingMode: "environment" },
                         { fps: 10, qrbox: { width: 220, height: 220 } },
                         function (decodedText) {
-                            msgEl.textContent = "Scanned: " + decodedText;
+                            if (msgEl) msgEl.textContent = "Scanned: " + decodedText;
                             showScannerResult(decodedText);
                         },
                         function () {}
                     ).then(function () {
-                        msgEl.textContent = "Point camera at the guest's E-Ticket QR code.";
+                        if (msgEl) msgEl.textContent = "Point camera at the guest's E-Ticket QR code.";
                     }).catch(function () {
-                        msgEl.textContent = "Camera permission denied or unavailable. Use manual lookup above.";
+                        if (msgEl) msgEl.textContent = "Camera permission denied or unavailable. Use manual lookup above.";
                         window.TLC_stopScanner();
                     });
                 } catch (err) {
-                    msgEl.textContent = "Unable to start camera scanner. Use manual lookup above.";
+                    if (msgEl) msgEl.textContent = "Unable to start camera scanner. Use manual lookup above.";
                     window.TLC_stopScanner();
                 }
             }
 
-            /* =========================================================
-               AUTH READY HOOK & INITIALIZATION
-            ========================================================= */
-            window.TLC_onCloudSync = function () {
+            function handleCloudRefresh() {
                 updateCapacityUI();
                 syncCheckoutLockUI();
                 var session = window.TLC_getSession ? window.TLC_getSession() : null;
@@ -2827,65 +2795,76 @@
                         renderMyTickets();
                     }
                 }
-            };
+            }
 
             window.TLC_onAuthReady = function (viewName) {
-                var session = window.TLC_getSession();
+                var session = window.TLC_getSession ? window.TLC_getSession() : null;
                 if (viewName === "customer" && session) {
-                    document.getElementById("customer-user-name").textContent = session.name || "Guest";
+                    setText("customer-user-name", session.name || "Guest");
                     updateCapacityUI();
                     syncQuantityUI();
                     syncCheckoutLockUI();
                 } else if (viewName === "host" && session) {
-                    document.getElementById("host-user-name").textContent = session.name || "Host";
+                    setText("host-user-name", session.name || "Host");
                     renderHostDashboard();
                 }
             };
 
-            function initApp() {
-                // Stepper Controls
-                document.getElementById("main-pass-minus").addEventListener("click", function () { state.passQty -= 1; syncQuantityUI(); });
-                document.getElementById("main-pass-plus").addEventListener("click", function () { state.passQty += 1; syncQuantityUI(); });
-                document.getElementById("main-drinks-minus").addEventListener("click", function () { state.drinksQty -= 1; syncQuantityUI(); });
-                document.getElementById("main-drinks-plus").addEventListener("click", function () { state.drinksQty += 1; syncQuantityUI(); });
+            function bindClick(id, handler) {
+                var el = document.getElementById(id);
+                if (el) el.addEventListener("click", handler);
+            }
 
-                document.getElementById("co-pass-minus").addEventListener("click", function () { state.passQty -= 1; syncQuantityUI(); });
-                document.getElementById("co-pass-plus").addEventListener("click", function () { state.passQty += 1; syncQuantityUI(); });
-                document.getElementById("co-drinks-minus").addEventListener("click", function () { state.drinksQty -= 1; syncQuantityUI(); });
-                document.getElementById("co-drinks-plus").addEventListener("click", function () { state.drinksQty += 1; syncQuantityUI(); });
+            function initApp() {
+                // Stepper controls
+                bindClick("main-pass-minus", function () { state.passQty -= 1; syncQuantityUI(); });
+                bindClick("main-pass-plus", function () { state.passQty += 1; syncQuantityUI(); });
+                bindClick("main-drinks-minus", function () { state.drinksQty -= 1; syncQuantityUI(); });
+                bindClick("main-drinks-plus", function () { state.drinksQty += 1; syncQuantityUI(); });
+
+                bindClick("co-pass-minus", function () { state.passQty -= 1; syncQuantityUI(); });
+                bindClick("co-pass-plus", function () { state.passQty += 1; syncQuantityUI(); });
+                bindClick("co-drinks-minus", function () { state.drinksQty -= 1; syncQuantityUI(); });
+                bindClick("co-drinks-plus", function () { state.drinksQty += 1; syncQuantityUI(); });
 
                 // My Tickets Modal
                 var ticketsModal = document.getElementById("my-tickets-modal");
-                var myTicketsBtn = document.getElementById("my-tickets-btn");
-                var closeTicketsBtn = document.getElementById("close-my-tickets-btn");
-
                 function openMyTickets() {
                     renderMyTickets();
-                    ticketsModal.classList.remove("hidden");
-                    setBodyLock(true);
+                    if (ticketsModal) {
+                        ticketsModal.classList.remove("hidden");
+                        setBodyLock(true);
+                    }
                 }
-
                 function closeMyTickets() {
-                    ticketsModal.classList.add("hidden");
-                    setBodyLock(false);
+                    if (ticketsModal) {
+                        ticketsModal.classList.add("hidden");
+                        setBodyLock(false);
+                    }
                 }
 
-                myTicketsBtn.addEventListener("click", openMyTickets);
-                closeTicketsBtn.addEventListener("click", closeMyTickets);
-                ticketsModal.addEventListener("click", function (e) {
-                    if (e.target === ticketsModal) closeMyTickets();
-                });
+                bindClick("my-tickets-btn", openMyTickets);
+                bindClick("close-my-tickets-btn", closeMyTickets);
+                if (ticketsModal) {
+                    ticketsModal.addEventListener("click", function (e) {
+                        if (e.target === ticketsModal) closeMyTickets();
+                    });
+                }
 
-                document.getElementById("my-tickets-list").addEventListener("click", function (e) {
-                    var btn = e.target.closest(".btn-save-ticket");
-                    if (!btn) return;
-                    var id = btn.getAttribute("data-id");
-                    var booking = getBookings().find(function (b) { return b.bookingId === id; });
-                    if (booking) downloadTicketPng(booking, btn);
-                });
+                var myTicketsList = document.getElementById("my-tickets-list");
+                if (myTicketsList) {
+                    myTicketsList.addEventListener("click", function (e) {
+                        var btn = e.target.closest(".btn-save-ticket");
+                        if (!btn) return;
+                        var id = btn.getAttribute("data-id");
+                        var booking = getBookings().find(function (b) { return b.bookingId === id; });
+                        if (booking) downloadTicketPng(booking, btn);
+                    });
+                }
 
-                document.getElementById("close-fallback-img-btn").addEventListener("click", function () {
-                    document.getElementById("image-fallback-modal").classList.add("hidden");
+                bindClick("close-fallback-img-btn", function () {
+                    var modal = document.getElementById("image-fallback-modal");
+                    if (modal) modal.classList.add("hidden");
                     setBodyLock(false);
                 });
 
@@ -2896,90 +2875,105 @@
                 var coTitle = document.getElementById("checkout-modal-title");
 
                 function openCheckout() {
-                    var session = window.TLC_getSession() || {};
+                    var session = (window.TLC_getSession ? window.TLC_getSession() : null) || {};
                     if (hasExistingBooking(session.email)) {
                         syncCheckoutLockUI();
                         showToast("Each account can only book once. Opening My Tickets...");
                         openMyTickets();
                         return;
                     }
-                    document.getElementById("co-name").value = session.name || "";
-                    document.getElementById("co-email").value = session.email || "";
-                    document.getElementById("co-phone").value = session.phone || "";
+                    var coName = document.getElementById("co-name");
+                    var coEmail = document.getElementById("co-email");
+                    var coPhone = document.getElementById("co-phone");
+                    if (coName) coName.value = session.name || "";
+                    if (coEmail) coEmail.value = session.email || "";
+                    if (coPhone) coPhone.value = session.phone || "";
                     setBoxError("co-step1-error", "");
                     setBoxError("co-step2-error", "");
-                    step1.classList.remove("hidden");
-                    step2.classList.add("hidden");
-                    coTitle.innerHTML = "Checkout &mdash; Step 1 of 2";
+                    if (step1) step1.classList.remove("hidden");
+                    if (step2) step2.classList.add("hidden");
+                    if (coTitle) coTitle.innerHTML = "Checkout &mdash; Step 1 of 2";
                     syncQuantityUI();
-                    coModal.classList.remove("hidden");
-                    setBodyLock(true);
+                    if (coModal) {
+                        coModal.classList.remove("hidden");
+                        setBodyLock(true);
+                    }
                 }
 
                 function closeCheckout() {
-                    coModal.classList.add("hidden");
+                    if (coModal) coModal.classList.add("hidden");
                     setBodyLock(false);
                     syncCheckoutLockUI();
                 }
 
-                document.getElementById("open-checkout-btn").addEventListener("click", openCheckout);
-                document.getElementById("close-checkout-btn").addEventListener("click", closeCheckout);
+                bindClick("open-checkout-btn", openCheckout);
+                bindClick("close-checkout-btn", closeCheckout);
 
-                document.getElementById("btn-to-step2").addEventListener("click", function () {
-                    var session = window.TLC_getSession() || {};
-                    var name = document.getElementById("co-name").value.trim();
-                    var email = document.getElementById("co-email").value.trim();
-                    var phone = document.getElementById("co-phone").value.trim();
+                bindClick("btn-to-step2", function () {
+                    var session = (window.TLC_getSession ? window.TLC_getSession() : null) || {};
+                    var nameEl = document.getElementById("co-name");
+                    var emailEl = document.getElementById("co-email");
+                    var phoneEl = document.getElementById("co-phone");
+                    var name = nameEl ? nameEl.value.trim() : "";
+                    var email = emailEl ? emailEl.value.trim() : "";
+                    var phone = phoneEl ? phoneEl.value.trim() : "";
                     if (!name || !email || !phone) {
                         setBoxError("co-step1-error", "Please fill in your name, email, and phone number.");
                         return;
                     }
                     if (hasExistingBooking(session.email) || hasExistingBooking(email)) {
-                        setBoxError("co-step1-error", "This account already has a booking on file. Only one booking per account is allowed.");
-                        showToast("Each account can only book once. Opening My Tickets...");
+                        setBoxError("co-step1-error", "This account already has a booking on file.");
                         closeCheckout();
                         openMyTickets();
                         return;
                     }
                     setBoxError("co-step1-error", "");
-                    step1.classList.add("hidden");
-                    step2.classList.remove("hidden");
-                    coTitle.innerHTML = "Checkout &mdash; Step 2 of 2";
+                    if (step1) step1.classList.add("hidden");
+                    if (step2) step2.classList.remove("hidden");
+                    if (coTitle) coTitle.innerHTML = "Checkout &mdash; Step 2 of 2";
                     syncQuantityUI();
                     renderUpiQr();
                 });
 
-                document.getElementById("btn-back-step1").addEventListener("click", function () {
-                    step2.classList.add("hidden");
-                    step1.classList.remove("hidden");
-                    coTitle.innerHTML = "Checkout &mdash; Step 1 of 2";
+                bindClick("btn-back-step1", function () {
+                    if (step2) step2.classList.add("hidden");
+                    if (step1) step1.classList.remove("hidden");
+                    if (coTitle) coTitle.innerHTML = "Checkout &mdash; Step 1 of 2";
                 });
 
-                document.getElementById("btn-copy-upi").addEventListener("click", function () {
+                bindClick("btn-copy-upi", function () {
                     copyText(UPI_ID, this, "Copy");
                 });
 
                 var utrInput = document.getElementById("co-utr");
                 var utrCounter = document.getElementById("utr-digit-counter");
-                utrInput.addEventListener("input", function () {
-                    var cleaned = String(this.value || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 24);
-                    this.value = cleaned;
-                    utrCounter.textContent = cleaned.length + " chars (10–24 letters/digits)";
-                    utrCounter.style.color = (cleaned.length >= 10 && cleaned.length <= 24) ? "#10b981" : "#a1a1aa";
-                });
+                if (utrInput) {
+                    utrInput.addEventListener("input", function () {
+                        var cleaned = String(this.value || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 24);
+                        this.value = cleaned;
+                        if (utrCounter) {
+                            utrCounter.textContent = cleaned.length + " chars (10–24 letters/digits)";
+                            utrCounter.style.color = (cleaned.length >= 10 && cleaned.length <= 24) ? "#10b981" : "#a1a1aa";
+                        }
+                    });
+                }
 
-                document.getElementById("btn-submit-booking").addEventListener("click", function () {
+                bindClick("btn-submit-booking", function () {
                     setBoxError("co-step2-error", "");
-                    var session = window.TLC_getSession() || {};
-                    var bookingEmail = document.getElementById("co-email").value.trim().toLowerCase();
+                    var session = (window.TLC_getSession ? window.TLC_getSession() : null) || {};
+                    var emailEl = document.getElementById("co-email");
+                    var nameEl = document.getElementById("co-name");
+                    var phoneEl = document.getElementById("co-phone");
+                    var bookingEmail = emailEl ? emailEl.value.trim().toLowerCase() : "";
+
                     if (hasExistingBooking(session.email) || hasExistingBooking(bookingEmail)) {
-                        setBoxError("co-step2-error", "This account already has a booking on file. Only one booking per account is allowed.");
-                        showToast("Each account can only book once. Opening My Tickets...");
+                        setBoxError("co-step2-error", "This account already has a booking on file.");
                         closeCheckout();
                         openMyTickets();
                         return;
                     }
-                    var utr = cleanUtr(utrInput.value).toUpperCase();
+
+                    var utr = cleanUtr(utrInput ? utrInput.value : "");
                     if (!/^[A-Z0-9]{10,24}$/.test(utr)) {
                         setBoxError("co-step2-error", "Please enter a valid UTR / Ref No. (10–24 letters or digits, e.g. 435819204712 or FMPIB7263136411).");
                         return;
@@ -2987,7 +2981,7 @@
 
                     var bookings = getBookings();
                     var dup = bookings.some(function (b) {
-                        return cleanUtr(b.utr).toLowerCase() === utr.toLowerCase();
+                        return cleanUtr(b.utr) === utr;
                     });
                     if (dup) {
                         setBoxError("co-step2-error", "This UTR / Ref No. has already been submitted.");
@@ -2996,9 +2990,9 @@
 
                     var newBooking = {
                         bookingId: "TLC-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(10 + Math.random() * 89),
-                        name: document.getElementById("co-name").value.trim(),
+                        name: nameEl ? nameEl.value.trim() : "",
                         email: bookingEmail,
-                        phone: document.getElementById("co-phone").value.trim(),
+                        phone: phoneEl ? phoneEl.value.trim() : "",
                         quantity: state.passQty,
                         drinks: state.drinksQty,
                         totalAmount: Number(calcTotal().toFixed(2)),
@@ -3013,9 +3007,12 @@
                     if (window.TLC_CLOUD && typeof window.TLC_CLOUD.saveBooking === "function") {
                         window.TLC_CLOUD.saveBooking(newBooking);
                     }
-                    utrInput.value = "";
-                    utrCounter.textContent = "0 chars (10–24 letters/digits)";
-                    utrCounter.style.color = "#a1a1aa";
+
+                    if (utrInput) utrInput.value = "";
+                    if (utrCounter) {
+                        utrCounter.textContent = "0 chars (10–24 letters/digits)";
+                        utrCounter.style.color = "#a1a1aa";
+                    }
                     closeCheckout();
                     updateCapacityUI();
                     renderHostDashboard();
@@ -3025,126 +3022,133 @@
 
                 // Clear Guest Data Modal
                 var clearGuestModal = document.getElementById("clear-guest-modal");
-                document.getElementById("close-clear-guest-btn").addEventListener("click", closeClearGuestModal);
-                document.getElementById("cancel-clear-guest-btn").addEventListener("click", closeClearGuestModal);
-                document.getElementById("confirm-clear-guest-btn").addEventListener("click", executeClearGuestData);
-                clearGuestModal.addEventListener("click", function (e) {
-                    if (e.target === clearGuestModal) closeClearGuestModal();
-                });
+                bindClick("close-clear-guest-btn", closeClearGuestModal);
+                bindClick("cancel-clear-guest-btn", closeClearGuestModal);
+                bindClick("confirm-clear-guest-btn", executeClearGuestData);
+                if (clearGuestModal) {
+                    clearGuestModal.addEventListener("click", function (e) {
+                        if (e.target === clearGuestModal) closeClearGuestModal();
+                    });
+                }
 
                 // Host Search & Filter
-                document.getElementById("host-search-input").addEventListener("input", function () {
-                    state.hostSearch = this.value || "";
-                    renderBookingsTable();
-                });
-                document.getElementById("host-filter-pills").addEventListener("click", function (e) {
-                    var btn = e.target.closest(".filter-btn");
-                    if (!btn) return;
-                    state.hostFilter = btn.getAttribute("data-filter") || "all";
-                    document.querySelectorAll(".filter-btn").forEach(function (el) {
-                        el.classList.toggle("active", el === btn);
+                var searchInput = document.getElementById("host-search-input");
+                if (searchInput) {
+                    searchInput.addEventListener("input", function () {
+                        state.hostSearch = this.value || "";
+                        renderBookingsTable();
                     });
-                    renderBookingsTable();
-                });
+                }
+
+                var filterPills = document.getElementById("host-filter-pills");
+                if (filterPills) {
+                    filterPills.addEventListener("click", function (e) {
+                        var btn = e.target.closest(".filter-btn");
+                        if (!btn) return;
+                        state.hostFilter = btn.getAttribute("data-filter") || "all";
+                        document.querySelectorAll(".filter-btn").forEach(function (el) {
+                            el.classList.toggle("active", el === btn);
+                        });
+                        renderBookingsTable();
+                    });
+                }
 
                 // Host Bookings Table Actions
-                document.getElementById("host-bookings-tbody").addEventListener("click", function (e) {
-                    var approveBtn = e.target.closest(".btn-approve");
-                    var rejectBtn = e.target.closest(".btn-reject");
-                    var sendEmailPngBtn = e.target.closest(".btn-send-email-png");
-                    var copyBtn = e.target.closest(".btn-copy-email");
-                    var clearBtn = e.target.closest(".btn-clear-guest");
+                var tbody = document.getElementById("host-bookings-tbody");
+                if (tbody) {
+                    tbody.addEventListener("click", function (e) {
+                        var approveBtn = e.target.closest(".btn-approve");
+                        var rejectBtn = e.target.closest(".btn-reject");
+                        var sendEmailPngBtn = e.target.closest(".btn-send-email-png");
+                        var copyBtn = e.target.closest(".btn-copy-email");
+                        var clearBtn = e.target.closest(".btn-clear-guest");
 
-                    if (approveBtn || rejectBtn) {
-                        var id = (approveBtn || rejectBtn).getAttribute("data-id");
-                        var newStatus = approveBtn ? "approved" : "rejected";
-                        var list = getBookings();
-                        var idx = list.findIndex(function (b) { return b.bookingId === id; });
-                        if (idx !== -1) {
-                            list[idx].status = newStatus;
-                            saveBookings(list);
-                            if (window.TLC_CLOUD && typeof window.TLC_CLOUD.updateBooking === "function") {
-                                window.TLC_CLOUD.updateBooking(id, { status: newStatus });
+                        if (approveBtn || rejectBtn) {
+                            var id = (approveBtn || rejectBtn).getAttribute("data-id");
+                            var newStatus = approveBtn ? "approved" : "rejected";
+                            var list = getBookings();
+                            var idx = list.findIndex(function (b) { return b.bookingId === id; });
+                            if (idx !== -1) {
+                                list[idx].status = newStatus;
+                                saveBookings(list);
+                                if (window.TLC_CLOUD && typeof window.TLC_CLOUD.saveBooking === "function") {
+                                    window.TLC_CLOUD.saveBooking(list[idx]);
+                                }
+                                renderHostDashboard();
+                                showToast("Booking " + id + " marked as " + newStatus + ".");
                             }
-                            renderHostDashboard();
-                            showToast("Booking " + id + " marked as " + newStatus + ".");
+                        } else if (sendEmailPngBtn) {
+                            var sid = sendEmailPngBtn.getAttribute("data-id");
+                            var sBooking = getBookings().find(function (b) { return b.bookingId === sid; });
+                            if (sBooking) {
+                                var mailSubject = encodeURIComponent("Your E-Ticket — The Last Curtain (" + sBooking.bookingId + ")");
+                                var mailBody = encodeURIComponent(buildMailBody(sBooking));
+                                var mailtoUrl = "mailto:" + encodeURIComponent(sBooking.email || "") + "?subject=" + mailSubject + "&body=" + mailBody;
+                                var mailLink = document.createElement("a");
+                                mailLink.href = mailtoUrl;
+                                mailLink.rel = "noopener";
+                                mailLink.style.display = "none";
+                                document.body.appendChild(mailLink);
+                                mailLink.click();
+                                document.body.removeChild(mailLink);
+                                showToast("Opening Mail app — PNG downloaded to attach.");
+                                setTimeout(function () { downloadTicketPng(sBooking, sendEmailPngBtn); }, 350);
+                            }
+                        } else if (copyBtn) {
+                            var cid = copyBtn.getAttribute("data-id");
+                            var booking = getBookings().find(function (b) { return b.bookingId === cid; });
+                            if (booking) copyText(buildMailBody(booking), copyBtn, "Copy Email");
+                        } else if (clearBtn) {
+                            openClearGuestModal(clearBtn.getAttribute("data-id") || "", clearBtn.getAttribute("data-email") || "");
                         }
-                    } else if (sendEmailPngBtn) {
-                        var sid = sendEmailPngBtn.getAttribute("data-id");
-                        var sBooking = getBookings().find(function (b) { return b.bookingId === sid; });
-                        if (sBooking) {
-                            var mailSubject = encodeURIComponent("Your E-Ticket — The Last Curtain (" + sBooking.bookingId + ")");
-                            var mailBody = encodeURIComponent(buildMailBody(sBooking));
-                            var mailtoUrl = "mailto:" + encodeURIComponent(sBooking.email || "") + "?subject=" + mailSubject + "&body=" + mailBody;
-
-                            // Open Mail app synchronously inside the click gesture
-                            var mailLink = document.createElement("a");
-                            mailLink.href = mailtoUrl;
-                            mailLink.rel = "noopener";
-                            mailLink.style.display = "none";
-                            document.body.appendChild(mailLink);
-                            mailLink.click();
-                            document.body.removeChild(mailLink);
-
-                            showToast("Opening Mail app — PNG downloaded to attach.");
-
-                            setTimeout(function () {
-                                downloadTicketPng(sBooking, sendEmailPngBtn);
-                            }, 350);
-                        }
-                    } else if (copyBtn) {
-                        var cid = copyBtn.getAttribute("data-id");
-                        var booking = getBookings().find(function (b) { return b.bookingId === cid; });
-                        if (booking) copyText(buildMailBody(booking), copyBtn, "Copy Email");
-                    } else if (clearBtn) {
-                        openClearGuestModal(clearBtn.getAttribute("data-id") || "", clearBtn.getAttribute("data-email") || "");
-                    }
-                });
+                    });
+                }
 
                 // Entry Scanner Controls
-                document.getElementById("btn-start-scanner").addEventListener("click", startScanner);
-                document.getElementById("btn-stop-scanner").addEventListener("click", window.TLC_stopScanner);
-                document.getElementById("btn-manual-verify").addEventListener("click", function () {
-                    showScannerResult(document.getElementById("manual-scan-input").value);
-                });
-                document.getElementById("scanner-result-banner").addEventListener("click", function (e) {
-                    var checkBtn = e.target.closest(".btn-mark-checkin");
-                    var appBtn = e.target.closest(".btn-scan-approve");
-                    if (checkBtn) {
-                        var id = checkBtn.getAttribute("data-id");
-                        var list = getBookings();
-                        var idx = list.findIndex(function (b) { return b.bookingId === id; });
-                        if (idx !== -1) {
-                            list[idx].checkedIn = true;
-                            saveBookings(list);
-                            if (window.TLC_CLOUD && typeof window.TLC_CLOUD.updateBooking === "function") {
-                                window.TLC_CLOUD.updateBooking(id, { checkedIn: true });
-                            }
-                            renderHostDashboard();
-                            showScannerResult(id);
-                            showToast("Checked in: " + id);
-                        }
-                    } else if (appBtn) {
-                        var aid = appBtn.getAttribute("data-id");
-                        var alist = getBookings();
-                        var aidx = alist.findIndex(function (b) { return b.bookingId === aid; });
-                        if (aidx !== -1) {
-                            alist[aidx].status = "approved";
-                            saveBookings(alist);
-                            if (window.TLC_CLOUD && typeof window.TLC_CLOUD.updateBooking === "function") {
-                                window.TLC_CLOUD.updateBooking(aid, { status: "approved" });
-                            }
-                            renderHostDashboard();
-                            showScannerResult(aid);
-                            showToast("Approved: " + aid);
-                        }
-                    }
+                bindClick("btn-start-scanner", startScanner);
+                bindClick("btn-stop-scanner", window.TLC_stopScanner);
+                bindClick("btn-manual-verify", function () {
+                    var input = document.getElementById("manual-scan-input");
+                    showScannerResult(input ? input.value : "");
                 });
 
+                var scannerBanner = document.getElementById("scanner-result-banner");
+                if (scannerBanner) {
+                    scannerBanner.addEventListener("click", function (e) {
+                        var checkBtn = e.target.closest(".btn-mark-checkin");
+                        var appBtn = e.target.closest(".btn-scan-approve");
+                        if (checkBtn) {
+                            var id = checkBtn.getAttribute("data-id");
+                            var list = getBookings();
+                            var idx = list.findIndex(function (b) { return b.bookingId === id; });
+                            if (idx !== -1) {
+                                list[idx].checkedIn = true;
+                                saveBookings(list);
+                                if (window.TLC_CLOUD) window.TLC_CLOUD.saveBooking(list[idx]);
+                                renderHostDashboard();
+                                showScannerResult(id);
+                                showToast("Checked in: " + id);
+                            }
+                        } else if (appBtn) {
+                            var aid = appBtn.getAttribute("data-id");
+                            var alist = getBookings();
+                            var aidx = alist.findIndex(function (b) { return b.bookingId === aid; });
+                            if (aidx !== -1) {
+                                alist[aidx].status = "approved";
+                                saveBookings(alist);
+                                if (window.TLC_CLOUD) window.TLC_CLOUD.saveBooking(alist[aidx]);
+                                renderHostDashboard();
+                                showScannerResult(aid);
+                                showToast("Approved: " + aid);
+                            }
+                        }
+                    });
+                }
+
                 // Data Backup & Restore (.json)
-                var exportBackupBtn = document.getElementById("btn-export-backup");
-                if (exportBackupBtn) {
-                    exportBackupBtn.addEventListener("click", function () {
+                var exportBtn = document.getElementById("btn-export-backup");
+                if (exportBtn) {
+                    exportBtn.addEventListener("click", function () {
                         try {
                             var payload = {
                                 app: "The Last Curtain",
@@ -3170,17 +3174,16 @@
                     });
                 }
 
-                var importBackupInput = document.getElementById("import-backup-input");
-                var importBackupBtn = document.getElementById("btn-import-backup");
-                if (importBackupBtn && importBackupInput) {
-                    importBackupBtn.addEventListener("click", function () {
-                        importBackupInput.value = "";
-                        importBackupInput.click();
+                var importInput = document.getElementById("import-backup-input");
+                var importBtn = document.getElementById("btn-import-backup");
+                if (importBtn && importInput) {
+                    importBtn.addEventListener("click", function () {
+                        importInput.value = "";
+                        importInput.click();
                     });
                 }
-
-                if (importBackupInput) {
-                    importBackupInput.addEventListener("change", function () {
+                if (importInput) {
+                    importInput.addEventListener("change", function () {
                         var file = this.files && this.files[0];
                         if (!file) return;
                         var reader = new FileReader();
@@ -3190,46 +3193,22 @@
                             } catch (err) {
                                 showToast("Invalid JSON backup file.");
                             } finally {
-                                importBackupInput.value = "";
+                                importInput.value = "";
                             }
                         };
                         reader.onerror = function () {
                             showToast("Could not read backup file.");
-                            importBackupInput.value = "";
+                            importInput.value = "";
                         };
                         reader.readAsText(file);
                     });
                 }
-                });
 
-                var importBackupInput = document.getElementById("import-backup-input");
-                document.getElementById("btn-import-backup").addEventListener("click", function () {
-                    importBackupInput.value = "";
-                    importBackupInput.click();
-                });
+                window.addEventListener("tlc:bookings-updated", handleCloudRefresh);
+                window.addEventListener("tlc:users-updated", handleCloudRefresh);
+                window.addEventListener("tlc:hosts-updated", handleCloudRefresh);
 
-                importBackupInput.addEventListener("change", function () {
-                    var file = this.files && this.files[0];
-                    if (!file) return;
-                    var reader = new FileReader();
-                    reader.onload = function (evt) {
-                        try {
-                            applyImportedBackupText(evt && evt.target ? evt.target.result : "");
-                        } catch (err) {
-                            showToast("Invalid JSON backup file.");
-                        } finally {
-                            importBackupInput.value = "";
-                        }
-                    };
-                    reader.onerror = function () {
-                        showToast("Could not read backup file.");
-                        importBackupInput.value = "";
-                    };
-                    reader.readAsText(file);
-                });
-
-                // Hydrate active session on page load
-                var session = window.TLC_getSession();
+                var session = window.TLC_getSession ? window.TLC_getSession() : null;
                 if (session && session.role === "customer") {
                     window.TLC_onAuthReady("customer");
                 } else if (session && session.role === "host") {
