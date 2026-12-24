@@ -1152,6 +1152,7 @@
                     <p class="muted-text" style="font-size: 12px; margin-bottom: 14px;">Add co-hosts who can sign in to approve bookings and scan tickets.</p>
 
                     <div id="host-add-error" class="alert alert-error hidden"></div>
+                    <div id="host-add-success" class="alert alert-success hidden"></div>
 
                     <form id="add-host-form" novalidate>
                         <div class="grid-2-inputs">
@@ -1160,7 +1161,7 @@
                         </div>
                         <div class="row-flex" style="margin-bottom: 12px;">
                             <input type="password" id="new-host-password" class="input flex-1" placeholder="Co-Host Password (min 4 chars)" required>
-                            <button type="submit" class="btn btn-gold">Add Host</button>
+                            <button type="button" id="btn-add-host" class="btn btn-gold">Add Host</button>
                         </div>
                     </form>
 
@@ -1749,6 +1750,230 @@
     </script>
 
     <!-- =========================================================
+         ISOLATED SCRIPT 1B: MANAGE HOSTS (STANDALONE)
+    ========================================================= -->
+    <script id="hosts-script">
+        (function () {
+            "use strict";
+
+            var HOSTS_KEY = "tlc_hosts";
+            var PRIMARY_HOST_EMAIL = window.TLC_PRIMARY_HOST_EMAIL || "bamhotraparth129@gmail.com";
+
+            function escapeHtml(str) {
+                return String(str == null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function readHosts() {
+                try {
+                    var raw = localStorage.getItem(HOSTS_KEY);
+                    if (!raw) return [];
+                    var parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function writeHosts(list) {
+                try {
+                    localStorage.setItem(HOSTS_KEY, JSON.stringify(list));
+                    return { ok: true };
+                } catch (e) {
+                    return { ok: false, error: e };
+                }
+            }
+
+            function setHostMsg(id, msg) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                if (!msg) {
+                    el.textContent = "";
+                    el.classList.add("hidden");
+                } else {
+                    el.textContent = msg;
+                    el.classList.remove("hidden");
+                }
+            }
+
+            function showToastMsg(msg) {
+                var el = document.getElementById("toast");
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add("show");
+                clearTimeout(showToastMsg._t);
+                showToastMsg._t = setTimeout(function () {
+                    el.classList.remove("show");
+                }, 2600);
+            }
+
+            function updateHostBackupCount() {
+                var countEl = document.getElementById("backup-count-hosts");
+                if (countEl) {
+                    countEl.textContent = String(readHosts().length + 1);
+                }
+            }
+
+            function renderHostsList() {
+                var listEl = document.getElementById("hosts-list");
+                if (!listEl) return;
+                var hosts = readHosts();
+
+                var html =
+                    '<div class="host-item" style="border-color:rgba(212,175,55,0.4);">' +
+                        '<div style="min-width:0;">' +
+                            '<div style="font-size:13px; font-weight:700; color:#fff;">Primary Host</div>' +
+                            '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(PRIMARY_HOST_EMAIL) + '</div>' +
+                        '</div>' +
+                        '<span class="badge badge-gold">Primary Owner</span>' +
+                    '</div>';
+
+                hosts.forEach(function (h) {
+                    html +=
+                        '<div class="host-item">' +
+                            '<div style="min-width:0;">' +
+                                '<div style="font-size:13px; font-weight:700; color:#fff;">' + escapeHtml(h.name || "Co-Host") + '</div>' +
+                                '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(h.email || "") + '</div>' +
+                            '</div>' +
+                            '<button type="button" class="btn btn-danger btn-sm btn-remove-host" data-email="' + escapeHtml(h.email || "") + '">Remove</button>' +
+                        '</div>';
+                });
+
+                listEl.innerHTML = html;
+                updateHostBackupCount();
+            }
+
+            function handleAddHost(e) {
+                if (e) {
+                    if (typeof e.preventDefault === "function") e.preventDefault();
+                    if (typeof e.stopPropagation === "function") e.stopPropagation();
+                }
+
+                setHostMsg("host-add-error", "");
+                setHostMsg("host-add-success", "");
+
+                var nameEl = document.getElementById("new-host-name");
+                var emailEl = document.getElementById("new-host-email");
+                var passEl = document.getElementById("new-host-password");
+
+                if (!nameEl || !emailEl || !passEl) {
+                    setHostMsg("host-add-error", "Host form inputs are missing. Please refresh the page.");
+                    return;
+                }
+
+                var name = String(nameEl.value || "").trim();
+                var email = String(emailEl.value || "").trim().toLowerCase();
+                var password = String(passEl.value || "");
+
+                if (!name || !email || !password) {
+                    setHostMsg("host-add-error", "Please fill in name, email, and password.");
+                    return;
+                }
+                if (password.length < 4) {
+                    setHostMsg("host-add-error", "Password must be at least 4 characters.");
+                    return;
+                }
+                if (email === PRIMARY_HOST_EMAIL.toLowerCase()) {
+                    setHostMsg("host-add-error", "This email is already the Primary Owner.");
+                    return;
+                }
+
+                var hosts = readHosts();
+                if (hosts.some(function (h) { return String(h && h.email ? h.email : "").trim().toLowerCase() === email; })) {
+                    setHostMsg("host-add-error", "A co-host with this email already exists.");
+                    return;
+                }
+
+                hosts.push({
+                    name: name,
+                    email: email,
+                    password: password,
+                    addedAt: new Date().toISOString()
+                });
+
+                var saveRes = writeHosts(hosts);
+                if (!saveRes.ok) {
+                    setHostMsg("host-add-error", "Could not save co-host: browser storage is blocked or full.");
+                    return;
+                }
+
+                nameEl.value = "";
+                emailEl.value = "";
+                passEl.value = "";
+                setHostMsg("host-add-error", "");
+                setHostMsg("host-add-success", "Co-host added: " + name + " (" + email + "). They can now log in.");
+                renderHostsList();
+                showToastMsg("Co-host added: " + name);
+            }
+
+            function handleRemoveHost(targetEmail) {
+                var cleanEmail = String(targetEmail || "").trim().toLowerCase();
+                if (!cleanEmail || cleanEmail === PRIMARY_HOST_EMAIL.toLowerCase()) return;
+
+                var updated = readHosts().filter(function (h) {
+                    return String(h && h.email ? h.email : "").trim().toLowerCase() !== cleanEmail;
+                });
+
+                var saveRes = writeHosts(updated);
+                if (!saveRes.ok) {
+                    setHostMsg("host-add-error", "Could not remove co-host: browser storage is blocked.");
+                    return;
+                }
+
+                setHostMsg("host-add-error", "");
+                setHostMsg("host-add-success", "Co-host removed.");
+                renderHostsList();
+                showToastMsg("Co-host removed.");
+            }
+
+            window.TLC_renderHostsList = renderHostsList;
+
+            function initHostsManager() {
+                var addBtn = document.getElementById("btn-add-host");
+                var addForm = document.getElementById("add-host-form");
+                var listEl = document.getElementById("hosts-list");
+
+                if (addBtn) {
+                    addBtn.type = "button";
+                    addBtn.addEventListener("click", handleAddHost);
+                }
+
+                if (addForm) {
+                    addForm.addEventListener("submit", handleAddHost);
+                }
+
+                if (listEl) {
+                    listEl.addEventListener("click", function (e) {
+                        var rmBtn = e.target && e.target.closest ? e.target.closest(".btn-remove-host") : null;
+                        if (!rmBtn) return;
+                        e.preventDefault();
+                        handleRemoveHost(rmBtn.getAttribute("data-email"));
+                    });
+                }
+
+                // Delegated fallback for mobile / iOS Safari taps on #btn-add-host
+                document.addEventListener("click", function (e) {
+                    var targetBtn = e.target && e.target.closest ? e.target.closest("#btn-add-host") : null;
+                    if (!targetBtn || targetBtn === addBtn) return;
+                    handleAddHost(e);
+                });
+
+                renderHostsList();
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initHostsManager);
+            } else {
+                initHostsManager();
+            }
+        })();
+    </script>
+
+    <!-- =========================================================
          ISOLATED SCRIPT 2: APP, TICKETS, CHECKOUT, SCANNER & ADMIN
     ========================================================= -->
     <script id="app-script">
@@ -1922,7 +2147,11 @@
 
             function renderHostDashboard() {
                 updateHostKPIs();
-                renderHostsList();
+                if (typeof window.TLC_renderHostsList === "function") {
+                    window.TLC_renderHostsList();
+                } else {
+                    renderHostsList();
+                }
                 updateBackupCounts();
                 renderBookingsTable();
                 updateCapacityUI();
@@ -2502,16 +2731,38 @@
                 });
 
                 // Manage Hosts
-                document.getElementById("add-host-form").addEventListener("submit", function (e) {
-                    e.preventDefault();
+                function setHostAddSuccess(msg) {
+                    var el = document.getElementById("host-add-success");
+                    if (!el) return;
+                    if (!msg) {
+                        el.textContent = "";
+                        el.classList.add("hidden");
+                    } else {
+                        el.textContent = msg;
+                        el.classList.remove("hidden");
+                    }
+                }
+
+                function handleAddHost(e) {
+                    if (e) {
+                        if (typeof e.preventDefault === "function") e.preventDefault();
+                        if (typeof e.stopPropagation === "function") e.stopPropagation();
+                    }
                     setBoxError("host-add-error", "");
+                    setHostAddSuccess("");
+
                     var nameEl = document.getElementById("new-host-name");
                     var emailEl = document.getElementById("new-host-email");
                     var passEl = document.getElementById("new-host-password");
 
-                    var name = nameEl.value.trim();
-                    var email = emailEl.value.trim().toLowerCase();
-                    var password = passEl.value;
+                    if (!nameEl || !emailEl || !passEl) {
+                        setBoxError("host-add-error", "Host form inputs are missing. Please refresh the page.");
+                        return;
+                    }
+
+                    var name = String(nameEl.value || "").trim();
+                    var email = String(emailEl.value || "").trim().toLowerCase();
+                    var password = String(passEl.value || "");
 
                     if (!name || !email || !password) {
                         setBoxError("host-add-error", "Please fill in name, email, and password.");
@@ -2525,21 +2776,54 @@
                         setBoxError("host-add-error", "This email is already the Primary Owner.");
                         return;
                     }
+
                     var hosts = getHosts();
-                    if (hosts.some(function (h) { return String(h.email || "").trim().toLowerCase() === email; })) {
+                    if (!Array.isArray(hosts)) hosts = [];
+                    if (hosts.some(function (h) { return String(h && h.email ? h.email : "").trim().toLowerCase() === email; })) {
                         setBoxError("host-add-error", "A co-host with this email already exists.");
                         return;
                     }
 
-                    hosts.push({ name: name, email: email, password: password, addedAt: new Date().toISOString() });
-                    saveHosts(hosts);
+                    hosts.push({
+                        name: name,
+                        email: email,
+                        password: password,
+                        addedAt: new Date().toISOString()
+                    });
+
+                    try {
+                        localStorage.setItem("tlc_hosts", JSON.stringify(hosts));
+                    } catch (storageErr) {
+                        setBoxError("host-add-error", "Could not save co-host: browser storage is blocked or full.");
+                        return;
+                    }
+
                     nameEl.value = "";
                     emailEl.value = "";
                     passEl.value = "";
+                    setBoxError("host-add-error", "");
+                    setHostAddSuccess("Co-host added: " + name + " (" + email + "). They can now log in.");
                     renderHostsList();
                     updateBackupCounts();
                     showToast("Co-host added: " + name);
-                });
+                }
+
+                var addHostBtn = document.getElementById("btn-add-host");
+                if (addHostBtn) {
+                    addHostBtn.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleAddHost(e);
+                    });
+                }
+
+                var addHostForm = document.getElementById("add-host-form");
+                if (addHostForm) {
+                    addHostForm.addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        handleAddHost(e);
+                    });
+                }
 
                 document.getElementById("hosts-list").addEventListener("click", function (e) {
                     var rmBtn = e.target.closest(".btn-remove-host");
@@ -2551,8 +2835,8 @@
                     }));
                     renderHostsList();
                     updateBackupCounts();
-                    showToast("Co-host removed.");
-                });
+                // Manage Hosts is now handled exclusively by standalone <script id="hosts-script">
+                // (Listeners removed here to prevent duplicate execution or conflicts.)
 
                 // Data Backup & Restore
                 document.getElementById("btn-export-backup").addEventListener("click", function () {
