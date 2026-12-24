@@ -1164,7 +1164,7 @@
                             <input type="email" id="new-host-email" class="input" placeholder="Co-Host Email" required>
                         </div>
                         <div class="row-flex" style="margin-bottom: 12px;">
-                            <input type="password" id="new-host-password" class="input flex-1" placeholder="Co-Host Password (min 4 chars)" required>
+                            <input type="password" id="new-host-password" class="input flex-1" placeholder="Co-Host Password (min 4 chars)" autocomplete="new-password" required>
                             <button type="button" id="btn-add-host" class="btn btn-gold">Add Host</button>
                         </div>
                     </form>
@@ -1592,11 +1592,11 @@
 
             var HARDCODED_CO_HOSTS = [
                 // Add co-hosts here so they can log in from any device after deploying to Vercel:
-                // { name: "Co-Host Name", email: "cohost@example.com", password: "TheirPassword" }
-            ];
-
-            window.TLC_PRIMARY_HOST_EMAIL = HOST_EMAIL;
-            window.TLC_HARDCODED_CO_HOSTS = HARDCODED_CO_HOSTS;
+            function safeGet(key, fallback) {
+                try {
+                    var raw = localStorage.getItem(key);
+                    if (!raw) return fallback;
+                    var parsed = JSON.parse(raw);
                     return parsed === null || parsed === undefined ? fallback : parsed;
                 } catch (e) {
                     try { localStorage.removeItem(key); } catch (ignore) {}
@@ -1606,455 +1606,21 @@
 
             function safeSet(key, val) {
                 try {
-                    localStorage.setItem(key, JSON.stringify(val));
-                    return true;
-                } catch (e) {
-                    return false;
-                }
-            }
-
-            window.TLC_safeGet = safeGet;
-            window.TLC_safeSet = safeSet;
-
-            function getSession() {
-                var s = safeGet(SESSION_KEY, null);
-                if (!s || typeof s !== "object" || !s.email || !s.role) {
-                    try { localStorage.removeItem(SESSION_KEY); } catch (ignore) {}
-                    return null;
-                }
-                return s;
-            }
-
-            window.TLC_getSession = getSession;
-
-            function showView(viewName) {
-                var authView = document.getElementById("auth-view");
-                var custView = document.getElementById("customer-view");
-                var hostView = document.getElementById("host-view");
-
-                if (authView) authView.classList.toggle("hidden", viewName !== "auth");
-                if (custView) custView.classList.toggle("hidden", viewName !== "customer");
-                if (hostView) hostView.classList.toggle("hidden", viewName !== "host");
-
-                if (viewName !== "host" && typeof window.TLC_stopScanner === "function") {
-                    try { window.TLC_stopScanner(); } catch (ignore) {}
-                }
-
-                if (typeof window.TLC_onAuthReady === "function") {
-                    try { window.TLC_onAuthReady(viewName); } catch (ignore) {}
-                }
-            }
-
-            window.TLC_showView = showView;
-
-            function initAuth() {
-                var form = document.getElementById("auth-form");
-                var tabLogin = document.getElementById("tab-login");
-                var tabSignup = document.getElementById("tab-signup");
-                var toggleBtn = document.getElementById("auth-toggle-btn");
-                var errBox = document.getElementById("auth-error");
-                var msgBox = document.getElementById("auth-msg");
-
-                if (!form) return;
-
-                var mode = "login";
-
-                function setError(msg) {
-                    if (!errBox) return;
-                    if (!msg) {
-                        errBox.textContent = "";
-                        errBox.classList.add("hidden");
-                    } else {
-                        errBox.textContent = msg;
-                        errBox.classList.remove("hidden");
+                if (typeof firebase !== "undefined" && typeof firebase.initializeApp === "function") {
+                    if (!firebase.apps || firebase.apps.length === 0) {
+                        firebase.initializeApp(firebaseConfig);
                     }
-                }
-
-                function setStatus(msg) {
-                    if (!msgBox) return;
-                    if (!msg) {
-                        msgBox.textContent = "";
-                        msgBox.classList.add("hidden");
-                    } else {
-                        msgBox.textContent = msg;
-                        msgBox.classList.remove("hidden");
-                    }
-                }
-
-                function setMode(nextMode) {
-                    mode = nextMode === "signup" ? "signup" : "login";
-                    var isSignup = mode === "signup";
-
-                    if (tabLogin) tabLogin.classList.toggle("active", !isSignup);
-                    if (tabSignup) tabSignup.classList.toggle("active", isSignup);
-
-                    var extra = document.getElementById("signup-extra-fields");
-                    var confirmWrap = document.getElementById("signup-confirm-wrap");
-                    var submitBtn = document.getElementById("auth-submit-btn");
-                    var promptEl = document.getElementById("auth-toggle-prompt");
-                    var passInput = document.getElementById("auth-password");
-
-                    if (extra) extra.classList.toggle("hidden", !isSignup);
-                    if (confirmWrap) confirmWrap.classList.toggle("hidden", !isSignup);
-                    if (submitBtn) submitBtn.textContent = isSignup ? "Create Account" : "Log In";
-                    if (promptEl) promptEl.textContent = isSignup ? "Already have an account?" : "Don't have an account?";
-                    if (toggleBtn) toggleBtn.textContent = isSignup ? "Log In" : "Create Account";
-                    if (passInput) passInput.setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
-
-                    setError("");
-                    setStatus("");
-                }
-
-                if (tabLogin) {
-                    tabLogin.addEventListener("click", function (e) {
-                        e.preventDefault();
-                        setMode("login");
-                    });
-                }
-
-                if (tabSignup) {
-                    tabSignup.addEventListener("click", function (e) {
-                        e.preventDefault();
-                        setMode("signup");
-                    });
-                }
-
-                if (toggleBtn) {
-                    toggleBtn.addEventListener("click", function (e) {
-                        e.preventDefault();
-                        setMode(mode === "login" ? "signup" : "login");
-                    });
-                }
-
-                form.addEventListener("submit", function (e) {
-                    e.preventDefault();
-                    setError("");
-                    setStatus("");
-
-                    var emailEl = document.getElementById("auth-email");
-                    var passEl = document.getElementById("auth-password");
-                    var email = String(emailEl && emailEl.value ? emailEl.value : "").trim().toLowerCase();
-                    var password = String(passEl && passEl.value ? passEl.value : "");
-
-                    if (!email || !password) {
-                        setError("Please enter your email address and password.");
-                        return;
-                    }
-
-                    if (mode === "signup") {
-                        var nameEl = document.getElementById("auth-name");
-                        var phoneEl = document.getElementById("auth-phone");
-                        var confirmEl = document.getElementById("auth-confirm");
-
-                        var name = String(nameEl && nameEl.value ? nameEl.value : "").trim();
-                        var phone = String(phoneEl && phoneEl.value ? phoneEl.value : "").trim();
-                        var confirmPass = String(confirmEl && confirmEl.value ? confirmEl.value : "");
-
-                        if (!name || !phone) {
-                            setError("Please fill in your full name and phone number.");
-                            return;
-                        }
-                        if (password.length < 4) {
-                            setError("Password must be at least 4 characters.");
-                            return;
-                        }
-                        if (password !== confirmPass) {
-                            setError("Passwords do not match.");
-                            return;
-                        }
-
-                        var hostsList = safeGet(HOSTS_KEY, []);
-                        var isReservedHost = (email === HOST_EMAIL.toLowerCase()) ||
-                            (Array.isArray(hostsList) && hostsList.some(function (h) {
-                                return String(h && h.email ? h.email : "").trim().toLowerCase() === email;
-                            }));
-
-                        if (isReservedHost) {
-                            setError("Unable to create account with this email.");
-                            return;
-                        }
-
-                        var users = safeGet(USERS_KEY, []);
-                        if (!Array.isArray(users)) users = [];
-                        if (users.some(function (u) { return String(u && u.email ? u.email : "").trim().toLowerCase() === email; })) {
-                            setError("An account with this email already exists.");
-                            return;
-                        }
-
-                        var newUser = {
-                            name: name,
-                            email: email,
-                            phone: phone,
-                            password: password,
-                            createdAt: new Date().toISOString()
-                        };
-                        users.push(newUser);
-                        safeSet(USERS_KEY, users);
-                        if (window.TLC_CLOUD && typeof window.TLC_CLOUD.saveUser === "function") {
-                            window.TLC_CLOUD.saveUser(newUser);
-                        }
-                        safeSet(SESSION_KEY, {
-                            name: newUser.name,
-                            email: newUser.email,
-                            phone: newUser.phone,
-                            role: "customer"
-                        });
-                        setStatus("Account created! Opening booking portal...");
-                        form.reset();
-                        setMode("login");
-                        showView("customer");
-                        return;
-                    }
-
-                    // Silent host login routing (primary owner + hardcoded co-hosts + localStorage tlc_hosts)
-                    if (email === HOST_EMAIL.toLowerCase() && password === HOST_PASS) {
-                        safeSet(SESSION_KEY, {
-                            name: "Primary Host",
-                            email: HOST_EMAIL,
-                            phone: "",
-                            role: "host"
-                        });
-                        setStatus("Signed in to Host Dashboard...");
-                        form.reset();
-                        showView("host");
-                        return;
-                    }
-
-                    if (Array.isArray(HARDCODED_CO_HOSTS)) {
-                        var matchedHardcoded = HARDCODED_CO_HOSTS.find(function (h) {
-                            return String(h && h.email ? h.email : "").trim().toLowerCase() === email && h.password === password;
-                        });
-                        if (matchedHardcoded) {
-                            safeSet(SESSION_KEY, {
-                                name: matchedHardcoded.name || "Co-Host",
-                                email: matchedHardcoded.email,
-                                phone: "",
-                                role: "host"
-                            });
-                            setStatus("Signed in to Host Dashboard...");
-                            form.reset();
-                            showView("host");
-                            return;
-                        }
-                    }
-
-                    var coHosts = safeGet(HOSTS_KEY, []);
-                    if (Array.isArray(coHosts)) {
-                        var matchedHost = coHosts.find(function (h) {
-                            return String(h && h.email ? h.email : "").trim().toLowerCase() === email && h.password === password;
-                        });
-                        if (matchedHost) {
-                            safeSet(SESSION_KEY, {
-                                name: matchedHost.name || "Co-Host",
-                                email: matchedHost.email,
-                                phone: "",
-                                role: "host"
-                            });
-                            setStatus("Signed in to Host Dashboard...");
-                            form.reset();
-                            showView("host");
-                            return;
-                        }
-                    }
-
-                    var storedUsers = safeGet(USERS_KEY, []);
-                    if (Array.isArray(storedUsers)) {
-                        var matchedUser = storedUsers.find(function (u) {
-                            return String(u && u.email ? u.email : "").trim().toLowerCase() === email && u.password === password;
-                        });
-                        if (matchedUser) {
-                            safeSet(SESSION_KEY, {
-                                name: matchedUser.name,
-                                email: matchedUser.email,
-                                phone: matchedUser.phone || "",
-                                role: "customer"
-                            });
-                            setStatus("Signed in! Opening booking portal...");
-                            form.reset();
-                            showView("customer");
-                            return;
-                        }
-                    }
-
-                    setError("Invalid email or password.");
-                });
-
-                function handleLogout() {
-                    try { localStorage.removeItem(SESSION_KEY); } catch (ignore) {}
-                    if (typeof window.TLC_stopScanner === "function") {
-                        try { window.TLC_stopScanner(); } catch (ignore) {}
-                    }
-                    setMode("login");
-                    setStatus("Signed out.");
-                    showView("auth");
-                }
-
-                var custLogout = document.getElementById("btn-customer-logout");
-                var hostLogout = document.getElementById("btn-host-logout");
-                if (custLogout) custLogout.addEventListener("click", handleLogout);
-                if (hostLogout) hostLogout.addEventListener("click", handleLogout);
-
-                var existing = getSession();
-                if (existing && existing.role === "host") {
-                    showView("host");
-                } else if (existing && existing.role === "customer") {
-                    showView("customer");
+                    db = firebase.firestore();
+                    try {
+                        db.settings({ experimentalForceLongPolling: true, ignoreUndefinedProperties: true });
+                    } catch (settingsErr) {}
+                    window.TLC_DB = db;
+                    isConnected = true;
+                    setSyncBadge("live", "Live Cloud Sync");
                 } else {
-                    showView("auth");
+                    setSyncBadge("offline", "Local Mode");
                 }
-            }
-
-            if (document.readyState === "loading") {
-                document.addEventListener("DOMContentLoaded", initAuth);
-            } else {
-                initAuth();
-            }
-        })();
-    </script>
-
-    <!-- =========================================================
-         SCRIPT 2: MANAGE HOSTS (STANDALONE & ISOLATED)
-    ========================================================= -->
-    <script id="hosts-script">
-        (function () {
-            "use strict";
-
-            var HOSTS_KEY = "tlc_hosts";
-            var PRIMARY_HOST_EMAIL = window.TLC_PRIMARY_HOST_EMAIL || "bamhotraparth129@gmail.com";
-
-            function getHardcodedHosts() {
-                return Array.isArray(window.TLC_HARDCODED_CO_HOSTS) ? window.TLC_HARDCODED_CO_HOSTS : [];
-            }
-
-            function readHosts() {
-                try {
-                    var raw = localStorage.getItem(HOSTS_KEY);
-                    if (!raw) return [];
-                    var parsed = JSON.parse(raw);
-                    return Array.isArray(parsed) ? parsed : [];
-                } catch (e) {
-                    return [];
-                }
-            }
-
-            function writeHosts(list) {
-                try {
-                    localStorage.setItem(HOSTS_KEY, JSON.stringify(list));
-                    return { ok: true };
-                } catch (e) {
-                    return { ok: false, error: e };
-                }
-            }
-
-            function setHostMsg(id, msg) {
-                var el = document.getElementById(id);
-                if (!el) return;
-                if (!msg) {
-                    el.textContent = "";
-                    el.classList.add("hidden");
-                } else {
-                    el.textContent = msg;
-                    el.classList.remove("hidden");
-                }
-            }
-
-            function showToastMsg(msg) {
-                var el = document.getElementById("toast");
-                if (!el) return;
-                el.textContent = msg;
-                el.classList.add("show");
-                clearTimeout(showToastMsg._t);
-                showToastMsg._t = setTimeout(function () {
-                    el.classList.remove("show");
-                }, 2600);
-            }
-
-            function updateHostBackupCount() {
-                var countEl = document.getElementById("backup-count-hosts");
-                if (countEl) {
-                    countEl.textContent = String(1 + getHardcodedHosts().length + readHosts().length);
-                }
-            }
-
-            function renderHostsList() {
-                var listEl = document.getElementById("hosts-list");
-                if (!listEl) return;
-                var hardcoded = getHardcodedHosts();
-                var hosts = readHosts();
-
-                var html =
-                    '<div class="host-item" style="border-color:rgba(212,175,55,0.4);">' +
-                        '<div style="min-width:0;">' +
-                            '<div style="font-size:13px; font-weight:700; color:#fff;">Primary Host</div>' +
-                            '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(PRIMARY_HOST_EMAIL) + '</div>' +
-                        '</div>' +
-                        '<span class="badge badge-gold">Primary Owner</span>' +
-                    '</div>';
-
-                hardcoded.forEach(function (h) {
-                    html +=
-                        '<div class="host-item" style="border-color:rgba(16,185,129,0.35);">' +
-                            '<div style="min-width:0;">' +
-                                '<div style="font-size:13px; font-weight:700; color:#fff;">' + escapeHtml(h.name || "Co-Host") + '</div>' +
-                                '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(h.email || "") + '</div>' +
-                            '</div>' +
-                            '<span class="badge badge-emerald">Hardcoded (All Devices)</span>' +
-                        '</div>';
-                });
-
-                hosts.forEach(function (h) {
-                    html +=
-                        '<div class="host-item">' +
-                            '<div style="min-width:0;">' +
-                                '<div style="font-size:13px; font-weight:700; color:#fff;">' + escapeHtml(h.name || "Co-Host") + '</div>' +
-                                '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(h.email || "") + '</div>' +
-                            '</div>' +
-                            '<button type="button" class="btn btn-danger btn-sm btn-remove-host" data-email="' + escapeHtml(h.email || "") + '">Remove</button>' +
-                        '</div>';
-                });
-
-                listEl.innerHTML = html;
-                updateHostBackupCount();
-            }
-
-            function copyHardcodeSnippet() {
-                var combined = getHardcodedHosts().concat(readHosts());
-                var seen = {};
-                var unique = [];
-                combined.forEach(function (h) {
-                    var e = String(h && h.email ? h.email : "").trim().toLowerCase();
-                    if (!e || e === PRIMARY_HOST_EMAIL.toLowerCase() || seen[e]) return;
-                    seen[e] = true;
-                    unique.push({
-                        name: String(h.name || "Co-Host"),
-                        email: e,
-                        password: String(h.password || "")
-                    });
-                });
-
-                if (unique.length === 0) {
-                    setHostMsg("host-add-error", "Add a co-host first to generate a hardcode snippet.");
-                    return;
-                }
-
-                var lines = unique.map(function (h) {
-                    return "    " + JSON.stringify(h);
-                });
-                var snippet = "var HARDCODED_CO_HOSTS = [\n" + lines.join(",\n") + "\n];";
-
-                try {
-                    var ta = document.createElement("textarea");
-                    ta.value = snippet;
-                    ta.style.position = "fixed";
-                    ta.style.opacity = "0";
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand("copy");
-                    document.body.removeChild(ta);
-                    setHostMsg("host-add-error", "");
-                    setHostMsg("host-add-success", "Snippet copied! Paste into HARDCODED_CO_HOSTS in index.html and redeploy.");
-                    showToastMsg("Hardcode snippet copied!");
-                } catch (err) {
+            } catch (err) {
                     setHostMsg("host-add-error", "Could not copy automatically.");
                 }
             }
@@ -2228,18 +1794,18 @@
 
             var USERS_KEY = "tlc_users";
             var HOSTS_KEY = "tlc_hosts";
-            var BOOKINGS_KEY = "tlc_bookings";
             var PRIMARY_HOST_EMAIL = window.TLC_PRIMARY_HOST_EMAIL || "bamhotraparth129@gmail.com";
-            var CAPACITY = 200;
-            var PASS_PRICE = 1.00;
-            var DRINK_PRICE = 1.00;
-            var UPI_ID = "9996534899@fam";
-            var VENUE = "Phoenix Club, Ambala Cantt";
-            var EVENT_DATE = "8 Jan 2027";
-            var EVENT_TIME = "5:00 PM – 8:30 PM";
-            var DRESS_CODE = "Girls: Western or Traditional Dresses | Boys: Casuals";
 
-            var state = {
+            function escapeHtml(str) {
+                return String(str == null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function getHardcodedHosts() {
                 passQty: 1,
                 drinksQty: 0,
                 hostFilter: "all",
@@ -3576,29 +3142,64 @@
                 });
 
                 // Data Backup & Restore (.json)
-                document.getElementById("btn-export-backup").addEventListener("click", function () {
-                    try {
-                        var payload = {
-                            app: "The Last Curtain",
-                            version: 1,
-                            exportedAt: new Date().toISOString(),
-                            tlc_users: getUsers(),
-                            tlc_hosts: getHosts(),
-                            tlc_bookings: getBookings()
+                var exportBackupBtn = document.getElementById("btn-export-backup");
+                if (exportBackupBtn) {
+                    exportBackupBtn.addEventListener("click", function () {
+                        try {
+                            var payload = {
+                                app: "The Last Curtain",
+                                version: 1,
+                                exportedAt: new Date().toISOString(),
+                                tlc_users: getUsers(),
+                                tlc_hosts: getHosts(),
+                                tlc_bookings: getBookings()
+                            };
+                            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+                            var url = URL.createObjectURL(blob);
+                            var a = document.createElement("a");
+                            a.href = url;
+                            a.download = "the-last-curtain-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+                            document.body.appendChild(a);
+                            a.click();
+                            document.body.removeChild(a);
+                            setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+                            showToast("Backup exported!");
+                        } catch (err) {
+                            showToast("Export failed. Please try again.");
+                        }
+                    });
+                }
+
+                var importBackupInput = document.getElementById("import-backup-input");
+                var importBackupBtn = document.getElementById("btn-import-backup");
+                if (importBackupBtn && importBackupInput) {
+                    importBackupBtn.addEventListener("click", function () {
+                        importBackupInput.value = "";
+                        importBackupInput.click();
+                    });
+                }
+
+                if (importBackupInput) {
+                    importBackupInput.addEventListener("change", function () {
+                        var file = this.files && this.files[0];
+                        if (!file) return;
+                        var reader = new FileReader();
+                        reader.onload = function (evt) {
+                            try {
+                                applyImportedBackupText(evt && evt.target ? evt.target.result : "");
+                            } catch (err) {
+                                showToast("Invalid JSON backup file.");
+                            } finally {
+                                importBackupInput.value = "";
+                            }
                         };
-                        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-                        var url = URL.createObjectURL(blob);
-                        var a = document.createElement("a");
-                        a.href = url;
-                        a.download = "the-last-curtain-backup-" + new Date().toISOString().slice(0, 10) + ".json";
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                        setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
-                        showToast("Backup exported!");
-                    } catch (err) {
-                        showToast("Export failed. Please try again.");
-                    }
+                        reader.onerror = function () {
+                            showToast("Could not read backup file.");
+                            importBackupInput.value = "";
+                        };
+                        reader.readAsText(file);
+                    });
+                }
                 });
 
                 var importBackupInput = document.getElementById("import-backup-input");
