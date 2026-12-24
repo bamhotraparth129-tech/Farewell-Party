@@ -620,7 +620,7 @@
                     <div class="muted-text" style="font-size: 12px;">Welcome, <span id="customer-user-name" style="color:#fff;">Guest</span></div>
                 </div>
                 <div class="topbar-actions">
-                    <span class="badge badge-gold"><span id="seats-remaining">200</span> / 200 Seats Left</span>
+                    <span class="badge badge-gold"><span id="seats-remaining">150</span> / 150 Seats Left</span>
                     <button type="button" id="my-tickets-btn" class="btn btn-gold-outline btn-sm">My Tickets</button>
                     <button type="button" id="btn-customer-logout" class="btn btn-outline btn-sm">Log Out</button>
                 </div>
@@ -647,9 +647,52 @@
                         <p class="muted-text" style="font-size: 13px; margin-top: 4px;">Includes full venue entry, dinner &amp; evening celebration.</p>
                     </div>
                     <div class="price-tag">
-                        <div class="price-big">₹1.00</div>
-                        <div class="muted-text" style="font-size: 11px;">per pass (Test Mode)</div>
+                        <div class="price-big">₹1400.00</div>
+                        <div class="muted-text" style="font-size: 11px;">per pass</div>
                     </div>
+                </div>
+
+                <div class="dress-box">
+                    <strong class="gold-text">Dress Code:</strong> Girls: Western or Traditional Dresses &nbsp;|&nbsp; Boys: Casuals
+                </div>
+
+                <div class="alert alert-warning" style="margin-bottom: 16px;">
+                    <strong>Important:</strong> Each account can only book once. Please select all required passes (up to 10) and drinks in a single booking.
+                </div>
+
+                <!-- Pass Quantity Stepper -->
+                <div class="stepper-row">
+                    <div class="stepper-info">
+                        <div class="stepper-title">Farewell Entry Passes</div>
+                        <div class="stepper-sub">₹1400.00 each (Min 1, Max 10 per booking)</div>
+                    </div>
+                    <div class="stepper-controls">
+                        <button type="button" id="main-pass-minus" class="step-btn" aria-label="Decrease passes">&minus;</button>
+                        <span id="main-pass-qty" class="step-val">1</span>
+                        <button type="button" id="main-pass-plus" class="step-btn" aria-label="Increase passes">+</button>
+                    </div>
+                </div>
+
+                <!-- Flexible Drinks Add-On Stepper -->
+                <div class="stepper-row">
+                    <div class="stepper-info">
+                        <div class="stepper-title">Drinks Add-On <span class="emerald-text" style="font-size: 12px;">(+₹300.00 each)</span></div>
+                        <div class="stepper-sub" id="main-drinks-helper">Selected: 0 of 1 passes with drinks</div>
+                    </div>
+                    <div class="stepper-controls">
+                        <button type="button" id="main-drinks-minus" class="step-btn" aria-label="Decrease drinks">&minus;</button>
+                        <span id="main-drinks-qty" class="step-val">0</span>
+                        <button type="button" id="main-drinks-plus" class="step-btn" aria-label="Increase drinks">+</button>
+                    </div>
+                </div>
+
+                <div class="total-row">
+                    <div>
+                        <div class="muted-text" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;">Total Payable</div>
+                        <div id="main-breakdown" class="muted-text" style="font-size: 12px;">1 pass &bull; 0 drinks</div>
+                    </div>
+                    <div id="main-total" class="price-big">₹1400.00</div>
+                </div>
                 </div>
 
                 <div class="dress-box">
@@ -890,7 +933,7 @@
                 <div class="stepper-row">
                     <div class="stepper-info">
                         <div class="stepper-title">Farewell Entry Passes</div>
-                        <div class="stepper-sub">₹1.00 each (Min 1, Max 10)</div>
+                        <div class="stepper-sub">₹1400.00 each (Min 1, Max 10)</div>
                     </div>
                     <div class="stepper-controls">
                         <button type="button" id="co-pass-minus" class="step-btn" aria-label="Decrease passes">&minus;</button>
@@ -901,7 +944,7 @@
 
                 <div class="stepper-row">
                     <div class="stepper-info">
-                        <div class="stepper-title">Drinks Add-On <span class="emerald-text" style="font-size: 12px;">(+₹1.00 each)</span></div>
+                        <div class="stepper-title">Drinks Add-On <span class="emerald-text" style="font-size: 12px;">(+₹300.00 each)</span></div>
                         <div class="stepper-sub" id="co-drinks-helper">Selected: 0 of 1 passes with drinks</div>
                     </div>
                     <div class="stepper-controls">
@@ -913,25 +956,25 @@
 
                 <div class="total-row">
                     <span class="muted-text" style="font-size: 13px; text-transform: uppercase;">Total Payable</span>
-                    <strong id="co-step1-total" class="price-big">₹1.00</strong>
+                    <strong id="co-step1-total" class="price-big">₹1400.00</strong>
                 </div>
 
                 <button type="button" id="btn-to-step2" class="btn btn-gold btn-full">Continue to Payment</button>
             </div>
 
-            <!-- Step 2: FamX UPI QR & Alphanumeric UTR Verification -->
+            <!-- Step 2: UPI QR & Alphanumeric UTR Verification -->
             <div id="checkout-step-2" class="hidden">
                 <div id="co-step2-error" class="alert alert-error hidden"></div>
 
                 <div style="text-align: center; margin-bottom: 10px;">
-                    <div class="muted-text" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;">Pay Exact Amount via FamX UPI</div>
-                    <div id="co-step2-amount" class="price-big" style="margin-top: 4px;">₹1.00</div>
+                    <div class="muted-text" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;">Pay Exact Amount via UPI to <strong style="color:#fff;">Tanmay Sharma</strong></div>
+                    <div id="co-step2-amount" class="price-big" style="margin-top: 4px;">₹1400.00</div>
                 </div>
 
                 <div id="upi-qr-box" class="qr-panel"></div>
 
                 <div class="upi-copy-row">
-                    <span class="mono">9996534899@fam</span>
+                    <span class="mono">UPI ID: mr.tanmaysharma20@okaxis</span>
                     <button type="button" id="btn-copy-upi" class="btn btn-gold-outline btn-sm copy-fixed-btn">Copy</button>
                 </div>
 
@@ -1096,10 +1139,13 @@
                     }
                     db = firebase.firestore();
                     try {
-                        db.settings({
-                            experimentalForceLongPolling: true,
-                            ignoreUndefinedProperties: true
-                        });
+                        if (!window.__TLC_DB_SETTINGS_APPLIED) {
+                            db.settings({
+                                experimentalForceLongPolling: true,
+                                ignoreUndefinedProperties: true
+                            });
+                            window.__TLC_DB_SETTINGS_APPLIED = true;
+                        }
                     } catch (settingsErr) {}
                     window.TLC_DB = db;
                     isConnected = true;
@@ -1814,11 +1860,11 @@
             var USERS_KEY = "tlc_users";
             var HOSTS_KEY = "tlc_hosts";
             var PRIMARY_HOST_EMAIL = window.TLC_PRIMARY_HOST_EMAIL || "bamhotraparth129@gmail.com";
-
-            var CAPACITY = 200;
-            var PASS_PRICE = 1.00;
-            var DRINK_PRICE = 1.00;
-            var UPI_ID = "9996534899@fam";
+            var CAPACITY = 150;
+            var PASS_PRICE = 1400.00;
+            var DRINK_PRICE = 300.00;
+            var UPI_ID = "mr.tanmaysharma20@okaxis";
+            var UPI_NAME = "Tanmay Sharma";
             var EVENT_DATE = "8 Jan 2027";
             var EVENT_TIME = "5:00 PM – 8:30 PM";
             var VENUE = "Phoenix Club, Ambala Cantt";
@@ -2010,7 +2056,7 @@
                 var box = document.getElementById("upi-qr-box");
                 if (!box) return;
                 var totalFixed = calcTotal().toFixed(2);
-                var upiUri = "upi://pay?pa=" + UPI_ID + "&pn=The%20Last%20Curtain&am=" + totalFixed + "&cu=INR";
+                var upiUri = "upi://pay?pa=" + UPI_ID + "&pn=" + encodeURIComponent(UPI_NAME) + "&am=" + totalFixed + "&cu=INR";
                 box.innerHTML = "";
 
                 try {
@@ -2029,7 +2075,7 @@
                 box.innerHTML =
                     '<div style="padding:10px; color:#18181b;">' +
                         '<div style="font-weight:800; font-size:14px; margin-bottom:6px;">QR Unavailable</div>' +
-                        '<div style="font-size:12px; color:#3f3f46;">Copy <strong>' + UPI_ID + '</strong> below and pay exactly <strong>₹' + totalFixed + '</strong> manually.</div>' +
+                        '<div style="font-size:12px; color:#3f3f46;">Copy <strong>' + UPI_ID + '</strong> (' + UPI_NAME + ') below and pay exactly <strong>₹' + totalFixed + '</strong> manually.</div>' +
                     '</div>';
             }
 
