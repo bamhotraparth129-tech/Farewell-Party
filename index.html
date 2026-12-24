@@ -7,6 +7,9 @@
     <!-- Client-side QR generator & Camera Scanner (graceful offline fallback if blocked) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+    <!-- Firebase v10 Compat SDK (App + Firestore) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
     <style>
         /* =========================================================
            1. DESIGN TOKENS & RESET (100% BUILT-IN, ZERO CDN)
@@ -1091,6 +1094,7 @@
                     <div class="muted-text" style="font-size: 12px;">The Last Curtain &bull; Signed in as <span id="host-user-name" style="color:#fff;">Host</span></div>
                 </div>
                 <div class="topbar-actions">
+                    <span id="cloud-sync-badge" class="badge badge-muted">Connecting...</span>
                     <button type="button" id="btn-host-logout" class="btn btn-outline btn-sm">Log Out</button>
                 </div>
             </div>
@@ -1135,7 +1139,7 @@
                 </div>
 
                 <div class="row-flex">
-                    <input type="text" id="manual-scan-input" class="input flex-1 mono" placeholder="Enter Booking ID (e.g. TLC-...) or 12-digit UTR">
+                    <input type="text" id="manual-scan-input" class="input flex-1 mono" placeholder="Enter Booking ID (e.g. TLC-...) or UTR / Ref ID">
                     <button type="button" id="btn-manual-verify" class="btn btn-gold-outline">Verify Entry</button>
                 </div>
 
@@ -1166,34 +1170,9 @@
                     </form>
 
                     <div id="hosts-list" style="max-height: 220px; overflow-y: auto;"></div>
-                </div>
-
-                <!-- Data Backup & Restore Panel -->
-                <div class="card card-gold" style="display:flex; flex-direction:column; justify-content:space-between;">
-                    <div>
-                        <h2 class="gold-text" style="font-size: 20px; margin-bottom: 4px;">Data Backup &amp; Restore</h2>
-                        <p class="muted-text" style="font-size: 12px; margin-bottom: 14px;">Export all bookings, users, and co-hosts as JSON, or import to merge safely without losing data.</p>
-
-                        <div class="backup-stats">
-                            <div class="backup-stat-row">
-                                <span class="muted-text">Stored Bookings</span>
-                                <strong id="backup-count-bookings" class="mono gold-text">0</strong>
-                            </div>
-                            <div class="backup-stat-row">
-                                <span class="muted-text">Registered Users</span>
-                                <strong id="backup-count-users" class="mono">0</strong>
-                            </div>
-                            <div class="backup-stat-row">
-                                <span class="muted-text">Active Hosts</span>
-                                <strong id="backup-count-hosts" class="mono emerald-text">1</strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row-flex">
-                        <button type="button" id="btn-export-backup" class="btn btn-gold flex-1">Export Backup (.json)</button>
-                        <button type="button" id="btn-import-backup" data-action="import-backup" class="btn btn-gold-outline flex-1">Import Backup (.json)</button>
-                        <input type="file" id="import-backup-input" accept=".json,application/json" style="display:none;">
+                    <div style="margin-top: 12px;">
+                        <button type="button" id="btn-copy-hardcode-hosts" class="btn btn-gold-outline btn-sm btn-full">Copy Hardcode Snippet</button>
+                        <p class="muted-text" style="font-size: 11px; margin-top: 6px;">Copy &amp; paste into <code>HARDCODED_CO_HOSTS</code> inside <code>index.html</code> and redeploy to Vercel so co-hosts can log in from any device.</p>
                     </div>
                 </div>
             </div>
@@ -1219,7 +1198,7 @@
                             <th>Booking</th>
                             <th>Passes / Drinks</th>
                             <th>Total</th>
-                            <th>12-Digit UTR</th>
+                            <th>UTR / Ref ID</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
@@ -1310,7 +1289,24 @@
                 </div>
 
                 <div class="alert alert-warning">
-                    <strong>Important:</strong> Enter the exact <strong>12-digit numeric UTR / Reference No.</strong> from your UPI payment app. Duplicate or fake UTR numbers will be blocked or rejected.
+                    <strong>Important:</strong> Enter your exact <strong>UTR / Reference ID</strong> (10–24 letters or digits, e.g. <code>435819204712</code> or <code>FMPIB7263136411</code>) from your FamPay / UPI app. Duplicate or fake IDs will be blocked or rejected.
+                </div>
+
+                <details class="guide">
+                    <summary>Where to find my UTR / Reference ID? &#9662;</summary>
+                    <ul>
+                        <li><strong>FamX / FamPay:</strong> Open the transaction &rarr; tap <em>Transaction Details</em> &rarr; copy the <strong>UTR / UPI Ref ID</strong> (numeric or alphanumeric like <code>FMPIB7263136411</code>).</li>
+                        <li><strong>Google Pay:</strong> Open payment &rarr; copy the 12-digit <strong>UPI transaction ID</strong>.</li>
+                        <li><strong>PhonePe / Paytm:</strong> Open history &rarr; tap payment &rarr; copy the <strong>UTR / Ref No.</strong></li>
+                    </ul>
+                </details>
+
+                <div class="field">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <label class="label" for="co-utr" style="margin-bottom:0;">UTR / Reference ID (Alphanumeric)</label>
+                        <span id="utr-digit-counter" class="mono muted-text" style="font-size:12px;">0 chars (10–24 letters/digits)</span>
+                    </div>
+                    <input type="text" id="co-utr" class="input mono" maxlength="24" autocomplete="off" placeholder="e.g. 435819204712 or FMPIB7263136411">
                 </div>
 
                 <details class="guide">
@@ -1422,6 +1418,166 @@
     <div id="toast"></div>
 
     <!-- =========================================================
+         SCRIPT 0: FIREBASE FIRESTORE REAL-TIME CLOUD SYNC
+    ========================================================= -->
+    <script id="firebase-sync-script">
+        (function () {
+            "use strict";
+
+            var firebaseConfig = {
+                apiKey: "AIzaSyDYFHgOynes_fSxz8dTgAfapj9hUa_O2_w",
+                authDomain: "farewell-party-f4aac.firebaseapp.com",
+                projectId: "farewell-party-f4aac",
+                storageBucket: "farewell-party-f4aac.firebasestorage.app",
+                messagingSenderId: "978069481472",
+                appId: "1:978069481472:web:911adcbc4131db590cd0e5"
+            };
+
+            var db = null;
+            var isConnected = false;
+
+            function setSyncBadge(status, label) {
+                var badge = document.getElementById("cloud-sync-badge");
+                if (!badge) return;
+                badge.textContent = label;
+                badge.className = "badge " + (status === "live" ? "badge-emerald" : (status === "offline" ? "badge-amber" : "badge-muted"));
+            }
+
+            function docKeyFromEmail(email) {
+                return String(email || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+            }
+
+            try {
+                if (typeof firebase !== "undefined" && typeof firebase.initializeApp === "function") {
+                    if (!firebase.apps || firebase.apps.length === 0) {
+                        firebase.initializeApp(firebaseConfig);
+                    }
+                    db = firebase.firestore();
+                    window.TLC_DB = db;
+                    isConnected = true;
+                    setSyncBadge("live", "Live Cloud Sync");
+                } else {
+                    setSyncBadge("offline", "Local Mode");
+                }
+            } catch (err) {
+                console.warn("Firebase init failed, falling back to localStorage:", err);
+                setSyncBadge("offline", "Local Mode");
+            }
+
+            function notifyCloudChange(collectionName) {
+                try {
+                    if (collectionName === "hosts" && typeof window.TLC_renderHostsList === "function") {
+                        window.TLC_renderHostsList();
+                    }
+                    if (typeof window.TLC_onCloudSync === "function") {
+                        window.TLC_onCloudSync(collectionName);
+                    }
+                } catch (e) {}
+            }
+
+            function startRealtimeListeners() {
+                if (!db) return;
+
+                // 1. Real-time Bookings sync
+                try {
+                    db.collection("bookings").onSnapshot(function (snap) {
+                        var list = [];
+                        snap.forEach(function (doc) {
+                            var data = doc.data() || {};
+                            if (!data.bookingId) data.bookingId = doc.id;
+                            list.push(data);
+                        });
+                        try { localStorage.setItem("tlc_bookings", JSON.stringify(list)); } catch (e) {}
+                        setSyncBadge("live", "Live Cloud Sync");
+                        notifyCloudChange("bookings");
+                    }, function (err) {
+                        console.warn("Bookings snapshot error:", err);
+                        setSyncBadge("offline", "Sync Offline");
+                    });
+                } catch (e) {}
+
+                // 2. Real-time Users sync
+                try {
+                    db.collection("users").onSnapshot(function (snap) {
+                        var list = [];
+                        snap.forEach(function (doc) {
+                            var data = doc.data() || {};
+                            if (data && data.email) list.push(data);
+                        });
+                        try { localStorage.setItem("tlc_users", JSON.stringify(list)); } catch (e) {}
+                        notifyCloudChange("users");
+                    }, function (err) {
+                        console.warn("Users snapshot error:", err);
+                    });
+                } catch (e) {}
+
+                // 3. Real-time Co-Hosts sync
+                try {
+                    db.collection("hosts").onSnapshot(function (snap) {
+                        var list = [];
+                        snap.forEach(function (doc) {
+                            var data = doc.data() || {};
+                            if (data && data.email) list.push(data);
+                        });
+                        try { localStorage.setItem("tlc_hosts", JSON.stringify(list)); } catch (e) {}
+                        notifyCloudChange("hosts");
+                    }, function (err) {
+                        console.warn("Hosts snapshot error:", err);
+                    });
+                } catch (e) {}
+            }
+
+            window.TLC_CLOUD = {
+                isReady: function () { return !!db && isConnected; },
+                saveBooking: function (booking) {
+                    if (!db || !booking || !booking.bookingId) return Promise.resolve();
+                    return db.collection("bookings").doc(String(booking.bookingId)).set(booking, { merge: true }).catch(function (e) {
+                        console.warn("Cloud saveBooking failed:", e);
+                    });
+                },
+                updateBooking: function (bookingId, patch) {
+                    if (!db || !bookingId) return Promise.resolve();
+                    return db.collection("bookings").doc(String(bookingId)).set(patch, { merge: true }).catch(function (e) {
+                        console.warn("Cloud updateBooking failed:", e);
+                    });
+                },
+                deleteBooking: function (bookingId) {
+                    if (!db || !bookingId) return Promise.resolve();
+                    return db.collection("bookings").doc(String(bookingId)).delete().catch(function (e) {
+                        console.warn("Cloud deleteBooking failed:", e);
+                    });
+                },
+                saveUser: function (user) {
+                    if (!db || !user || !user.email) return Promise.resolve();
+                    return db.collection("users").doc(docKeyFromEmail(user.email)).set(user, { merge: true }).catch(function (e) {
+                        console.warn("Cloud saveUser failed:", e);
+                    });
+                },
+                deleteUser: function (email) {
+                    if (!db || !email) return Promise.resolve();
+                    return db.collection("users").doc(docKeyFromEmail(email)).delete().catch(function (e) {
+                        console.warn("Cloud deleteUser failed:", e);
+                    });
+                },
+                saveHost: function (host) {
+                    if (!db || !host || !host.email) return Promise.resolve();
+                    return db.collection("hosts").doc(docKeyFromEmail(host.email)).set(host, { merge: true }).catch(function (e) {
+                        console.warn("Cloud saveHost failed:", e);
+                    });
+                },
+                deleteHost: function (email) {
+                    if (!db || !email) return Promise.resolve();
+                    return db.collection("hosts").doc(docKeyFromEmail(email)).delete().catch(function (e) {
+                        console.warn("Cloud deleteHost failed:", e);
+                    });
+                }
+            };
+
+            startRealtimeListeners();
+        })();
+    </script>
+
+    <!-- =========================================================
          SCRIPT 1: AUTHENTICATION (ISOLATED)
     ========================================================= -->
     <script id="auth-script">
@@ -1434,13 +1590,13 @@
             var HOST_EMAIL = "bamhotraparth129@gmail.com";
             var HOST_PASS = "Parth2026@&$";
 
-            window.TLC_PRIMARY_HOST_EMAIL = HOST_EMAIL;
+            var HARDCODED_CO_HOSTS = [
+                // Add co-hosts here so they can log in from any device after deploying to Vercel:
+                // { name: "Co-Host Name", email: "cohost@example.com", password: "TheirPassword" }
+            ];
 
-            function safeGet(key, fallback) {
-                try {
-                    var raw = localStorage.getItem(key);
-                    if (raw === null || raw === undefined || raw === "") return fallback;
-                    var parsed = JSON.parse(raw);
+            window.TLC_PRIMARY_HOST_EMAIL = HOST_EMAIL;
+            window.TLC_HARDCODED_CO_HOSTS = HARDCODED_CO_HOSTS;
                     return parsed === null || parsed === undefined ? fallback : parsed;
                 } catch (e) {
                     try { localStorage.removeItem(key); } catch (ignore) {}
@@ -1634,13 +1790,15 @@
                         };
                         users.push(newUser);
                         safeSet(USERS_KEY, users);
+                        if (window.TLC_CLOUD && typeof window.TLC_CLOUD.saveUser === "function") {
+                            window.TLC_CLOUD.saveUser(newUser);
+                        }
                         safeSet(SESSION_KEY, {
                             name: newUser.name,
                             email: newUser.email,
                             phone: newUser.phone,
                             role: "customer"
                         });
-
                         setStatus("Account created! Opening booking portal...");
                         form.reset();
                         setMode("login");
@@ -1648,7 +1806,7 @@
                         return;
                     }
 
-                    // Silent host login routing (primary owner + co-hosts in tlc_hosts)
+                    // Silent host login routing (primary owner + hardcoded co-hosts + localStorage tlc_hosts)
                     if (email === HOST_EMAIL.toLowerCase() && password === HOST_PASS) {
                         safeSet(SESSION_KEY, {
                             name: "Primary Host",
@@ -1660,6 +1818,24 @@
                         form.reset();
                         showView("host");
                         return;
+                    }
+
+                    if (Array.isArray(HARDCODED_CO_HOSTS)) {
+                        var matchedHardcoded = HARDCODED_CO_HOSTS.find(function (h) {
+                            return String(h && h.email ? h.email : "").trim().toLowerCase() === email && h.password === password;
+                        });
+                        if (matchedHardcoded) {
+                            safeSet(SESSION_KEY, {
+                                name: matchedHardcoded.name || "Co-Host",
+                                email: matchedHardcoded.email,
+                                phone: "",
+                                role: "host"
+                            });
+                            setStatus("Signed in to Host Dashboard...");
+                            form.reset();
+                            showView("host");
+                            return;
+                        }
                     }
 
                     var coHosts = safeGet(HOSTS_KEY, []);
@@ -1746,13 +1922,8 @@
             var HOSTS_KEY = "tlc_hosts";
             var PRIMARY_HOST_EMAIL = window.TLC_PRIMARY_HOST_EMAIL || "bamhotraparth129@gmail.com";
 
-            function escapeHtml(str) {
-                return String(str == null ? "" : str)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&#39;");
+            function getHardcodedHosts() {
+                return Array.isArray(window.TLC_HARDCODED_CO_HOSTS) ? window.TLC_HARDCODED_CO_HOSTS : [];
             }
 
             function readHosts() {
@@ -1801,7 +1972,90 @@
             function updateHostBackupCount() {
                 var countEl = document.getElementById("backup-count-hosts");
                 if (countEl) {
-                    countEl.textContent = String(readHosts().length + 1);
+                    countEl.textContent = String(1 + getHardcodedHosts().length + readHosts().length);
+                }
+            }
+
+            function renderHostsList() {
+                var listEl = document.getElementById("hosts-list");
+                if (!listEl) return;
+                var hardcoded = getHardcodedHosts();
+                var hosts = readHosts();
+
+                var html =
+                    '<div class="host-item" style="border-color:rgba(212,175,55,0.4);">' +
+                        '<div style="min-width:0;">' +
+                            '<div style="font-size:13px; font-weight:700; color:#fff;">Primary Host</div>' +
+                            '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(PRIMARY_HOST_EMAIL) + '</div>' +
+                        '</div>' +
+                        '<span class="badge badge-gold">Primary Owner</span>' +
+                    '</div>';
+
+                hardcoded.forEach(function (h) {
+                    html +=
+                        '<div class="host-item" style="border-color:rgba(16,185,129,0.35);">' +
+                            '<div style="min-width:0;">' +
+                                '<div style="font-size:13px; font-weight:700; color:#fff;">' + escapeHtml(h.name || "Co-Host") + '</div>' +
+                                '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(h.email || "") + '</div>' +
+                            '</div>' +
+                            '<span class="badge badge-emerald">Hardcoded (All Devices)</span>' +
+                        '</div>';
+                });
+
+                hosts.forEach(function (h) {
+                    html +=
+                        '<div class="host-item">' +
+                            '<div style="min-width:0;">' +
+                                '<div style="font-size:13px; font-weight:700; color:#fff;">' + escapeHtml(h.name || "Co-Host") + '</div>' +
+                                '<div class="mono muted-text" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(h.email || "") + '</div>' +
+                            '</div>' +
+                            '<button type="button" class="btn btn-danger btn-sm btn-remove-host" data-email="' + escapeHtml(h.email || "") + '">Remove</button>' +
+                        '</div>';
+                });
+
+                listEl.innerHTML = html;
+                updateHostBackupCount();
+            }
+
+            function copyHardcodeSnippet() {
+                var combined = getHardcodedHosts().concat(readHosts());
+                var seen = {};
+                var unique = [];
+                combined.forEach(function (h) {
+                    var e = String(h && h.email ? h.email : "").trim().toLowerCase();
+                    if (!e || e === PRIMARY_HOST_EMAIL.toLowerCase() || seen[e]) return;
+                    seen[e] = true;
+                    unique.push({
+                        name: String(h.name || "Co-Host"),
+                        email: e,
+                        password: String(h.password || "")
+                    });
+                });
+
+                if (unique.length === 0) {
+                    setHostMsg("host-add-error", "Add a co-host first to generate a hardcode snippet.");
+                    return;
+                }
+
+                var lines = unique.map(function (h) {
+                    return "    " + JSON.stringify(h);
+                });
+                var snippet = "var HARDCODED_CO_HOSTS = [\n" + lines.join(",\n") + "\n];";
+
+                try {
+                    var ta = document.createElement("textarea");
+                    ta.value = snippet;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    setHostMsg("host-add-error", "");
+                    setHostMsg("host-add-success", "Snippet copied! Paste into HARDCODED_CO_HOSTS in index.html and redeploy.");
+                    showToastMsg("Hardcode snippet copied!");
+                } catch (err) {
+                    setHostMsg("host-add-error", "Could not copy automatically.");
                 }
             }
 
@@ -1882,17 +2136,21 @@
                     addedAt: new Date().toISOString()
                 });
 
+                var addedHost = hosts[hosts.length - 1];
                 var saveRes = writeHosts(hosts);
                 if (!saveRes.ok) {
                     setHostMsg("host-add-error", "Could not save co-host: browser storage is blocked or full.");
                     return;
+                }
+                if (window.TLC_CLOUD && typeof window.TLC_CLOUD.saveHost === "function") {
+                    window.TLC_CLOUD.saveHost(addedHost);
                 }
 
                 nameEl.value = "";
                 emailEl.value = "";
                 passEl.value = "";
                 setHostMsg("host-add-error", "");
-                setHostMsg("host-add-success", "Co-host added: " + name + " (" + email + "). They can now log in.");
+                setHostMsg("host-add-success", "Co-host added: " + name + " (" + email + "). Synced to all devices.");
                 renderHostsList();
                 showToastMsg("Co-host added: " + name);
             }
@@ -1910,6 +2168,9 @@
                     setHostMsg("host-add-error", "Could not remove co-host: browser storage is blocked.");
                     return;
                 }
+                if (window.TLC_CLOUD && typeof window.TLC_CLOUD.deleteHost === "function") {
+                    window.TLC_CLOUD.deleteHost(cleanEmail);
+                }
 
                 setHostMsg("host-add-error", "");
                 setHostMsg("host-add-success", "Co-host removed.");
@@ -1923,6 +2184,7 @@
                 var addBtn = document.getElementById("btn-add-host");
                 var addForm = document.getElementById("add-host-form");
                 var listEl = document.getElementById("hosts-list");
+                var copySnippetBtn = document.getElementById("btn-copy-hardcode-hosts");
 
                 if (addBtn) {
                     addBtn.type = "button";
@@ -1931,6 +2193,10 @@
 
                 if (addForm) {
                     addForm.addEventListener("submit", handleAddHost);
+                }
+
+                if (copySnippetBtn) {
+                    copySnippetBtn.addEventListener("click", copyHardcodeSnippet);
                 }
 
                 if (listEl) {
@@ -2737,7 +3003,15 @@
 
                 removedIds.forEach(function (id) {
                     delete state.ticketDataUrls[id];
+                    if (window.TLC_CLOUD && typeof window.TLC_CLOUD.deleteBooking === "function") {
+                        window.TLC_CLOUD.deleteBooking(id);
+                    }
                 });
+                if (mode === "both" && target.email && !target.protectedHost) {
+                    if (window.TLC_CLOUD && typeof window.TLC_CLOUD.deleteUser === "function") {
+                        window.TLC_CLOUD.deleteUser(target.email);
+                    }
+                }
 
                 var banner = document.getElementById("scanner-result-banner");
                 if (banner && !banner.classList.contains("hidden")) {
@@ -2975,6 +3249,20 @@
             /* =========================================================
                AUTH READY HOOK & INITIALIZATION
             ========================================================= */
+            window.TLC_onCloudSync = function () {
+                updateCapacityUI();
+                syncCheckoutLockUI();
+                var session = window.TLC_getSession ? window.TLC_getSession() : null;
+                if (session && session.role === "host") {
+                    renderHostDashboard();
+                } else if (session && session.role === "customer") {
+                    var ticketsModal = document.getElementById("my-tickets-modal");
+                    if (ticketsModal && !ticketsModal.classList.contains("hidden")) {
+                        renderMyTickets();
+                    }
+                }
+            };
+
             window.TLC_onAuthReady = function (viewName) {
                 var session = window.TLC_getSession();
                 if (viewName === "customer" && session) {
@@ -3108,10 +3396,10 @@
                 var utrInput = document.getElementById("co-utr");
                 var utrCounter = document.getElementById("utr-digit-counter");
                 utrInput.addEventListener("input", function () {
-                    var cleaned = cleanUtr(this.value).replace(/\D/g, "").slice(0, 12);
+                    var cleaned = String(this.value || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 24);
                     this.value = cleaned;
-                    utrCounter.textContent = cleaned.length + " / 12 digits";
-                    utrCounter.style.color = cleaned.length === 12 ? "#10b981" : "#a1a1aa";
+                    utrCounter.textContent = cleaned.length + " chars (10–24 letters/digits)";
+                    utrCounter.style.color = (cleaned.length >= 10 && cleaned.length <= 24) ? "#10b981" : "#a1a1aa";
                 });
 
                 document.getElementById("btn-submit-booking").addEventListener("click", function () {
@@ -3125,9 +3413,9 @@
                         openMyTickets();
                         return;
                     }
-                    var utr = cleanUtr(utrInput.value);
-                    if (!/^\d{12}$/.test(utr)) {
-                        setBoxError("co-step2-error", "Please enter a valid 12-digit numeric UTR / Ref No. (digits only).");
+                    var utr = cleanUtr(utrInput.value).toUpperCase();
+                    if (!/^[A-Z0-9]{10,24}$/.test(utr)) {
+                        setBoxError("co-step2-error", "Please enter a valid UTR / Ref No. (10–24 letters or digits, e.g. 435819204712 or FMPIB7263136411).");
                         return;
                     }
 
@@ -3156,8 +3444,11 @@
 
                     bookings.push(newBooking);
                     saveBookings(bookings);
+                    if (window.TLC_CLOUD && typeof window.TLC_CLOUD.saveBooking === "function") {
+                        window.TLC_CLOUD.saveBooking(newBooking);
+                    }
                     utrInput.value = "";
-                    utrCounter.textContent = "0 / 12 digits";
+                    utrCounter.textContent = "0 chars (10–24 letters/digits)";
                     utrCounter.style.color = "#a1a1aa";
                     closeCheckout();
                     updateCapacityUI();
@@ -3206,6 +3497,9 @@
                         if (idx !== -1) {
                             list[idx].status = newStatus;
                             saveBookings(list);
+                            if (window.TLC_CLOUD && typeof window.TLC_CLOUD.updateBooking === "function") {
+                                window.TLC_CLOUD.updateBooking(id, { status: newStatus });
+                            }
                             renderHostDashboard();
                             showToast("Booking " + id + " marked as " + newStatus + ".");
                         }
@@ -3257,6 +3551,9 @@
                         if (idx !== -1) {
                             list[idx].checkedIn = true;
                             saveBookings(list);
+                            if (window.TLC_CLOUD && typeof window.TLC_CLOUD.updateBooking === "function") {
+                                window.TLC_CLOUD.updateBooking(id, { checkedIn: true });
+                            }
                             renderHostDashboard();
                             showScannerResult(id);
                             showToast("Checked in: " + id);
@@ -3268,6 +3565,9 @@
                         if (aidx !== -1) {
                             alist[aidx].status = "approved";
                             saveBookings(alist);
+                            if (window.TLC_CLOUD && typeof window.TLC_CLOUD.updateBooking === "function") {
+                                window.TLC_CLOUD.updateBooking(aid, { status: "approved" });
+                            }
                             renderHostDashboard();
                             showScannerResult(aid);
                             showToast("Approved: " + aid);
